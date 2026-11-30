@@ -21,6 +21,7 @@ import {
   Link2,
 } from "lucide-react";
 import { AvisoActualizacion } from "./components/AvisoActualizacion";
+import { calcularNuevos } from "./lib/nuevos";
 import { STATIC_ARTICLES, CATEGORIES, Article, BORRADORES } from "./data";
 import { INFOGRAFIAS, Infografia } from "./data/infografias";
 import { InfografiaCompartir, descargarPdfInfografia, linkInfografia } from "./components/InfografiaCompartir";
@@ -331,6 +332,10 @@ export default function App() {
 
   // Filtered articles for Journal catalog
   const latestThreeArticles = useMemo(() => articles.slice(0, 3), [articles]);
+  // Lo agregado desde la última visita (se calcula una vez por visita).
+  const [nuevos] = useState<Set<string>>(() =>
+    calcularNuevos([...SORTED_ARTICLES.map((a) => `a:${a.slug}`), ...INFOGRAFIAS.map((i) => `i:${i.slug}`)])
+  );
 
   const filteredCatalogArticles = useMemo(() => {
     return articles.filter((a) => {
@@ -712,6 +717,7 @@ Lee el artículo completo en MyoKine (@myokinecl)
         <div className="min-w-0">
           <h3 className="font-display text-xl sm:text-[23px] font-semibold leading-snug tracking-[-0.01em] text-[#1D2433] group-hover:underline decoration-[#F5E663] decoration-[6px] underline-offset-[-1px] [text-decoration-skip-ink:none]">
             {article.title}
+            {nuevos.has(`a:${article.slug}`) && <span className="ml-2 inline-block align-middle rounded-full bg-[#F5E663] text-[#1D2433] text-[12px] font-semibold px-2 py-0.5 tracking-normal no-underline">Nuevo</span>}
           </h3>
           {showSummary && (
             <p className="font-serif text-[17px] sm:text-lg text-[#5A6170] leading-relaxed mt-2 line-clamp-2">
@@ -1035,6 +1041,7 @@ Lee el artículo completo en MyoKine (@myokinecl)
                         </div>
                         <div className="p-3 text-sm sm:text-sm font-display font-semibold text-[#1D2433] leading-snug">
                           {inf.title}
+                          {nuevos.has(`i:${inf.slug}`) && <span className="ml-2 inline-block align-middle rounded-full bg-[#F5E663] text-[#1D2433] text-[12px] font-semibold px-2 py-0.5 tracking-normal no-underline">Nuevo</span>}
                         </div>
                       </button>
                     ))}
@@ -1441,6 +1448,7 @@ Lee el artículo completo en MyoKine (@myokinecl)
                           className="font-display text-lg font-semibold text-[#1D2433] leading-snug cursor-pointer hover:text-[#0F5C4D] transition-colors"
                         >
                           {item.title}
+                          {nuevos.has(`i:${item.slug}`) && <span className="ml-2 inline-block align-middle rounded-full bg-[#F5E663] text-[#1D2433] text-[12px] font-semibold px-2 py-0.5 tracking-normal no-underline">Nuevo</span>}
                         </h2>
                         <p className="text-sm text-[#1D2433]/65 leading-relaxed">
                           {item.description}
