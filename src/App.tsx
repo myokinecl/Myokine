@@ -1153,7 +1153,7 @@ Lee el artículo completo en MyoKine (@myokinecl)
                   Leer evidencia para <mark className="hl">atender mejor</mark> a tus pacientes
                 </h1>
                 <p className="font-serif text-[19px] sm:text-[22px] leading-relaxed text-[#5A6170] mt-6 mb-8 max-w-[34em]">
-                  Soy Lukas, kinesiólogo. Leo papers sobre dolor, carga y rehabilitación, y comparto lo que me ha servido en la consulta: artículos, infografías y herramientas que te pueden servir a ti o a tus pacientes. Gratis y en español.
+                  Soy Lukas, kinesiólogo. Acá comparto información y recursos sobre dolor, ejercicio y rehabilitación, explicados de forma simple, para que te sirvan a ti o a tus pacientes.
                 </p>
                 <div className="flex flex-wrap gap-3.5">
                   <button
