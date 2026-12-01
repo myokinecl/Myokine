@@ -540,3 +540,84 @@ export const PLANTILLAS: Plantilla[] = [
     ],
   },
 ];
+
+// ---------- Temas de conversación: ordenan plantillas y gráficos por lo que quieres explicar ----------
+export interface Tema {
+  id: string;
+  /** Gráfico que representa el tema en la pantalla de inicio. */
+  miniatura: string;
+  nombre: string;
+  ayuda: string;
+  plantillas: string[];
+  items: string[];
+}
+
+export const TEMAS: Tema[] = [
+  {
+    id: "dolor",
+    miniatura: "Una alarma más sensible",
+    nombre: "Dolor persistente",
+    ayuda: "Alarma sensible, qué suma peligro y cómo avanzar",
+    plantillas: ["Dolor persistente"],
+    items: ["Una alarma más sensible", "DIMs y SIMs", "Lo que influye en tu dolor", "Ni evitar ni aguantar", "El margen de protección", "La mejora no es lineal", "Lo que me contaste"],
+  },
+  {
+    id: "hombro",
+    miniatura: "Tú, en tu contexto",
+    nombre: "Hombro",
+    ayuda: "La persona en su contexto y de dónde viene el dolor",
+    plantillas: ["Dolor de hombro persistente"],
+    items: ["Cuerpo de frente", "Tú, en tu contexto", "De arriba abajo y de abajo arriba", "Lo que dice la evidencia", "Dato de la evidencia", "Subir de a poco"],
+  },
+  {
+    id: "espalda",
+    miniatura: "Ni evitar ni aguantar",
+    nombre: "Espalda",
+    ayuda: "Dolor lumbar, miedo a moverse y volver a cargar",
+    plantillas: ["Dolor persistente"],
+    items: ["Cuerpo de espalda", "Una alarma más sensible", "Escala de dolor 0 a 10", "Ni evitar ni aguantar", "La mejora no es lineal", "Tu cuerpo es fuerte"],
+  },
+  {
+    id: "rodilla",
+    miniatura: "Rodilla por dentro",
+    nombre: "Rodilla y LCA",
+    ayuda: "Por dentro de la rodilla, etapas y plan",
+    plantillas: ["LCA o post operatorio"],
+    items: ["Rodilla por dentro", "Etapas LCA", "Etapas post operatorio", "Subir de a poco", "Semáforo del dolor", "Tu semana"],
+  },
+  {
+    id: "tendon",
+    miniatura: "Músculo, tendón y hueso",
+    nombre: "Tendón",
+    ayuda: "Aquiles, rotuliano o glúteo: carga y etapas",
+    plantillas: ["Tendinopatía o desgarro"],
+    items: ["Músculo, tendón y hueso", "Etapas tendinopatía", "Semáforo del dolor", "Carga vs lo que tolera", "Subir de a poco", "El margen de protección"],
+  },
+  {
+    id: "carga",
+    miniatura: "Carga de las últimas semanas",
+    nombre: "Lesión muscular y carga",
+    ayuda: "Qué pasó con la carga y cómo volver",
+    plantillas: ["Lesión por carga"],
+    items: ["Carga de las últimas semanas", "Carga vs lo que tolera", "Etapas desgarro", "Cuerpo de espalda", "Subir de a poco", "Semáforo del dolor"],
+  },
+  {
+    id: "entrenar",
+    miniatura: "Etapas al empezar a entrenar",
+    nombre: "Volver a entrenar",
+    ayuda: "Qué esperar, tu semana y el esfuerzo",
+    plantillas: ["Empezar a entrenar"],
+    items: ["Etapas al empezar a entrenar", "Fuerza primero, tamaño después", "Tu semana", "Escala de esfuerzo", "Subir de a poco", "Tu cuerpo es fuerte"],
+  },
+  {
+    id: "habitos",
+    miniatura: "Cómo armar tu plato",
+    nombre: "Sueño y nutrición",
+    ayuda: "Plato, proteína y horas de sueño",
+    plantillas: ["Nutrición y sueño"],
+    items: ["Cómo armar tu plato", "Proteína al día", "Horas de sueño", "Lo que influye en tu dolor"],
+  },
+];
+
+export const TODAS_ENTRADAS: Entrada[] = CATALOGO.flatMap((g) => g.items);
+export const buscarEntrada = (nombre: string) => TODAS_ENTRADAS.find((e) => e.nombre === nombre);

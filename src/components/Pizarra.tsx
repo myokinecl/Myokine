@@ -1,11 +1,10 @@
 import { useCallback, useEffect, useRef, useState, type PointerEvent as RPointerEvent } from "react";
 import { svgAPng } from "../lib/exportarSvg";
 import { PanelEvaluacion } from "./pizarra/PanelEvaluacion";
+import { Biblioteca, InicioPizarra } from "./pizarra/Biblioteca";
 import {
-  CATALOGO,
   C,
   FONT,
-  PLANTILLAS,
   TAM,
   base,
   datosIniciales,
@@ -27,8 +26,8 @@ const COLORES = [
   { c: C.rojo, label: "Dolor" },
   { c: C.naranjo, label: "Molestia" },
   { c: C.azul, label: "Hormigueo" },
-  { c: C.go, label: "Verde" },
-  { c: C.ink, label: "Negro" },
+  { c: C.go, label: "Plan y mejora" },
+  { c: C.ink, label: "Notas" },
 ];
 
 const hojaVacia = (formato: Formato = "vertical"): Hoja => ({ formato, items: [], strokes: [] });
@@ -127,7 +126,9 @@ export function Pizarra() {
   const [color, setColor] = useState(C.rojo);
   const [grosor, setGrosor] = useState(10);
   const [iniciales, setIniciales] = useState("");
-  const [panel, setPanel] = useState<"agregar" | "plantillas" | "evaluacion" | null>(null);
+  const [panel, setPanel] = useState<"biblioteca" | "evaluacion" | null>(null);
+  const [temaPanel, setTemaPanel] = useState<string | null>(null);
+  const [enBlanco, setEnBlanco] = useState(false);
   const [live, setLive] = useState<Stroke | null>(null);
   const [lapiz, setLapiz] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -387,6 +388,7 @@ export function Pizarra() {
     setSel(null);
     setIniciales("");
     setConfirmarNueva(false);
+    setEnBlanco(false);
   };
 
   const enviar = async () => {
@@ -439,111 +441,87 @@ export function Pizarra() {
       on ? "bg-[#1D2433] text-white border-[#1D2433]" : "bg-white text-[#1D2433] border-[#E3E5E8] hover:border-[#1D2433]"
     }`;
 
+  const todoVacio = hojas.every((h) => h.items.length === 0 && h.strokes.length === 0);
+  const mostrarInicio = todoVacio && !enBlanco && panel === null;
+  const abrirBiblioteca = (tema: string | null = null) => {
+    setTemaPanel(tema);
+    setPanel("biblioteca");
+    setTimeout(() => document.getElementById("pizarra-panel")?.scrollIntoView({ behavior: "smooth", block: "start" }), 30);
+  };
+  const seg = (on: boolean) =>
+    `px-3.5 py-2 text-[15px] font-semibold cursor-pointer transition-colors ${on ? "bg-[#1D2433] text-white" : "bg-white text-[#1D2433] hover:bg-[#F6F7F8]"}`;
+
   return (
-    <div className="space-y-6" id="pizarra">
+    <div className="space-y-5" id="pizarra">
       <header className="max-w-3xl">
-        <h1 className="font-display text-[34px] sm:text-5xl font-bold tracking-[-0.03em] text-[#1D2433]">Pizarra de consulta</h1>
-        <p className="font-serif text-[18px] sm:text-[19px] leading-relaxed text-[#5A6170] mt-3">
-          Arma la explicación con dibujos y gráficos listos, escribe o dibuja encima y envíale la imagen a tu paciente. Si no te gusta dibujar, parte con una plantilla.
+        <h1 className="font-display text-[32px] sm:text-5xl font-bold tracking-[-0.03em] text-[#1D2433]">Pizarra de consulta</h1>
+        <p className="hidden sm:block font-serif text-[19px] leading-relaxed text-[#5A6170] mt-3">
+          Elige de qué quieres hablar, ajusta los gráficos, dibuja encima y envíale la imagen a tu paciente.
         </p>
       </header>
 
-      {/* Barra de herramientas */}
-      <div className="flex flex-wrap items-center gap-2.5">
-        <button type="button" onClick={() => setPanel(panel === "plantillas" ? null : "plantillas")} className="px-4 py-2.5 rounded-[10px] text-[16px] font-semibold bg-[#0F5C4D] text-white cursor-pointer hover:bg-[#0B4A3E]">
-          Plantillas
-        </button>
-        <button type="button" onClick={() => setPanel(panel === "evaluacion" ? null : "evaluacion")} className="px-4 py-2.5 rounded-[10px] text-[16px] font-semibold bg-[#0F5C4D] text-white cursor-pointer hover:bg-[#0B4A3E]">
-          Desde mi evaluación
-        </button>
-        <button type="button" onClick={() => setPanel(panel === "agregar" ? null : "agregar")} className="px-4 py-2.5 rounded-[10px] text-[16px] font-semibold bg-[#0F5C4D] text-white cursor-pointer hover:bg-[#0B4A3E]">
-          Agregar
-        </button>
-        <span className="w-px h-8 bg-[#E3E5E8] mx-1" />
-        <button type="button" className={btn(modo === "mover")} onClick={() => setModo("mover")}>Mover</button>
-        <button type="button" className={btn(modo === "dibujar")} onClick={() => { setModo("dibujar"); setSel(null); }}>Dibujar</button>
-        <button type="button" className={btn(modo === "borrar")} onClick={() => { setModo("borrar"); setSel(null); }}>Borrar trazos</button>
-        <button type="button" className={btn(false)} onClick={deshacer} disabled={!hist.current.length}>Deshacer</button>
-      </div>
-
-      {modo === "dibujar" && (
-        <div className="flex flex-wrap items-center gap-3">
-          {COLORES.map((c) => (
-            <button key={c.c} type="button" onClick={() => setColor(c.c)} className={`flex items-center gap-2 px-3 py-2 rounded-[10px] border-[1.5px] text-[15px] font-semibold cursor-pointer ${color === c.c ? "border-[#1D2433]" : "border-[#E3E5E8]"}`}>
-              <span className="w-4 h-4 rounded-full" style={{ background: c.c }} />
-              {c.label}
-            </button>
-          ))}
-          <label className="flex items-center gap-2 text-[15px] text-[#5A6170]">
-            Grosor
-            <input type="range" min={4} max={28} value={grosor} onChange={(e) => setGrosor(Number(e.target.value))} className="accent-[#0F5C4D]" />
-          </label>
-          {lapiz && <span className="text-[15px] text-[#5A6170]">Lápiz detectado: el lápiz dibuja y el dedo mueve.</span>}
-        </div>
+      {mostrarInicio && (
+        <InicioPizarra onTema={(id) => abrirBiblioteca(id)} onEvaluacion={() => setPanel("evaluacion")} onBlanco={() => setEnBlanco(true)} />
       )}
 
-      {/* Menús */}
       {panel && (
-        <div className="rounded-[18px] border-[1.5px] border-[#E3E5E8] bg-white p-5 sm:p-6">
-          <div className="flex items-center justify-between mb-4">
-            <h2 className="font-display text-2xl font-bold text-[#1D2433]">{panel === "agregar" ? "Agregar a la hoja" : panel === "evaluacion" ? "Armar desde mi evaluación" : "Empezar con una plantilla"}</h2>
-            <button type="button" onClick={() => setPanel(null)} className="text-[16px] font-semibold text-[#0F5C4D] underline underline-offset-4 cursor-pointer">Cerrar</button>
-          </div>
+        <div id="pizarra-panel" className="scroll-mt-24">
           {panel === "evaluacion" ? (
-            <PanelEvaluacion onArmar={usarEvaluacion} />
-          ) : panel === "plantillas" ? (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-              {PLANTILLAS.map((p) => (
-                <button key={p.nombre} type="button" onClick={() => usarPlantilla(p)} className="text-left rounded-[14px] bg-[#F6F7F8] p-4 hover:bg-[#EEF0F2] cursor-pointer">
-                  <span className="block font-display text-[19px] font-bold text-[#1D2433]">{p.nombre}</span>
-                  <span className="block text-[15px] text-[#5A6170] mt-1">{p.ayuda}</span>
-                </button>
-              ))}
-              <p className="sm:col-span-2 lg:col-span-3 text-[14px] text-[#5A6170]">Si la hoja actual tiene algo, la plantilla se abre en una hoja nueva.</p>
+            <div className="rounded-[18px] border-[1.5px] border-[#E3E5E8] bg-white p-5 sm:p-6">
+              <div className="flex items-center justify-between mb-4">
+                <h2 className="font-display text-2xl font-bold text-[#1D2433]">Armar desde mi evaluación</h2>
+                <button type="button" onClick={() => setPanel(null)} className="text-[16px] font-semibold text-[#0F5C4D] underline underline-offset-4 cursor-pointer">Cerrar</button>
+              </div>
+              <PanelEvaluacion onArmar={usarEvaluacion} />
             </div>
           ) : (
-            <div className="space-y-5 max-h-[60vh] overflow-y-auto pr-1">
-              {CATALOGO.map((g) => (
-                <div key={g.grupo}>
-                  <h3 className="font-display text-[18px] font-bold text-[#1D2433] mb-2">{g.grupo}</h3>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
-                    {g.items.map((en) => (
-                      <button key={en.nombre} type="button" onClick={() => agregar(en)} className="text-left rounded-[12px] bg-[#F6F7F8] px-4 py-3 hover:bg-[#EEF0F2] cursor-pointer">
-                        <span className="block text-[16px] font-semibold text-[#1D2433]">{en.nombre}</span>
-                        <span className="block text-[14px] text-[#5A6170]">{en.ayuda}</span>
-                      </button>
-                    ))}
-                  </div>
-                </div>
-              ))}
-            </div>
+            <Biblioteca
+              key={temaPanel ?? "todo"}
+              temaInicial={temaPanel}
+              onAgregar={agregar}
+              onPlantilla={usarPlantilla}
+              onEvaluacion={() => setPanel("evaluacion")}
+              onCerrar={() => setPanel(null)}
+            />
           )}
         </div>
       )}
 
-      {/* Hojas */}
-      <div className="flex flex-wrap items-center gap-2">
-        {hojas.map((_, i) => (
-          <button key={i} type="button" onClick={() => { setIdx(i); setSel(null); }} className={btn(i === idx)}>
-            Hoja {i + 1}
-          </button>
-        ))}
-        {hojas.length < 8 && (
-          <>
-            <button type="button" onClick={() => nuevaHoja("vertical")} className={btn(false)}>+ Hoja vertical</button>
-            <button type="button" onClick={() => nuevaHoja("horizontal")} className={btn(false)}>+ Hoja horizontal</button>
-          </>
-        )}
-        {hojas.length > 1 && (
-          <button type="button" onClick={borrarHoja} className="text-[15px] text-[#c0392b] font-semibold underline underline-offset-4 cursor-pointer ml-1">Quitar esta hoja</button>
-        )}
-      </div>
+      {!mostrarInicio && (
+      <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_360px] gap-6 items-start">
+        <div className="space-y-3">
+          {/* Barra pegada a la hoja: solo lo que se usa mientras explicas */}
+          <div className="flex flex-wrap items-center gap-2">
+            <button type="button" onClick={() => (panel === "biblioteca" ? setPanel(null) : abrirBiblioteca(temaPanel))} className="px-4 py-2 rounded-[10px] text-[15px] font-semibold bg-[#0F5C4D] text-white cursor-pointer hover:bg-[#0B4A3E]">
+              + Agregar
+            </button>
+            <div className="inline-flex rounded-[10px] border-[1.5px] border-[#E3E5E8] overflow-hidden">
+              <button type="button" className={seg(modo === "mover")} onClick={() => setModo("mover")}>Mover</button>
+              <button type="button" className={seg(modo === "dibujar")} onClick={() => { setModo("dibujar"); setSel(null); }}>Dibujar</button>
+              <button type="button" className={seg(modo === "borrar")} onClick={() => { setModo("borrar"); setSel(null); }}>Borrar</button>
+            </div>
+            <button type="button" onClick={deshacer} disabled={!hist.current.length} aria-label="Deshacer" className="px-3.5 py-2 rounded-[10px] text-[15px] font-semibold border-[1.5px] border-[#E3E5E8] text-[#1D2433] disabled:opacity-40 cursor-pointer">↶<span className="hidden sm:inline"> Deshacer</span></button>
+          </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_380px] gap-6 items-start">
-        <div>
+          {modo === "dibujar" && (
+            <div className="flex flex-wrap items-center gap-2">
+              {COLORES.map((c) => (
+                <button key={c.c} type="button" onClick={() => setColor(c.c)} className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-full border-[1.5px] text-[14px] font-semibold cursor-pointer ${color === c.c ? "border-[#1D2433]" : "border-[#E3E5E8]"}`}>
+                  <span className="w-3.5 h-3.5 rounded-full" style={{ background: c.c }} />
+                  {c.label}
+                </button>
+              ))}
+              <label className="flex items-center gap-2 text-[14px] text-[#5A6170]">
+                Grosor
+                <input type="range" min={4} max={28} value={grosor} onChange={(e) => setGrosor(Number(e.target.value))} className="accent-[#0F5C4D] w-24" />
+              </label>
+              {lapiz && <span className="text-[14px] text-[#5A6170]">Lápiz detectado: el lápiz dibuja y el dedo mueve.</span>}
+            </div>
+          )}
+
           <div
             className="mx-auto rounded-[16px] border-[1.5px] border-[#E3E5E8] overflow-hidden bg-white shadow-[0_1px_0_#E3E5E8]"
-            style={{ maxWidth: `calc(76vh * ${HW / HH})` }}
+            style={{ maxWidth: `calc(78vh * ${HW / HH})` }}
           >
             <HojaSVG
               hoja={hoja}
@@ -555,8 +533,26 @@ export function Pizarra() {
             />
           </div>
           {hoja.items.length === 0 && hoja.strokes.length === 0 && (
-            <p className="text-center text-[16px] text-[#5A6170] mt-3">Hoja vacía. Toca “Plantillas” o “Agregar” para empezar, o “Dibujar” para hacerlo a mano.</p>
+            <p className="text-center text-[15px] text-[#5A6170]">Hoja vacía. Toca “+ Agregar” para elegir un tema o un gráfico, o “Dibujar” para hacerlo a mano.</p>
           )}
+
+          {/* Hojas */}
+          <div className="flex flex-wrap items-center justify-center gap-2 pt-1">
+            {hojas.map((_, i) => (
+              <button key={i} type="button" onClick={() => { setIdx(i); setSel(null); }} className={`px-3 py-1.5 rounded-full text-[14px] font-semibold border-[1.5px] cursor-pointer ${i === idx ? "bg-[#1D2433] text-white border-[#1D2433]" : "bg-white text-[#1D2433] border-[#E3E5E8]"}`}>
+                Hoja {i + 1}
+              </button>
+            ))}
+            {hojas.length < 8 && (
+              <>
+                <button type="button" onClick={() => nuevaHoja("vertical")} className="px-3 py-1.5 rounded-full text-[14px] font-semibold border-[1.5px] border-dashed border-[#C9CDD3] text-[#5A6170] cursor-pointer">+ Vertical</button>
+                <button type="button" onClick={() => nuevaHoja("horizontal")} className="px-3 py-1.5 rounded-full text-[14px] font-semibold border-[1.5px] border-dashed border-[#C9CDD3] text-[#5A6170] cursor-pointer">+ Horizontal</button>
+              </>
+            )}
+            {hojas.length > 1 && (
+              <button type="button" onClick={borrarHoja} className="text-[14px] text-[#c0392b] font-semibold underline underline-offset-4 cursor-pointer ml-1">Quitar esta hoja</button>
+            )}
+          </div>
         </div>
 
         {/* Panel lateral: editar elemento y enviar */}
@@ -579,7 +575,7 @@ export function Pizarra() {
             </div>
           ) : (
             <div className="rounded-[18px] bg-[#F6F7F8] p-5 text-[16px] text-[#5A6170] leading-relaxed">
-              Toca un elemento para editarlo. Con “Dibujar” marcas encima de todo: dónde duele, flechas o lo que necesites.
+              Toca un gráfico para editar sus textos o cambiar su tamaño. Con “Dibujar” marcas encima: dónde duele, flechas o lo que necesites.
             </div>
           )}
 
@@ -601,6 +597,7 @@ export function Pizarra() {
           </div>
         </aside>
       </div>
+      )}
 
       {/* Copias ocultas para crear las imágenes */}
       {exportando && (
