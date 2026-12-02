@@ -85,6 +85,8 @@ La mayoría de las personas mejora, aunque puede tomar meses o incluso años. Ce
 
 El factor de riesgo con mejor evidencia es haber tenido antes una tendinopatía en las piernas. Para esas personas la guía sugiere subir el entrenamiento de forma gradual, fortalecer la pantorrilla antes de la temporada, abrigarse en invierno y, si hay alternativa, evitar las fluoroquinolonas (un tipo de antibiótico).
 
+Si te preguntas si el tendón se puede cortar, lo respondo en [este artículo](#/articulo/aquiles-se-me-puede-cortar-el-tendon).
+
 ### Lo que me llevo a la consulta
 
 De toda la guía, me quedo con tres cosas. La primera, que el diagnóstico se hace con las manos y la conversación, y que una ecografía con cambios no dice cómo le va a ir a esa persona. La segunda, que 12 semanas es el piso del tratamiento activo, no el techo, y que conviene decirlo desde el primer día para que nadie espere resultados en dos semanas. La tercera, que el momento de mayor riesgo es el retorno: volver en días se asocia a más recaídas, y mantener la fuerza de pantorrilla después de recuperarse es una forma simple de cuidarse.
@@ -912,6 +914,120 @@ Las guías se basan sobre todo en dolor lumbar, cervical, de rodilla y de hombro
         journal: 'British Journal of Sports Medicine, 54(2):79-86',
         doi: '10.1136/bjsports-2018-099878',
         title: 'What does best practice care for musculoskeletal pain look like? Eleven consistent recommendations from high-quality clinical practice guidelines: systematic review'
+      }
+    ]
+  },
+  {
+    id: '70',
+    slug: 'aquiles-se-me-puede-cortar-el-tendon',
+    title: '¿Se me puede cortar el tendón de Aquiles?',
+    subtitle: 'Es una de las primeras preguntas que hace alguien con tendinopatía de Aquiles, y la guía holandesa no la responde directamente. Esto es lo que dicen los estudios y cómo lo converso en la consulta.',
+    categoryType: 'segmento',
+    categoryValue: 'tobillo-pie',
+    categoryLabel: 'Tobillo y pie',
+    audience: 'ambos',
+    date: '2 de Diciembre, 2026',
+    author: 'Lukas · MyoKine',
+    readingTime: 5,
+    summary: 'Tener tendinopatía de Aquiles se asocia a un riesgo algo mayor de que el tendón se corte, pero sigue siendo poco frecuente. Hay factores que suman riesgo y otros que están en tus manos, y el ejercicio está entre estos últimos.',
+    pullQuote: 'El ejercicio no es lo que pone en riesgo al tendón. Es lo que lo prepara.',
+    content: `Cuando alguien llega con dolor en el tendón de Aquiles, muchas veces la pregunta de fondo no es "¿cuándo se me pasa?", sino "¿se me puede cortar?". A veces lo dicen directo. Otras veces aparece cuando les propongo hacer ejercicio con carga y se quedan mirando el pie con desconfianza.
+
+Es una pregunta razonable. Casi todos conocen a alguien, o vieron a un futbolista, a quien se le cortó el Aquiles jugando. Y si el tendón ya duele, la idea de que esté "a punto de ceder" se instala fácil.
+
+En la [guía holandesa](#/articulo/guia-holandesa-tendinopatia-aquiles-de-vos-2021) esta pregunta no tiene un módulo propio, así que junté lo que dicen los estudios para poder responderla con honestidad.
+
+### ¿Tener tendinopatía aumenta el riesgo?
+
+Algo, sí. Un estudio con una base de datos de salud de Estados Unidos (Yasui y colaboradores, 2017) siguió a personas con diagnóstico de tendinopatía de Aquiles y encontró que **cerca del 4% tuvo después una rotura del tendón**. Las personas mayores fueron las más vulnerables.
+
+Dicho al revés: **unas 96 de cada 100 personas con tendinopatía no tuvieron una rotura** durante ese seguimiento. Además, es un estudio hecho con códigos de diagnóstico, que no permiten saber bien qué tan intenso era el cuadro, qué tratamiento recibió cada persona ni si hacía ejercicio. Sirve para dimensionar, no para predecir lo que le va a pasar a alguien en particular.
+
+Una revisión sistemática sobre factores de riesgo de rotura (Xergia y colaboradores, 2023) incluyó la tendinopatía en la lista, junto con otros factores, pero con **certeza de la evidencia baja o muy baja** para todos ellos. Su conclusión es que la rotura es multifactorial: rara vez hay una sola causa.
+
+### Lo que pasa dentro del tendón
+
+Un estudio clásico (Kannus y Józsa, 1991) analizó al microscopio casi 900 tendones que se habían cortado de forma espontánea y los comparó con tendones de personas sanas que murieron por accidentes. Ninguno de los tendones cortados tenía una estructura completamente normal. Pero el dato que más me sirve es otro: **un tercio de los tendones de personas sanas, que nunca habían consultado por dolor, también tenían esos cambios**.
+
+Eso dice dos cosas. Que los cambios en la estructura del tendón son comunes con los años, aunque no duelan. Y que muchas personas que tienen una rotura no habían sentido nada antes. El dolor no es una cuenta regresiva hacia la rotura. Más bien, cuando hay dolor, hay una oportunidad para consultar y empezar a cargar el tendón de forma ordenada.
+
+### Lo que sí suma riesgo
+
+[[figura:aquiles-riesgo-corte]]
+
+Dos factores merecen atención especial porque dependen de decisiones médicas:
+
+- **Antibióticos fluoroquinolonas** (como ciprofloxacino o levofloxacino). En datos nacionales de Dinamarca (Rasmussen y colaboradores, 2024), su uso se asoció a más roturas de Aquiles, sobre todo con dosis más altas y en los 30 días posteriores. Por eso la guía holandesa sugiere evitarlos, si hay otra alternativa, en personas con antecedentes de tendinopatía.
+- **Infiltraciones de corticoides.** La guía holandesa pide cautela con ellas. En una revisión Cochrane sobre inyecciones para tendinopatía de Aquiles (Kearney y colaboradores, 2015), el único evento adverso grave registrado fue una rotura, en un estudio con corticoides.
+
+En ambos casos, lo útil es que la persona sepa que puede comentarle a su médico que tiene un tendón sensible. No se trata de rechazar un tratamiento por miedo, sino de que la decisión se tome con esa información sobre la mesa.
+
+### ¿Y el ejercicio?
+
+Es la duda más importante, porque es la que puede hacer que alguien deje de moverse. El ejercicio de pantorrilla progresivo es el tratamiento base de la tendinopatía de Aquiles. En una revisión con metaanálisis en red de 29 ensayos (van der Vlist y colaboradores, 2021), los autores sugieren partir por ahí porque es fácil de indicar, de bajo costo y con pocos efectos adversos.
+
+El tendón responde a la carga: cuando se carga de forma gradual, se adapta. Lo que se asocia a problemas son los cambios bruscos, como volver al deporte en pocos días después de semanas sin hacer nada. Por eso el ejercicio no es lo que pone en riesgo al tendón. Es lo que lo prepara.
+
+### Una forma de responderlo en la consulta
+
+Algo así me ha funcionado, ajustándolo a cada persona:
+
+> "Es una duda muy común y tiene sentido que te preocupe. Que el tendón se corte es poco frecuente, incluso en personas con dolor como el tuyo. Hay cosas que suman algo de riesgo, como algunos antibióticos o las infiltraciones de corticoides, y por eso vale la pena que tu médico sepa que tienes este tendón sensible. Pero el ejercicio que vamos a hacer no te pone en riesgo: va subiendo de a poco y lo ajustamos según cómo responde tu tendón. Es la forma de que se vuelva más fuerte."
+
+Si la persona tiene factores que sí suman riesgo, como una infiltración reciente o uso de fluoroquinolonas, lo converso igual de claro y ajusto la progresión con más calma.
+
+### Señales para consultar de inmediato
+
+Aunque es poco frecuente, conviene que la persona sepa reconocerla: **una sensación de golpe o "patada" en la parte de atrás del tobillo**, a veces con un chasquido, seguida de dificultad para empujar con el pie o pararse en la punta. En ese caso, lo indicado es consultar ese mismo día.
+
+### Lo que me llevo
+
+Me quedo con que la respuesta honesta tiene dos partes. Sí, hay un riesgo algo mayor y hay factores que conviene conocer. Y no, ese riesgo no es motivo para dejar de moverse, porque la carga gradual es justamente lo que el tendón necesita. Lo que más puede cuidar a alguien es entender esto, tener un plan de ejercicio que pueda sostener y no apurar el retorno.
+
+### Límites
+
+La evidencia sobre factores de riesgo de rotura es de certeza baja: viene sobre todo de bases de datos y estudios observacionales, que muestran asociaciones y no causas. El estudio de Kannus y Józsa es antiguo y se hizo en población urbana de Hungría. Ninguno de estos estudios permite predecir quién va a tener una rotura.`,
+    references: [
+      {
+        author: 'Yasui Y, Tonogai I, Rosenbaum AJ, Shimozono Y, Kawano H, Kennedy JG.',
+        year: '2017',
+        journal: 'BioMed Research International, 2017:7021862',
+        doi: '10.1155/2017/7021862',
+        title: 'The risk of Achilles tendon rupture in the patients with Achilles tendinopathy: healthcare database analysis in the United States'
+      },
+      {
+        author: 'Xergia SA, Tsarbou C, Liveris NI, Hadjithoma M, Tzanetakou IP.',
+        year: '2023',
+        journal: 'The Physician and Sportsmedicine, 51(6):506-516',
+        doi: '10.1080/00913847.2022.2085505',
+        title: 'Risk factors for Achilles tendon rupture: an updated systematic review'
+      },
+      {
+        author: 'Kannus P, Józsa L.',
+        year: '1991',
+        journal: 'The Journal of Bone and Joint Surgery. American Volume, 73(10):1507-1525',
+        title: 'Histopathological changes preceding spontaneous rupture of a tendon. A controlled study of 891 patients'
+      },
+      {
+        author: 'Rasmussen PV, Strange JE, Holt A.',
+        year: '2024',
+        journal: 'Journal of Sport and Health Science, 13(6):749-750',
+        doi: '10.1016/j.jshs.2024.04.001',
+        title: 'Oral fluoroquinolones and the risk of Achilles tendon rupture'
+      },
+      {
+        author: 'Kearney RS, Parsons N, Metcalfe D, Costa ML.',
+        year: '2015',
+        journal: 'Cochrane Database of Systematic Reviews, (5):CD010960',
+        doi: '10.1002/14651858.CD010960.pub2',
+        title: 'Injection therapies for Achilles tendinopathy'
+      },
+      {
+        author: 'van der Vlist AC, Winters M, Weir A, et al.',
+        year: '2021',
+        journal: 'British Journal of Sports Medicine, 55(5):249-256',
+        doi: '10.1136/bjsports-2019-101872',
+        title: 'Which treatment is most effective for patients with Achilles tendinopathy? A living systematic review with network meta-analysis of 29 randomised controlled trials'
       }
     ]
   }

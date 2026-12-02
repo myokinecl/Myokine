@@ -650,6 +650,34 @@ const LISTA: Figura[] = [
       },
     ],
   },
+  {
+    id: "aquiles-riesgo-corte",
+    tipo: "lista",
+    titulo: "¿Se me puede cortar el tendón?",
+    bajada: "Es poco frecuente. Estos factores se han asociado a más riesgo, con evidencia de certeza baja.",
+    fuente: "Xergia et al. 2023 · Yasui et al. 2017 · Rasmussen et al. 2024",
+    columnas: [
+      {
+        titulo: "Se asocia a más riesgo",
+        puntos: [
+          "Tener más edad",
+          "Infiltraciones de corticoides en o cerca del tendón",
+          "Antibióticos fluoroquinolonas, sobre todo el primer mes",
+          "Diabetes y algunas enfermedades renales o hormonales",
+          "Practicar deportes con saltos, piques y frenadas",
+        ],
+      },
+      {
+        titulo: "Lo que sí está en tus manos",
+        puntos: [
+          "Seguir un tratamiento activo de al menos 12 semanas",
+          "Fortalecer la pantorrilla y mantenerla fuerte después",
+          "Volver al deporte de forma gradual, no en días",
+          "Avisar a tu médico que tienes un tendón sensible antes de un antibiótico o una infiltración",
+        ],
+      },
+    ],
+  },
 ];
 
 export const FIGURAS: Record<string, Figura> = Object.fromEntries(LISTA.map((f) => [f.id, f]));

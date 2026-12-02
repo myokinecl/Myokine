@@ -135,6 +135,7 @@ export function Pizarra() {
   const [aviso, setAviso] = useState("");
   const [confirmarNueva, setConfirmarNueva] = useState(false);
   const [exportando, setExportando] = useState(false);
+  const [presentando, setPresentando] = useState(false);
 
   const svgEl = useRef<SVGSVGElement | null>(null);
   const exportRefs = useRef<(SVGSVGElement | null)[]>([]);
@@ -348,6 +349,11 @@ export function Pizarra() {
     const k = (e: KeyboardEvent) => {
       const tag = (e.target as HTMLElement)?.tagName;
       if (tag === "INPUT" || tag === "TEXTAREA") return;
+      if (presentando) {
+        if (e.key === "ArrowRight" || e.key === "PageDown") { e.preventDefault(); irA(idx + 1); return; }
+        if (e.key === "ArrowLeft" || e.key === "PageUp") { e.preventDefault(); irA(idx - 1); return; }
+        if (e.key === "Escape") { salirPresentacion(); return; }
+      }
       if ((e.key === "Backspace" || e.key === "Delete") && sel) {
         e.preventDefault();
         accionSel("eliminar");
@@ -360,6 +366,42 @@ export function Pizarra() {
     window.addEventListener("keydown", k);
     return () => window.removeEventListener("keydown", k);
   });
+
+  const irA = (i: number) => {
+    if (i < 0 || i >= hojas.length) return;
+    setIdx(i);
+    setSel(null);
+  };
+
+  const presentar = () => {
+    setSel(null);
+    setModo("mover");
+    setPresentando(true);
+    try {
+      document.documentElement.requestFullscreen?.().catch(() => {});
+    } catch {
+      /* algunos navegadores (iPad) no permiten pantalla completa: queda igual en la ventana */
+    }
+  };
+
+  const salirPresentacion = () => {
+    setPresentando(false);
+    setModo("mover");
+    try {
+      if (document.fullscreenElement) document.exitFullscreen?.().catch(() => {});
+    } catch {
+      /* nada */
+    }
+  };
+
+  // Si se sale de pantalla completa con la tecla del sistema, cerrar también la presentación
+  useEffect(() => {
+    const f = () => {
+      if (!document.fullscreenElement) setPresentando((p) => (p ? false : p));
+    };
+    document.addEventListener("fullscreenchange", f);
+    return () => document.removeEventListener("fullscreenchange", f);
+  }, []);
 
   const nuevaHoja = (formato: Formato) => {
     commit();
@@ -487,7 +529,7 @@ export function Pizarra() {
         </div>
       )}
 
-      {!mostrarInicio && (
+      {!mostrarInicio && !presentando && (
       <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_360px] gap-6 items-start">
         <div className="space-y-3">
           {/* Barra pegada a la hoja: solo lo que se usa mientras explicas */}
@@ -501,6 +543,9 @@ export function Pizarra() {
               <button type="button" className={seg(modo === "borrar")} onClick={() => { setModo("borrar"); setSel(null); }}>Borrar</button>
             </div>
             <button type="button" onClick={deshacer} disabled={!hist.current.length} aria-label="Deshacer" className="px-3.5 py-2 rounded-[10px] text-[15px] font-semibold border-[1.5px] border-[#E3E5E8] text-[#1D2433] disabled:opacity-40 cursor-pointer">↶<span className="hidden sm:inline"> Deshacer</span></button>
+            <button type="button" onClick={presentar} className="ml-auto px-4 py-2 rounded-[10px] text-[15px] font-semibold border-[1.5px] border-[#1D2433] text-[#1D2433] cursor-pointer hover:bg-[#F6F7F8]">
+              Presentar
+            </button>
           </div>
 
           {modo === "dibujar" && (
@@ -597,6 +642,70 @@ export function Pizarra() {
           </div>
         </aside>
       </div>
+      )}
+
+      {presentando && (
+        <div className="fixed inset-0 z-[100] bg-[#F6F7F8] flex flex-col" role="dialog" aria-label="Presentación de la pizarra">
+          <div className="flex items-center gap-2 px-3 sm:px-5 py-2.5 bg-white border-b-[1.5px] border-[#E3E5E8]">
+            <span className="font-display text-[16px] font-semibold text-[#1D2433]">
+              Hoja {idx + 1} de {hojas.length}
+            </span>
+            <div className="inline-flex rounded-[10px] border-[1.5px] border-[#E3E5E8] overflow-hidden ml-2">
+              <button type="button" className={seg(modo !== "dibujar")} onClick={() => setModo("mover")}>Mostrar</button>
+              <button type="button" className={seg(modo === "dibujar")} onClick={() => { setModo("dibujar"); setSel(null); }}>Marcar</button>
+            </div>
+            {modo === "dibujar" && (
+              <div className="hidden sm:flex items-center gap-1.5">
+                {COLORES.slice(0, 4).map((c) => (
+                  <button key={c.c} type="button" onClick={() => setColor(c.c)} aria-label={c.label} title={c.label} className={`w-8 h-8 rounded-full border-[3px] cursor-pointer ${color === c.c ? "border-[#1D2433]" : "border-white"}`} style={{ background: c.c }} />
+                ))}
+                <button type="button" onClick={deshacer} disabled={!hist.current.length} aria-label="Deshacer" className="px-2.5 py-1 rounded-[8px] text-[15px] font-semibold text-[#1D2433] disabled:opacity-40 cursor-pointer">↶</button>
+              </div>
+            )}
+            <button type="button" onClick={salirPresentacion} className="ml-auto px-4 py-2 rounded-[10px] text-[15px] font-semibold text-[#0F5C4D] underline underline-offset-4 cursor-pointer">
+              Salir
+            </button>
+          </div>
+
+          <div className="flex-1 min-h-0 flex items-center justify-center p-3 sm:p-6">
+            <div
+              className="rounded-[14px] overflow-hidden bg-white shadow-[0_1px_0_#E3E5E8] border-[1.5px] border-[#E3E5E8]"
+              style={{
+                width: `min(100%, calc((100dvh - 150px) * ${TAM[hoja.formato].w / TAM[hoja.formato].h}))`,
+              }}
+            >
+              <HojaSVG
+                hoja={hoja}
+                iniciales={iniciales}
+                sel={null}
+                live={live}
+                svgRef={(el) => (svgEl.current = el)}
+                handlers={modo === "dibujar" ? { onPointerDown: onDown, onPointerMove: onMove, onPointerUp: onUp } : undefined}
+              />
+            </div>
+          </div>
+
+          <div className="flex items-center justify-between gap-3 px-3 sm:px-5 py-3 bg-white border-t-[1.5px] border-[#E3E5E8]">
+            <button type="button" onClick={() => irA(idx - 1)} disabled={idx === 0} className="px-5 py-3 rounded-[10px] text-[16px] font-semibold border-[1.5px] border-[#E3E5E8] text-[#1D2433] disabled:opacity-30 cursor-pointer">
+              Anterior
+            </button>
+            <div className="flex items-center gap-1.5" aria-hidden="true">
+              {hojas.map((_, i) => (
+                <span key={i} className={`h-2 rounded-full transition-all ${i === idx ? "w-6 bg-[#1D2433]" : "w-2 bg-[#C9CDD3]"}`} />
+              ))}
+            </div>
+            {idx < hojas.length - 1 ? (
+              <button type="button" onClick={() => irA(idx + 1)} className="px-5 py-3 rounded-[10px] text-[16px] font-semibold bg-[#1D2433] text-white cursor-pointer">
+                Siguiente
+              </button>
+            ) : (
+              <button type="button" onClick={async () => { await enviar(); }} disabled={busy} className="px-5 py-3 rounded-[10px] text-[16px] font-semibold bg-[#0F5C4D] text-white hover:bg-[#0B4A3E] disabled:opacity-60 cursor-pointer">
+                {busy ? "Creando imagen…" : "Enviar al paciente"}
+              </button>
+            )}
+          </div>
+          {aviso && <p className="absolute bottom-20 left-1/2 -translate-x-1/2 rounded-[10px] bg-[#1D2433] text-white px-4 py-2 text-[15px]">{aviso}</p>}
+        </div>
       )}
 
       {/* Copias ocultas para crear las imágenes */}
