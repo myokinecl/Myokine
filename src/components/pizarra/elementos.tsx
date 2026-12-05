@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { C, FONT, PALETA_TORTA, altoListas, altoMeta, altoMotivo, base, filasEscucha, filasPlan, filasTiempo, lineas, type Item } from "./modelo";
+import { C, FONT, HALLAZGOS, PALETA_TORTA, altoListas, filasTraductor, altoMeta, altoMotivo, base, filasEscucha, filasPlan, filasTiempo, lineas, type Item } from "./modelo";
 
 // Dibujo de cada elemento en sus coordenadas base (sin escalar).
 
@@ -768,6 +768,185 @@ function Escucha({ it }: { it: Item }) {
   );
 }
 
+// ---------- Miedo y creencias ----------
+/** Píldora de texto centrada en (cx, cy). */
+function Pildora({ cx, cy, texto, max = 18, fill, stroke, c = C.ink, wTxt = 600 }: { key?: string | number; cx: number; cy: number; texto: string; max?: number; fill: string; stroke: string; c?: string; wTxt?: number }) {
+  const ls = lineas(texto, max).slice(0, 3);
+  const bw = Math.max(130, 34 + Math.max(...ls.map((l) => l.length)) * 11.2);
+  const bh = 22 + ls.length * 25;
+  return (
+    <g>
+      <rect x={cx - bw / 2} y={cy - bh / 2} width={bw} height={bh} rx={16} fill={fill} stroke={stroke} strokeWidth={2} />
+      {ls.map((l, k) => (
+        <T key={k} x={cx} y={cy - bh / 2 + 31 + k * 25} s={19} w={wTxt} a="middle" c={c}>{l}</T>
+      ))}
+    </g>
+  );
+}
+
+function Miedo({ it }: { it: Item }) {
+  const { w, h } = base(it);
+  const nodos: string[] = it.d.circulo.slice(0, 6);
+  const n = Math.max(3, nodos.length);
+  const cx = 262, cy = 350, r = 200;
+  const ang = (i: number) => -Math.PI / 2 + (2 * Math.PI * i) / n;
+  const pt = (a: number, rr = r) => [cx + rr * Math.cos(a), cy + rr * Math.sin(a)];
+  const salida: string[] = it.d.salida.slice(0, 4);
+  const conSalida = it.d.mostrarSalida !== false;
+  const sx = 680;
+  const sy = (i: number) => 270 + i * (270 / Math.max(1, salida.length - 1));
+  const medio = (t: string) => (22 + lineas(t, 15).slice(0, 3).length * 25) / 2;
+  return (
+    <Tarjeta w={w} h={h} titulo={it.d.titulo}>
+      <circle cx={cx} cy={cy} r={r} fill="none" stroke={C.rojo} strokeOpacity={0.45} strokeWidth={4} strokeDasharray="12 10" />
+      {nodos.map((_, i) => {
+        const a = (ang(i) + ang(i + 1)) / 2;
+        const [x, y] = pt(a);
+        const deg = (a * 180) / Math.PI + 90;
+        return <path key={"f" + i} d="M-11,-9 L11,0 L-11,9 Z" transform={`translate(${x} ${y}) rotate(${deg})`} fill={C.rojo} />;
+      })}
+      {nodos.map((t, i) => {
+        const [x, y] = pt(ang(i));
+        return <Pildora key={i} cx={x} cy={y} texto={t} max={17} fill={i === 0 ? "#FBE9E7" : "#fff"} stroke={i === 0 ? C.rojo : "#E7B8B3"} />;
+      })}
+      <T x={cx} y={cy - 6} s={22} w={700} a="middle" c={C.rojo}>Mientras más</T>
+      <T x={cx} y={cy + 22} s={22} w={700} a="middle" c={C.rojo}>gira, más fuerte</T>
+      {conSalida && (
+        <g>
+          <T x={(cx + 80 + sx) / 2 + 20} y={cy - r - 16} s={22} w={700} a="middle" c={C.go}>La salida</T>
+          <path d={`M${cx + 82},${cy - r} H${sx - 30} Q${sx},${cy - r} ${sx},${cy - r + 30} V${sy(0) - medio(salida[0] || "") - 8}`} fill="none" stroke={C.go} strokeWidth={4} />
+          <path d="M-9,-8 L9,0 L-9,8 Z" transform={`translate(${sx} ${sy(0) - medio(salida[0] || "") - 9}) rotate(90)`} fill={C.go} />
+          {salida.map((t, i) => (
+            <g key={i}>
+              {i > 0 && <path d={`M${sx},${sy(i - 1) + medio(salida[i - 1])} L${sx},${sy(i) - medio(t) - 8}`} stroke={C.go} strokeWidth={4} />}
+              {i > 0 && <path d="M-9,-8 L9,0 L-9,8 Z" transform={`translate(${sx} ${sy(i) - medio(t) - 9}) rotate(90)`} fill={C.go} />}
+              <Pildora cx={sx} cy={sy(i)} texto={t} max={15} fill="#E3F0EA" stroke={C.go} />
+            </g>
+          ))}
+        </g>
+      )}
+      <T x={28} y={h - 46} s={19} c={C.ink2}>El miedo es comprensible: el cuerpo intenta protegerte.</T>
+      <T x={28} y={h - 20} s={15} c={C.ink2} i>Basado en el modelo de miedo y evitación de Vlaeyen y Linton</T>
+    </Tarjeta>
+  );
+}
+
+function BarraSeguridad({ x, y, ancho, valor, color, etiqueta }: { x: number; y: number; ancho: number; valor: number | null; color: string; etiqueta: string }) {
+  const v = valor === null || valor === undefined || (valor as unknown) === "" ? null : Math.max(0, Math.min(100, Number(valor)));
+  return (
+    <g>
+      <T x={x} y={y} s={17} c={C.ink2}>{etiqueta}</T>
+      <rect x={x} y={y + 12} width={ancho} height={26} rx={13} fill={C.soft} stroke={C.rule} strokeWidth={1.5} />
+      {v !== null && <rect x={x} y={y + 12} width={Math.max(26, (ancho * v) / 100)} height={26} rx={13} fill={color} />}
+      <T x={x + ancho} y={y} s={19} w={700} a="end" c={color}>{v === null ? "—" : `${v}%`}</T>
+    </g>
+  );
+}
+
+function Prediccion({ it }: { it: Item }) {
+  const { w, h } = base(it);
+  const act = lineas(it.d.actividad, 48).slice(0, 2);
+  const colW = (w - 28 * 2 - 24) / 2;
+  const x2 = 28 + colW + 24;
+  const top = 108 + act.length * 32 + 40;
+  const creo = lineas(it.d.creo, 24).slice(0, 5);
+  const paso = lineas(it.d.paso || "", 24).slice(0, 5);
+  const alto = 230;
+  return (
+    <Tarjeta w={w} h={h} titulo={it.d.titulo}>
+      <rect x={20} y={80} width={w - 40} height={act.length * 32 + 28} rx={14} fill={C.hl} />
+      {act.map((l, k) => (
+        <T key={k} x={40} y={114 + k * 32} s={25} w={700}>{l}</T>
+      ))}
+      <rect x={28} y={top} width={colW} height={alto} rx={16} fill="#FBE9E7" />
+      <T x={48} y={top + 38} s={19} w={700} c={C.rojo}>Lo que creo que va a pasar</T>
+      {creo.map((l, k) => (
+        <T key={k} x={48} y={top + 80 + k * 30} s={23} i>{l}</T>
+      ))}
+      <rect x={x2} y={top} width={colW} height={alto} rx={16} fill="#E3F0EA" />
+      <T x={x2 + 20} y={top + 38} s={19} w={700} c={C.go}>Lo que pasó</T>
+      {paso.length && paso[0] ? (
+        paso.map((l, k) => (
+          <T key={k} x={x2 + 20} y={top + 80 + k * 30} s={23} i>{l}</T>
+        ))
+      ) : (
+        <T x={x2 + 20} y={top + 80} s={19} c={C.ink2} i>Se escribe después de probar</T>
+      )}
+      <BarraSeguridad x={28} y={top + alto + 40} ancho={colW} valor={it.d.antes} color={C.rojo} etiqueta="Qué tan seguro estoy" />
+      <BarraSeguridad x={x2} y={top + alto + 40} ancho={colW} valor={it.d.despues} color={C.go} etiqueta="Qué tan seguro estoy ahora" />
+      <T x={28} y={h - 24} s={20} w={700} c={C.go}>{it.d.frase}</T>
+    </Tarjeta>
+  );
+}
+
+function Hallazgos({ it }: { it: Item }) {
+  const { w, h } = base(it);
+  const z = HALLAZGOS[it.d.zona] || HALLAZGOS.lumbar;
+  const x0 = 28, ancho = w - 56 - 70;
+  const colA = "#9AA3AE", colB = C.go;
+  return (
+    <Tarjeta w={w} h={h} titulo={z.titulo}>
+      <rect x={x0} y={98} width={22} height={16} rx={4} fill={colA} />
+      <T x={x0 + 30} y={113} s={18} c={C.ink2}>{z.edades[0]}</T>
+      <rect x={x0 + 230} y={98} width={22} height={16} rx={4} fill={colB} />
+      <T x={x0 + 260} y={113} s={18} c={C.ink2}>{z.edades[1]}</T>
+      {z.filas.map((f, i) => {
+        const y = 168 + i * 100;
+        return (
+          <g key={i}>
+            <T x={x0} y={y} s={22} w={700}>{f.n}</T>
+            <rect x={x0} y={y + 12} width={ancho} height={26} rx={8} fill={C.soft} />
+            <rect x={x0} y={y + 12} width={(ancho * f.a) / 100} height={26} rx={8} fill={colA} />
+            <T x={x0 + (ancho * f.a) / 100 + 10} y={y + 33} s={20} w={700} c={C.ink2}>{f.a}%</T>
+            <rect x={x0} y={y + 44} width={ancho} height={26} rx={8} fill={C.soft} />
+            <rect x={x0} y={y + 44} width={(ancho * f.b) / 100} height={26} rx={8} fill={colB} />
+            <T x={x0 + (ancho * f.b) / 100 + 10} y={y + 65} s={20} w={700} c={C.go}>{f.b}%</T>
+          </g>
+        );
+      })}
+      {lineas(it.d.frase, 52).slice(0, 2).map((l, k) => (
+        <T key={k} x={x0} y={168 + z.filas.length * 100 + 10 + k * 28} s={21} w={600}>{l}</T>
+      ))}
+      {lineas(z.nota, 72).slice(0, 2).map((l, k) => (
+        <T key={"n" + k} x={x0} y={h - 62 + k * 20} s={15} c={C.ink2}>{l}</T>
+      ))}
+      <T x={x0} y={h - 18} s={15} c={C.ink2} i>{z.fuente}</T>
+    </Tarjeta>
+  );
+}
+
+function Traductor({ it }: { it: Item }) {
+  const { w, h } = base(it);
+  const altos = filasTraductor(it.d.pares);
+  const xA = 300;
+  return (
+    <Tarjeta w={w} h={h} titulo={it.d.titulo}>
+      <T x={28} y={96} s={17} w={700} c={C.ink2}>En el informe dice</T>
+      <T x={xA} y={96} s={17} w={700} c={C.go}>Lo que significa</T>
+      {it.d.pares.map((p: { de: string; a: string }, i: number) => {
+        const top = 110 + altos.slice(0, i).reduce((a, b) => a + b, 0);
+        const de = lineas(p.de, 18).slice(0, 3);
+        const a = lineas(p.a, 34).slice(0, 4);
+        return (
+          <g key={i}>
+            <rect x={20} y={top + 6} width={xA - 56} height={altos[i] - 14} rx={12} fill={C.soft} />
+            {de.map((l, k) => (
+              <T key={k} x={34} y={top + 36 + k * 28} s={21} w={700}>{l}</T>
+            ))}
+            <path d="M-10,-9 L10,0 L-10,9 Z" transform={`translate(${xA - 20} ${top + altos[i] / 2})`} fill={C.go} />
+            {a.map((l, k) => (
+              <T key={k} x={xA} y={top + 34 + k * 27} s={20}>{l}</T>
+            ))}
+          </g>
+        );
+      })}
+      {lineas(it.d.frase, 60).slice(0, 2).map((l, k) => (
+        <T key={k} x={28} y={h - 52 + k * 28} s={20} w={700} c={C.go}>{l}</T>
+      ))}
+    </Tarjeta>
+  );
+}
+
 export function Elemento({ it }: { it: Item }) {
   switch (it.kind) {
     case "cuerpo": return <Cuerpo it={it} />;
@@ -794,5 +973,9 @@ export function Elemento({ it }: { it: Item }) {
     case "metafora": return <Metafora it={it} />;
     case "dato": return <Dato it={it} />;
     case "escucha": return <Escucha it={it} />;
+    case "miedo": return <Miedo it={it} />;
+    case "prediccion": return <Prediccion it={it} />;
+    case "hallazgos": return <Hallazgos it={it} />;
+    case "traductor": return <Traductor it={it} />;
   }
 }

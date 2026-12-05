@@ -25,7 +25,11 @@ export type Kind =
   | "camino"
   | "dato"
   | "escucha"
-  | "metafora";
+  | "metafora"
+  | "miedo"
+  | "prediccion"
+  | "hallazgos"
+  | "traductor";
 
 export interface Item {
   id: string;
@@ -152,6 +156,54 @@ export const SIMS_SUGERIDOS = [
   "Saber que mi cuerpo es fuerte",
 ];
 
+// ---------- Miedo y creencias ----------
+/** Cambios en la imagen de personas sin dolor. Solo cifras publicadas (extremos de edad). */
+export const HALLAZGOS: Record<string, { titulo: string; edades: [string, string]; filas: { n: string; a: number; b: number }[]; nota: string; fuente: string }> = {
+  lumbar: {
+    titulo: "Cambios en la columna de personas sin dolor",
+    edades: ["A los 20 años", "A los 80 años"],
+    filas: [
+      { n: "Cambios en el disco", a: 37, b: 96 },
+      { n: "Disco abombado", a: 30, b: 84 },
+      { n: "Protrusión del disco", a: 29, b: 43 },
+      { n: "Fisura del anillo del disco", a: 19, b: 29 },
+    ],
+    nota: "3.110 personas sin dolor, en 33 estudios con resonancia o escáner.",
+    fuente: "Brinjikji et al. · AJNR 2015",
+  },
+  hombro: {
+    titulo: "Cambios en el manguito rotador según la edad",
+    edades: ["20 años o menos", "80 años o más"],
+    filas: [{ n: "Cambios en el manguito rotador", a: 10, b: 62 }],
+    nota: "6.112 hombros en 30 estudios. El aumento con la edad fue parecido en personas con y sin dolor.",
+    fuente: "Teunis et al. · J Shoulder Elbow Surg 2014",
+  },
+  rodilla: {
+    titulo: "Cambios en la rodilla de personas sin dolor",
+    edades: ["Menos de 40 años", "40 años o más"],
+    filas: [
+      { n: "Cambios en el cartílago", a: 11, b: 43 },
+      { n: "Cambios en el menisco", a: 4, b: 19 },
+    ],
+    nota: "5.397 rodillas sin dolor ni lesión previa, en 63 estudios con resonancia.",
+    fuente: "Culvenor et al. · BJSM 2019",
+  },
+};
+
+/** Palabras frecuentes de los informes y una forma simple de explicarlas. */
+export const TRADUCCIONES: { de: string; a: string }[] = [
+  { de: "Degeneración discal", a: "Cambios del disco que aparecen con los años, como las canas. Son muy frecuentes en personas sin dolor." },
+  { de: "Protrusión o abombamiento discal", a: "El disco se ve un poco más ancho. Es frecuente en personas sin dolor." },
+  { de: "Hernia discal", a: "Una parte del disco salió de su lugar. Muchas se achican solas con el tiempo." },
+  { de: "Artrosis", a: "Cambios en la articulación que acompañan la edad y la carga. El ejercicio es el tratamiento principal." },
+  { de: "Osteofitos", a: "Pequeños bordes de hueso que el cuerpo forma al adaptarse. Son frecuentes sin dolor." },
+  { de: "Disminución del espacio articular", a: "La articulación se ve más junta en la imagen. No mide cuánto te vas a poder mover." },
+  { de: "Rotura parcial del manguito rotador", a: "Cambios en el tendón muy frecuentes con los años, incluso sin dolor. Suele mejorar con ejercicio." },
+  { de: "Tendinosis o tendinopatía", a: "El tendón está más sensible y cambió su estructura. Responde bien a la carga progresiva." },
+  { de: "Rotura de menisco", a: "Un cambio frecuente después de los 40, también sin dolor. El ejercicio suele ser la primera opción." },
+  { de: "Espolón calcáneo", a: "Una prolongación del hueso del talón. Muchas personas sin dolor lo tienen." },
+];
+
 export const PALETA_TORTA = ["#0F5C4D", "#E9B949", "#2563eb", "#c0392b", "#8B5CF6", "#5A6170"];
 
 // ---------- Datos iniciales de cada elemento ----------
@@ -268,6 +320,33 @@ export function datosIniciales(kind: Kind, preset?: string): any {
       };
     case "camino":
       return {};
+    case "miedo":
+      return {
+        titulo: "El círculo del miedo",
+        circulo: ["Siento dolor", "Pienso que es algo grave", "Me da miedo moverme", "Evito moverme y vigilo mi cuerpo", "Me muevo menos y pierdo confianza"],
+        salida: ["Entiendo qué me pasa", "Pruebo moverme de a poco", "Recupero confianza y fuerza"],
+        mostrarSalida: true,
+      };
+    case "prediccion":
+      return {
+        titulo: "Lo que creo / lo que pasó",
+        actividad: "Agacharme a tomar una caja del suelo",
+        creo: "Se me va a trabar la espalda",
+        antes: 80,
+        paso: "",
+        despues: null,
+        frase: "Cada prueba le enseña algo nuevo a tu sistema nervioso.",
+      };
+    case "hallazgos": {
+      const z = HALLAZGOS[preset || "lumbar"] ? preset || "lumbar" : "lumbar";
+      return { zona: z, frase: "Estos cambios son parte de vivir, como las canas. Se interpretan junto a cómo estás tú." };
+    }
+    case "traductor":
+      return {
+        titulo: "Lo que dice tu informe",
+        pares: TRADUCCIONES.slice(0, 3).map((p) => ({ ...p })),
+        frase: "El informe describe la imagen. No dice cuánto te va a doler ni qué puedes hacer.",
+      };
     case "metafora":
       return { tipo: preset || "alarma" };
     case "escucha":
@@ -332,6 +411,14 @@ export function base(it: Item): { w: number; h: number } {
       return { w: 640, h: it.d.tipo === "montanas" ? 480 : 420 };
     case "dato":
       return { w: 600, h: 300 };
+    case "miedo":
+      return { w: 820, h: 680 };
+    case "prediccion":
+      return { w: 720, h: 560 };
+    case "hallazgos":
+      return { w: 720, h: 168 + (HALLAZGOS[it.d.zona] || HALLAZGOS.lumbar).filas.length * 100 + 66 + 90 };
+    case "traductor":
+      return { w: 760, h: 110 + filasTraductor(it.d.pares).reduce((a, b) => a + b, 0) + 90 };
     case "escucha":
       return { w: 640, h: 96 + altoMotivo(it.d.motivo) + filasEscucha(it.d.frases).reduce((a, b) => a + b, 0) + altoMeta(it.d.meta) + 12 };
   }
@@ -347,6 +434,9 @@ export function altoListas(a: string[], b: string[]) {
   const col = (xs: string[]) => xs.slice(0, 5).reduce((acc, t) => acc + Math.min(3, lineas(t, 24).length) * 26 + 8, 0);
   return Math.max(col(a), col(b));
 }
+
+export const filasTraductor = (pares: { de: string; a: string }[]) =>
+  pares.map((p) => 26 + Math.max(Math.min(3, lineas(p.de, 18).length) * 28, Math.min(4, lineas(p.a, 34).length) * 27));
 
 /** Corte simple de texto por cantidad de caracteres. */
 export function lineas(texto: string, max: number): string[] {
@@ -374,6 +464,17 @@ export interface Entrada {
 }
 
 export const CATALOGO: { grupo: string; items: Entrada[] }[] = [
+  {
+    grupo: "Miedo y creencias",
+    items: [
+      { kind: "miedo", nombre: "El círculo del miedo", ayuda: "Miedo, evitar y vigilar, y la salida" },
+      { kind: "prediccion", nombre: "Lo que creo / lo que pasó", ayuda: "Probar una actividad que da miedo" },
+      { kind: "hallazgos", preset: "lumbar", nombre: "Personas sin dolor: columna", ayuda: "Cambios en la imagen según la edad" },
+      { kind: "hallazgos", preset: "hombro", nombre: "Personas sin dolor: hombro", ayuda: "Manguito rotador según la edad" },
+      { kind: "hallazgos", preset: "rodilla", nombre: "Personas sin dolor: rodilla", ayuda: "Cartílago y menisco según la edad" },
+      { kind: "traductor", nombre: "Traductor del informe", ayuda: "Palabras que asustan, en simple" },
+    ],
+  },
   {
     grupo: "Cuerpo",
     items: [
@@ -457,6 +558,25 @@ export interface Plantilla {
 }
 
 export const PLANTILLAS: Plantilla[] = [
+  {
+    nombre: "Miedo a moverse",
+    ayuda: "El círculo del miedo, qué muestra la imagen y probar de a poco (3 hojas)",
+    formato: "vertical",
+    items: [
+      { kind: "titulo", x: 60, y: 50, s: 0.85, d: { texto: "Por qué cuesta moverse" } },
+      { kind: "miedo", x: 52, y: 230, s: 1.19 },
+    ],
+    mas: [
+      [
+        { kind: "hallazgos", preset: "lumbar", x: 60, y: 30, s: 1.22 },
+        { kind: "traductor", x: 60, y: 920, s: 1.15, d: { pares: [{ de: "Degeneración discal", a: "Cambios del disco que aparecen con los años, como las canas. Son muy frecuentes en personas sin dolor." }], titulo: "Lo que dice tu informe", frase: "El informe describe la imagen. No dice cuánto te va a doler ni qué puedes hacer." } },
+      ],
+      [
+        { kind: "prediccion", x: 60, y: 40, s: 1.3 },
+        { kind: "plan", x: 60, y: 800, s: 1.35, d: { titulo: "Cómo vamos a probar", items: ["Elegir algo que hoy te da miedo", "Probarlo en una versión más fácil", "Anotar qué pasó", "Subir un escalón"] } },
+      ],
+    ],
+  },
   {
     nombre: "Dolor de hombro persistente",
     ayuda: "La persona en su contexto, de dónde viene el dolor y cómo lo vamos a manejar (3 hojas)",
@@ -554,6 +674,14 @@ export interface Tema {
 
 export const TEMAS: Tema[] = [
   {
+    id: "miedo",
+    miniatura: "El círculo del miedo",
+    nombre: "Miedo y creencias",
+    ayuda: "Miedo a moverse, la resonancia y probar de a poco",
+    plantillas: ["Miedo a moverse"],
+    items: ["El círculo del miedo", "Lo que creo / lo que pasó", "Personas sin dolor: columna", "Personas sin dolor: hombro", "Personas sin dolor: rodilla", "Traductor del informe", "Ni evitar ni aguantar", "Una alarma más sensible"],
+  },
+  {
     id: "dolor",
     miniatura: "Una alarma más sensible",
     nombre: "Dolor persistente",
@@ -567,7 +695,7 @@ export const TEMAS: Tema[] = [
     nombre: "Hombro",
     ayuda: "La persona en su contexto y de dónde viene el dolor",
     plantillas: ["Dolor de hombro persistente"],
-    items: ["Cuerpo de frente", "Tú, en tu contexto", "De arriba abajo y de abajo arriba", "Lo que dice la evidencia", "Dato de la evidencia", "Subir de a poco"],
+    items: ["Cuerpo de frente", "Tú, en tu contexto", "De arriba abajo y de abajo arriba", "Lo que dice la evidencia", "Personas sin dolor: hombro", "Subir de a poco"],
   },
   {
     id: "espalda",
@@ -575,7 +703,7 @@ export const TEMAS: Tema[] = [
     nombre: "Espalda",
     ayuda: "Dolor lumbar, miedo a moverse y volver a cargar",
     plantillas: ["Dolor persistente"],
-    items: ["Cuerpo de espalda", "Una alarma más sensible", "Escala de dolor 0 a 10", "Ni evitar ni aguantar", "La mejora no es lineal", "Tu cuerpo es fuerte"],
+    items: ["Cuerpo de espalda", "Una alarma más sensible", "Escala de dolor 0 a 10", "Ni evitar ni aguantar", "Personas sin dolor: columna", "Traductor del informe", "La mejora no es lineal", "Tu cuerpo es fuerte"],
   },
   {
     id: "rodilla",
@@ -583,7 +711,7 @@ export const TEMAS: Tema[] = [
     nombre: "Rodilla y LCA",
     ayuda: "Por dentro de la rodilla, etapas y plan",
     plantillas: ["LCA o post operatorio"],
-    items: ["Rodilla por dentro", "Etapas LCA", "Etapas post operatorio", "Subir de a poco", "Semáforo del dolor", "Tu semana"],
+    items: ["Rodilla por dentro", "Personas sin dolor: rodilla", "Etapas LCA", "Etapas post operatorio", "Subir de a poco", "Semáforo del dolor", "Tu semana"],
   },
   {
     id: "tendon",

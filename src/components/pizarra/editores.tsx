@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { C, DIMS_SUGERIDOS, SIMS_SUGERIDOS, TIEMPOS, type Item } from "./modelo";
+import { C, DIMS_SUGERIDOS, HALLAZGOS, SIMS_SUGERIDOS, TIEMPOS, TRADUCCIONES, type Item } from "./modelo";
 
 // Paneles para editar los datos del elemento seleccionado.
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -331,6 +331,61 @@ export function Editor({ it, set }: { it: Item; set: Set }) {
           <Texto label="Por qué consultó (opcional)" area value={d.motivo || ""} onChange={(v) => up({ motivo: v })} />
           <Lista label="Sus palabras (frases que te dijo)" items={d.frases} max={6} onChange={(v) => up({ frases: v })} />
           <Texto label="Lo que más le importa" area value={d.meta} onChange={(v) => up({ meta: v })} />
+        </div>
+      );
+    case "miedo":
+      return (
+        <div className="space-y-5">
+          <Texto label="Título" value={d.titulo} onChange={(v) => up({ titulo: v })} />
+          <Lista label="El círculo (usa sus palabras)" items={d.circulo} max={6} onChange={(v) => up({ circulo: v })}
+            sugeridos={["Siento dolor", "Pienso que es algo grave", "Me da miedo moverme", "Evito moverme y vigilo mi cuerpo", "Me muevo menos y pierdo confianza", "Duermo peor y me preocupo más"]} />
+          <Opciones label="Mostrar la salida" value={d.mostrarSalida === false ? "no" : "si"} opts={[["si", "Sí"], ["no", "Todavía no"]]} onChange={(v) => up({ mostrarSalida: v === "si" })} />
+          <Lista label="La salida" items={d.salida} max={4} onChange={(v) => up({ salida: v })} />
+          <p className="text-[14px] text-[#5A6170]">Puedes partir sin la salida, conversar el círculo con la persona y después mostrarla.</p>
+        </div>
+      );
+    case "prediccion":
+      return (
+        <div className="space-y-4">
+          <Texto label="Actividad que da miedo" value={d.actividad} onChange={(v) => up({ actividad: v })} />
+          <Texto label="Lo que cree que va a pasar" area value={d.creo} onChange={(v) => up({ creo: v })} />
+          <Num label="Qué tan seguro está, antes (0 a 100)" value={d.antes} min={0} max={100} onChange={(n) => up({ antes: n })} />
+          <Texto label="Lo que pasó (después de probar)" area value={d.paso || ""} onChange={(v) => up({ paso: v })} />
+          <Num label="Qué tan seguro está ahora (0 a 100)" value={d.despues ?? NaN} min={0} max={100} onChange={(n) => up({ despues: n })} />
+          <Texto label="Frase de abajo" value={d.frase} onChange={(v) => up({ frase: v })} />
+        </div>
+      );
+    case "hallazgos":
+      return (
+        <div className="space-y-4">
+          <Opciones label="Zona" value={d.zona} opts={Object.keys(HALLAZGOS).map((k) => [k, k === "lumbar" ? "Columna" : k === "hombro" ? "Hombro" : "Rodilla"] as [string, string])} onChange={(v) => up({ zona: v })} />
+          <Texto label="Frase de abajo" area value={d.frase} onChange={(v) => up({ frase: v })} />
+          <p className="text-[14px] text-[#5A6170]">Las cifras vienen de revisiones sistemáticas y no se editan. La fuente queda en el gráfico.</p>
+        </div>
+      );
+    case "traductor":
+      return (
+        <div className="space-y-4">
+          <Texto label="Título" value={d.titulo} onChange={(v) => up({ titulo: v })} />
+          {d.pares.map((p: { de: string; a: string }, i: number) => (
+            <div key={i} className="rounded-[12px] bg-[#F6F7F8] p-3 space-y-2">
+              <Texto label="En el informe dice" value={p.de} onChange={(v) => up({ pares: d.pares.map((x: object, k: number) => (k === i ? { ...p, de: v } : x)) })} />
+              <Texto label="Lo que significa" area value={p.a} onChange={(v) => up({ pares: d.pares.map((x: object, k: number) => (k === i ? { ...p, a: v } : x)) })} />
+              <button type="button" onClick={() => up({ pares: d.pares.filter((_: object, k: number) => k !== i) })} className="text-[14px] font-semibold text-[#c0392b] underline underline-offset-4 cursor-pointer">Quitar</button>
+            </div>
+          ))}
+          {d.pares.length < 5 && (
+            <div>
+              <span className={lbl}>Agregar una palabra del informe</span>
+              <div className="flex flex-wrap gap-1.5">
+                {TRADUCCIONES.filter((t) => !d.pares.some((p: { de: string }) => p.de === t.de)).map((t) => (
+                  <button key={t.de} type="button" onClick={() => up({ pares: [...d.pares, { ...t }] })} className="px-2.5 py-1.5 rounded-[8px] bg-[#F6F7F8] text-[14px] text-[#1D2433] cursor-pointer">+ {t.de}</button>
+                ))}
+                <button type="button" onClick={() => up({ pares: [...d.pares, { de: "Palabra del informe", a: "Lo que significa, en simple." }] })} className="px-2.5 py-1.5 rounded-[8px] border-[1.5px] border-dashed border-[#C9CDD3] text-[14px] text-[#1D2433] cursor-pointer">+ Otra</button>
+              </div>
+            </div>
+          )}
+          <Texto label="Frase de abajo" area value={d.frase} onChange={(v) => up({ frase: v })} />
         </div>
       );
     case "metafora":
