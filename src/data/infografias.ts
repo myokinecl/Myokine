@@ -23,6 +23,7 @@ import img22 from '../assets/images/infografias/22-el-dolor-no-mide-el-dano.jpg'
 import img23 from '../assets/images/infografias/23-ni-evitar-ni-aguantar.jpg';
 import img24 from '../assets/images/infografias/24-tu-linea-de-partida.jpg';
 import img25 from '../assets/images/infografias/25-entrena-sin-que-suene-la-alarma.jpg';
+import img26 from '../assets/images/infografias/26-lo-que-muestra-tu-resonancia.jpg';
 
 export interface Infografia {
   id: string;
@@ -293,5 +294,15 @@ export const INFOGRAFIAS: Infografia[] = [
     image: img25,
     description: "Si un movimiento te da miedo o te duele, puedes entrenarlo de otras formas para que tu cerebro vuelva a sentirlo seguro.",
     downloadName: 'MyoKine-entrena-sin-que-suene-la-alarma.jpg',
+  },
+  {
+    id: 'inf-26',
+    relatedCategories: ['columna-lumbar', 'evidencia-dolor'],
+    slug: "lo-que-muestra-tu-resonancia",
+    title: "Lo que muestra tu resonancia",
+    topic: "Dolor",
+    image: img26,
+    description: "Muchas personas sin dolor tienen cambios en la columna, y aumentan con los años. Cómo leer tu informe sin asustarte.",
+    downloadName: 'MyoKine-lo-que-muestra-tu-resonancia.jpg',
   },
 ];

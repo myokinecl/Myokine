@@ -158,15 +158,15 @@ export const SIMS_SUGERIDOS = [
 
 // ---------- Miedo y creencias ----------
 /** Cambios en la imagen de personas sin dolor. Solo cifras publicadas (extremos de edad). */
-export const HALLAZGOS: Record<string, { titulo: string; edades: [string, string]; filas: { n: string; a: number; b: number }[]; nota: string; fuente: string }> = {
+export const HALLAZGOS: Record<string, { titulo: string; edades: string[]; filas: { n: string; v: number[] }[]; nota: string; fuente: string }> = {
   lumbar: {
     titulo: "Cambios en la columna de personas sin dolor",
-    edades: ["A los 20 años", "A los 80 años"],
+    edades: ["20 años", "30 años", "40 años", "50 años"],
     filas: [
-      { n: "Cambios en el disco", a: 37, b: 96 },
-      { n: "Disco abombado", a: 30, b: 84 },
-      { n: "Protrusión del disco", a: 29, b: 43 },
-      { n: "Fisura del anillo del disco", a: 19, b: 29 },
+      { n: "Cambios en el disco", v: [37, 52, 68, 80] },
+      { n: "Disco abombado", v: [30, 40, 50, 60] },
+      { n: "Protrusión del disco", v: [29, 31, 33, 36] },
+      { n: "Fisura del anillo del disco", v: [19, 20, 22, 23] },
     ],
     nota: "3.110 personas sin dolor, en 33 estudios con resonancia o escáner.",
     fuente: "Brinjikji et al. · AJNR 2015",
@@ -174,7 +174,7 @@ export const HALLAZGOS: Record<string, { titulo: string; edades: [string, string
   hombro: {
     titulo: "Cambios en el manguito rotador según la edad",
     edades: ["20 años o menos", "80 años o más"],
-    filas: [{ n: "Cambios en el manguito rotador", a: 10, b: 62 }],
+    filas: [{ n: "Cambios en el manguito rotador", v: [10, 62] }],
     nota: "6.112 hombros en 30 estudios. El aumento con la edad fue parecido en personas con y sin dolor.",
     fuente: "Teunis et al. · J Shoulder Elbow Surg 2014",
   },
@@ -182,8 +182,8 @@ export const HALLAZGOS: Record<string, { titulo: string; edades: [string, string
     titulo: "Cambios en la rodilla de personas sin dolor",
     edades: ["Menos de 40 años", "40 años o más"],
     filas: [
-      { n: "Cambios en el cartílago", a: 11, b: 43 },
-      { n: "Cambios en el menisco", a: 4, b: 19 },
+      { n: "Cambios en el cartílago", v: [11, 43] },
+      { n: "Cambios en el menisco", v: [4, 19] },
     ],
     nota: "5.397 rodillas sin dolor ni lesión previa, en 63 estudios con resonancia.",
     fuente: "Culvenor et al. · BJSM 2019",
@@ -416,7 +416,10 @@ export function base(it: Item): { w: number; h: number } {
     case "prediccion":
       return { w: 720, h: 560 };
     case "hallazgos":
-      return { w: 720, h: 168 + (HALLAZGOS[it.d.zona] || HALLAZGOS.lumbar).filas.length * 100 + 66 + 90 };
+      {
+      const z = HALLAZGOS[it.d.zona] || HALLAZGOS.lumbar;
+      return { w: 720, h: 130 + z.filas.length * filaHallazgo(z.edades.length) + 66 + 90 };
+    }
     case "traductor":
       return { w: 760, h: 110 + filasTraductor(it.d.pares).reduce((a, b) => a + b, 0) + 90 };
     case "escucha":
@@ -434,6 +437,8 @@ export function altoListas(a: string[], b: string[]) {
   const col = (xs: string[]) => xs.slice(0, 5).reduce((acc, t) => acc + Math.min(3, lineas(t, 24).length) * 26 + 8, 0);
   return Math.max(col(a), col(b));
 }
+
+export const filaHallazgo = (n: number) => 46 + n * 34;
 
 export const filasTraductor = (pares: { de: string; a: string }[]) =>
   pares.map((p) => 26 + Math.max(Math.min(3, lineas(p.de, 18).length) * 28, Math.min(4, lineas(p.a, 34).length) * 27));
@@ -560,17 +565,15 @@ export interface Plantilla {
 export const PLANTILLAS: Plantilla[] = [
   {
     nombre: "Miedo a moverse",
-    ayuda: "El círculo del miedo, qué muestra la imagen y probar de a poco (3 hojas)",
+    ayuda: "El círculo del miedo, qué muestra la imagen, tu informe y probar de a poco (4 hojas)",
     formato: "vertical",
     items: [
       { kind: "titulo", x: 60, y: 50, s: 0.85, d: { texto: "Por qué cuesta moverse" } },
       { kind: "miedo", x: 52, y: 230, s: 1.19 },
     ],
     mas: [
-      [
-        { kind: "hallazgos", preset: "lumbar", x: 60, y: 30, s: 1.22 },
-        { kind: "traductor", x: 60, y: 920, s: 1.15, d: { pares: [{ de: "Degeneración discal", a: "Cambios del disco que aparecen con los años, como las canas. Son muy frecuentes en personas sin dolor." }], titulo: "Lo que dice tu informe", frase: "El informe describe la imagen. No dice cuánto te va a doler ni qué puedes hacer." } },
-      ],
+      [{ kind: "hallazgos", preset: "lumbar", x: 100, y: 36, s: 1.22 }],
+      [{ kind: "traductor", x: 60, y: 60, s: 1.26, d: { titulo: "Lo que dice tu informe", pares: TRADUCCIONES.slice(0, 4).map((p) => ({ ...p })), frase: "El informe describe la imagen. No dice cuánto te va a doler ni qué puedes hacer." } }],
       [
         { kind: "prediccion", x: 60, y: 40, s: 1.3 },
         { kind: "plan", x: 60, y: 800, s: 1.35, d: { titulo: "Cómo vamos a probar", items: ["Elegir algo que hoy te da miedo", "Probarlo en una versión más fácil", "Anotar qué pasó", "Subir un escalón"] } },

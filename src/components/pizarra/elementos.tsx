@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { C, FONT, HALLAZGOS, PALETA_TORTA, altoListas, filasTraductor, altoMeta, altoMotivo, base, filasEscucha, filasPlan, filasTiempo, lineas, type Item } from "./modelo";
+import { C, FONT, HALLAZGOS, PALETA_TORTA, altoListas, filaHallazgo, filasTraductor, altoMeta, altoMotivo, base, filasEscucha, filasPlan, filasTiempo, lineas, type Item } from "./modelo";
 
 // Dibujo de cada elemento en sus coordenadas base (sin escalar).
 
@@ -879,33 +879,35 @@ function Prediccion({ it }: { it: Item }) {
   );
 }
 
+const TONOS_EDAD = ["#C9CED5", "#9AA3AE", "#5E8F80", "#0F5C4D"];
+
 function Hallazgos({ it }: { it: Item }) {
   const { w, h } = base(it);
   const z = HALLAZGOS[it.d.zona] || HALLAZGOS.lumbar;
-  const x0 = 28, ancho = w - 56 - 70;
-  const colA = "#9AA3AE", colB = C.go;
+  const n = z.edades.length;
+  const tonos = n === 2 ? [TONOS_EDAD[1], TONOS_EDAD[3]] : TONOS_EDAD.slice(4 - n);
+  const x0 = 28, xb = 28 + 150, ancho = w - xb - 28 - 64;
+  const fila = filaHallazgo(n);
   return (
     <Tarjeta w={w} h={h} titulo={z.titulo}>
-      <rect x={x0} y={98} width={22} height={16} rx={4} fill={colA} />
-      <T x={x0 + 30} y={113} s={18} c={C.ink2}>{z.edades[0]}</T>
-      <rect x={x0 + 230} y={98} width={22} height={16} rx={4} fill={colB} />
-      <T x={x0 + 260} y={113} s={18} c={C.ink2}>{z.edades[1]}</T>
       {z.filas.map((f, i) => {
-        const y = 168 + i * 100;
+        const y = 128 + i * fila;
         return (
           <g key={i}>
             <T x={x0} y={y} s={22} w={700}>{f.n}</T>
-            <rect x={x0} y={y + 12} width={ancho} height={26} rx={8} fill={C.soft} />
-            <rect x={x0} y={y + 12} width={(ancho * f.a) / 100} height={26} rx={8} fill={colA} />
-            <T x={x0 + (ancho * f.a) / 100 + 10} y={y + 33} s={20} w={700} c={C.ink2}>{f.a}%</T>
-            <rect x={x0} y={y + 44} width={ancho} height={26} rx={8} fill={C.soft} />
-            <rect x={x0} y={y + 44} width={(ancho * f.b) / 100} height={26} rx={8} fill={colB} />
-            <T x={x0 + (ancho * f.b) / 100 + 10} y={y + 65} s={20} w={700} c={C.go}>{f.b}%</T>
+            {f.v.map((v, k) => (
+              <g key={k}>
+                <T x={x0} y={y + 34 + k * 34} s={18} c={C.ink2}>{z.edades[k]}</T>
+                <rect x={xb} y={y + 14 + k * 34} width={ancho} height={26} rx={8} fill={C.soft} />
+                <rect x={xb} y={y + 14 + k * 34} width={Math.max(8, (ancho * v) / 100)} height={26} rx={8} fill={tonos[k]} />
+                <T x={xb + (ancho * v) / 100 + 10} y={y + 35 + k * 34} s={20} w={700} c={k === n - 1 ? C.go : C.ink2}>{v}%</T>
+              </g>
+            ))}
           </g>
         );
       })}
       {lineas(it.d.frase, 52).slice(0, 2).map((l, k) => (
-        <T key={k} x={x0} y={168 + z.filas.length * 100 + 10 + k * 28} s={21} w={600}>{l}</T>
+        <T key={k} x={x0} y={128 + z.filas.length * fila + 10 + k * 28} s={21} w={600}>{l}</T>
       ))}
       {lineas(z.nota, 72).slice(0, 2).map((l, k) => (
         <T key={"n" + k} x={x0} y={h - 62 + k * 20} s={15} c={C.ink2}>{l}</T>
