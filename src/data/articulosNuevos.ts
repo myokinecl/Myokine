@@ -1030,5 +1030,81 @@ La evidencia sobre factores de riesgo de rotura es de certeza baja: viene sobre 
         title: 'Which treatment is most effective for patients with Achilles tendinopathy? A living systematic review with network meta-analysis of 29 randomised controlled trials'
       }
     ]
+  },
+  {
+    id: '71',
+    slug: 'hombro-rodilla-imagen-personas-sin-dolor',
+    title: 'Hombro y rodilla: lo que muestra la imagen en personas sin dolor',
+    subtitle: 'Lo mismo que pasa en la columna pasa en el hombro y en la rodilla. Dos revisiones sistemáticas que me ayudan a explicar un informe de resonancia.',
+    categoryType: 'tematica',
+    categoryValue: 'evidencia-dolor',
+    categoryLabel: '¿Qué dice la evidencia sobre mi dolor?',
+    audience: 'ambos',
+    date: '5 de Diciembre, 2026',
+    author: 'Lukas · MyoKine',
+    readingTime: 5,
+    summary: 'Los cambios en el manguito rotador, el cartílago y el menisco aumentan con la edad y son frecuentes en personas que no sienten nada. La imagen describe cómo está la estructura, no cuánto te va a doler ni qué puedes hacer.',
+    pullQuote: 'Si un cambio aparece en muchas personas sin dolor, no alcanza por sí solo para explicar el dolor de una persona en particular.',
+    content: `En la [paradoja de la imagenología lumbar](#/articulo/paradoja-imagenologia-lumbar) vimos que la mayoría de las personas sin dolor tiene cambios en la columna, y que esos cambios aumentan con los años. Muchas veces me preguntan si eso aplica solo a la espalda. No: con el hombro y la rodilla pasa algo muy parecido.
+
+### El hombro: el manguito rotador
+
+Teunis y colaboradores (2014) reunieron 30 estudios con 6.112 hombros y calcularon cuántas personas tenían cambios en el manguito rotador según su edad. Los cambios iban **desde cerca del 10% en personas de 20 años o menos hasta el 62% en personas de 80 años o más**.
+
+[[figura:manguito-edad]]
+
+Un detalle importante: el aumento con la edad fue parecido en personas con y sin síntomas. Por eso los autores concluyen que estos cambios se pueden considerar parte común del envejecimiento, y que muchas veces es difícil saber si un cambio que aparece en la imagen es nuevo o es la causa de los síntomas.
+
+En la consulta, esto sirve cuando alguien llega con un informe que dice "rotura parcial" o "tendinosis del supraespinoso". Esas palabras suenan a algo que se rompió, pero describen cambios muy frecuentes con los años. Y el ejercicio sigue siendo la base del tratamiento del dolor de hombro, como vimos en el artículo sobre [dolor de hombro en atención primaria](#/articulo/dolor-hombro-atencion-primaria-haas-2026).
+
+### La rodilla: cartílago y menisco
+
+Culvenor y colaboradores (2019) hicieron un metaanálisis de 63 estudios con 5.397 rodillas de adultos **sin dolor y sin lesiones previas**. Buscaron cuatro cambios típicos de la artrosis en la resonancia.
+
+[[figura:imagen-rodilla-hombro-sin-dolor]]
+
+- **Cartílago:** cambios en el 11% de las personas menores de 40 años y en el 43% de las de 40 o más.
+- **Menisco:** roturas en el 4% de los menores de 40 y en el 19% de las personas de 40 o más.
+- **Edema en el hueso:** 18% en general.
+- **Osteofitos** (pequeños bordes de hueso): 25% en general, más frecuentes con la edad.
+
+Dicho de otra forma: casi la mitad de las personas sobre los 40 años sin ninguna molestia en la rodilla tiene cambios en el cartílago. Si se hicieran una resonancia, su informe diría algo que suena preocupante.
+
+### Lo que me llevo
+
+Me quedo con que la pregunta útil no es "¿qué muestra la imagen?", sino "¿calza lo que muestra la imagen con lo que le pasa a esta persona?". Si un cambio aparece en muchas personas sin dolor, no alcanza por sí solo para explicar el dolor de alguien en particular.
+
+Eso no significa que la imagen nunca sirva. Después de un golpe o una torcedura con la rodilla bloqueada, con pérdida importante de fuerza en el hombro tras una caída, o cuando se está evaluando una cirugía, la resonancia ayuda a decidir. Lo que cambia es el peso que le damos fuera de esas situaciones.
+
+También me ayuda a cuidar el lenguaje. Cuando una persona lee "rotura" o "desgaste", es lógico que empiece a proteger la zona y a moverse menos. Explicarle que es un cambio que tiene mucha gente de su edad sin dolor puede bajar ese miedo y abrir la puerta al ejercicio. Para eso armé el gráfico "Personas sin dolor" y el traductor del informe en la [Pizarra](#/pizarra).
+
+### Límites
+
+- En el estudio de hombro, el dato por edad incluye personas con y sin síntomas juntas; no es solo de personas sin dolor.
+- En el de rodilla, las cifras variaron bastante entre estudios según la resonancia usada, la actividad física de las personas y el riesgo de sesgo.
+- Ninguno de los dos estudios dice que estos cambios nunca se relacionen con dolor. Dicen que son frecuentes sin dolor, y que hay que interpretarlos junto con la evaluación clínica.`,
+    references: [
+      {
+        author: 'Teunis T, Lubberts B, Reilly BT, Ring D.',
+        year: '2014',
+        journal: 'Journal of Shoulder and Elbow Surgery, 23(12):1913-1921',
+        doi: '10.1016/j.jse.2014.08.001',
+        title: 'A systematic review and pooled analysis of the prevalence of rotator cuff disease with increasing age'
+      },
+      {
+        author: 'Culvenor AG, Øiestad BE, Hart HF, Stefanik JJ, Guermazi A, Crossley KM.',
+        year: '2019',
+        journal: 'British Journal of Sports Medicine, 53(20):1268-1278',
+        doi: '10.1136/bjsports-2018-099257',
+        title: 'Prevalence of knee osteoarthritis features on magnetic resonance imaging in asymptomatic uninjured adults: a systematic review and meta-analysis'
+      },
+      {
+        author: 'Brinjikji W, Luetmer PH, Comstock B, et al.',
+        year: '2015',
+        journal: 'American Journal of Neuroradiology, 36(4):811-816',
+        doi: '10.3174/ajnr.A4173',
+        title: 'Systematic literature review of imaging features of spinal degeneration in asymptomatic populations'
+      }
+    ]
   }
 ];

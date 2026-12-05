@@ -3721,8 +3721,8 @@ Si tienes un diagnóstico de artrosis en tu rodilla, no asumas que tu cuerpo se 
         author: 'Culvenor AG, Øiestad BE, Hart HF, et al.',
         year: '2019',
         journal: 'British Journal of Sports Medicine',
-        doi: '10.1136/bjsports-2018-099447',
-        title: 'Prevalence of MRI-detected structural features of knee osteoarthritis in asymptomatic populations: a systematic review and meta-analysis'
+        doi: '10.1136/bjsports-2018-099257',
+        title: 'Prevalence of knee osteoarthritis features on magnetic resonance imaging in asymptomatic uninjured adults: a systematic review and meta-analysis'
       }
     ]
   },
@@ -3973,7 +3973,9 @@ Hay otro matiz. Este es un estudio de personas sin dolor; no compara directament
 
 ### Para cerrar
 
-Una resonancia muestra estructura. El dolor es una experiencia que depende de muchas cosas más: el sistema nervioso, el contexto, el miedo, el sueño, la carga. Cuando entendemos que la mayoría de los "hallazgos" son parte de vivir, dejamos de tratar imágenes y volvemos a tratar personas.`,
+Una resonancia muestra estructura. El dolor es una experiencia que depende de muchas cosas más: el sistema nervioso, el contexto, el miedo, el sueño, la carga. Cuando entendemos que la mayoría de los "hallazgos" son parte de vivir, dejamos de tratar imágenes y volvemos a tratar personas.
+
+Lo mismo pasa en el hombro y la rodilla: lo cuento en [este artículo](#/articulo/hombro-rodilla-imagen-personas-sin-dolor).`,
     references: [
       {
         author: 'Brinjikji W, Luetmer PH, Comstock B, et al.',

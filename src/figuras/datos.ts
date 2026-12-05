@@ -678,6 +678,31 @@ const LISTA: Figura[] = [
       },
     ],
   },
+  {
+    id: "imagen-rodilla-hombro-sin-dolor",
+    tipo: "barras",
+    titulo: "Cambios en la resonancia de rodillas sin dolor",
+    bajada: "Porcentaje de rodillas sin síntomas ni lesión previa que muestra cada cambio, según la edad.",
+    fuente: "Culvenor et al. BJSM 2019 · 63 estudios, 5.397 rodillas",
+    unidad: "%",
+    max: 100,
+    series: ["Menos de 40 años", "40 años o más"],
+    items: [
+      { label: "Cartílago", valores: [11, 43] },
+      { label: "Menisco", valores: [4, 19] },
+    ],
+  },
+  {
+    id: "manguito-edad",
+    tipo: "cifras",
+    titulo: "Cambios en el manguito rotador según la edad",
+    bajada: "Personas con cambios en el manguito, con y sin dolor. 30 estudios, 6.112 hombros.",
+    fuente: "Teunis et al. J Shoulder Elbow Surg 2014",
+    items: [
+      { valor: "10%", texto: "a los 20 años o menos" },
+      { valor: "62%", texto: "a los 80 años o más" },
+    ],
+  },
 ];
 
 export const FIGURAS: Record<string, Figura> = Object.fromEntries(LISTA.map((f) => [f.id, f]));
