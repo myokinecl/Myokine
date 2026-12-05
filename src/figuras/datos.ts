@@ -703,6 +703,33 @@ const LISTA: Figura[] = [
       { valor: "62%", texto: "a los 80 años o más" },
     ],
   },
+  {
+    id: "manguito-roturas-decada",
+    tipo: "barras",
+    titulo: "Roturas completas del manguito rotador en un pueblo de Japón",
+    bajada: "Porcentaje de personas con una rotura completa, según su edad. Dos de cada tres no tenían síntomas.",
+    fuente: "Minagawa et al. J Orthop 2013 · 664 personas, ecografía de ambos hombros",
+    unidad: "%",
+    max: 50,
+    items: [
+      { label: "20 a 49", valores: [0] },
+      { label: "50 a 59", valores: [10.7] },
+      { label: "60 a 69", valores: [15.2] },
+      { label: "70 a 79", valores: [26.5] },
+      { label: "80 o más", valores: [36.6] },
+    ],
+  },
+  {
+    id: "menisco-sin-sintomas",
+    tipo: "cifras",
+    titulo: "Menisco: con y sin síntomas",
+    bajada: "991 personas de 50 a 90 años, elegidas al azar, sin importar si tenían molestias en la rodilla.",
+    fuente: "Englund et al. NEJM 2008",
+    items: [
+      { valor: "61%", texto: "de las personas con una rotura de menisco no había tenido dolor, molestia ni rigidez en el último mes" },
+      { valor: "≈60%", texto: "de las personas con artrosis en la radiografía tenía una rotura de menisco, tuviera o no síntomas (63% y 60%)" },
+    ],
+  },
 ];
 
 export const FIGURAS: Record<string, Figura> = Object.fromEntries(LISTA.map((f) => [f.id, f]));
