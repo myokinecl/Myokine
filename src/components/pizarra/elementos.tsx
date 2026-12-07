@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { C, FONT, HALLAZGOS, PALETA_TORTA, RECUPERACION, medicionesRec, altoListas, filaHallazgo, filasTraductor, altoMeta, altoMotivo, base, filasEscucha, filasPlan, filasTiempo, lineas, type Item } from "./modelo";
+import { C, FONT, FILAS_REGISTRO_SUENO, HALLAZGOS, PALETA_TORTA, RECUPERACION, medicionesRec, altoListas, filaHallazgo, filasTraductor, altoMeta, altoMotivo, base, filasEscucha, filasPlan, filasTiempo, lineas, type Item } from "./modelo";
 
 // Dibujo de cada elemento en sus coordenadas base (sin escalar).
 
@@ -1055,6 +1055,60 @@ function PlanDescanso({ it }: { it: Item }) {
   );
 }
 
+function RutinaSueno({ it }: { it: Item }) {
+  const { w, h } = base(it);
+  const pasos: { hora: string; texto: string }[] = (it.d.pasos || []).slice(0, 4);
+  const reg: (boolean | null)[][] = it.d.registro || [[], []];
+  let y = 100;
+  const x0 = 28;
+  const yReg = 150 + pasos.length * 76 + 40;
+  const paso = (w - 56 - 30) / 14;
+  return (
+    <Tarjeta w={w} h={h} titulo={it.d.titulo}>
+      <T x={x0} y={y} s={19} w={700} c={C.ink2}>Mi rutina para la noche</T>
+      {pasos.map((p, i) => {
+        const yy = 128 + i * 76;
+        const ls = lineas(p.texto, 50).slice(0, 2);
+        return (
+          <g key={i}>
+            <rect x={20} y={yy} width={w - 40} height={64} rx={14} fill={C.hl} />
+            <T x={40} y={yy + 40} s={22} w={700} c={C.go}>{p.hora}</T>
+            {ls.map((l, k) => (
+              <T key={k} x={130} y={yy + (ls.length === 1 ? 40 : 28 + k * 26)} s={20} w={600}>{l}</T>
+            ))}
+          </g>
+        );
+      })}
+      <T x={x0} y={yReg} s={19} w={700} c={C.ink2}>Cómo voy: 2 semanas</T>
+      {FILAS_REGISTRO_SUENO.map((f, r) => {
+        const yy = yReg + 36 + r * 96;
+        const fila = reg[r] || [];
+        const si = fila.filter((v) => v === true).length;
+        const marcadas = fila.filter((v) => v !== null && v !== undefined).length;
+        return (
+          <g key={r}>
+            <T x={x0} y={yy} s={20} w={600}>{f}</T>
+            <T x={w - x0} y={yy} s={18} w={700} a="end" c={C.go}>{marcadas ? `${si} de ${marcadas} noches` : ""}</T>
+            {Array.from({ length: 14 }, (_, k) => {
+              const v = fila[k];
+              const cx = x0 + 14 + k * paso + (k >= 7 ? 22 : 0);
+              return (
+                <g key={k}>
+                  <circle cx={cx} cy={yy + 34} r={14} fill={v === true ? C.go : v === false ? "#F3D9D5" : "#fff"} stroke={v === true ? C.go : C.rule} strokeWidth={2} />
+                  {v === true && <path d={`M${cx - 6},${yy + 34} l4,5 l8,-10`} fill="none" stroke="#fff" strokeWidth={3} strokeLinecap="round" />}
+                </g>
+              );
+            })}
+            <T x={x0 + 14} y={yy + 68} s={13} a="middle" c={C.ink2}>1</T>
+            <T x={x0 + 14 + 7 * paso + 22} y={yy + 68} s={13} a="middle" c={C.ink2}>8</T>
+          </g>
+        );
+      })}
+      <T x={x0} y={h - 18} s={14} c={C.ink2} i>Basado en Scullin et al. 2018 y en la terapia cognitivo conductual para el insomnio</T>
+    </Tarjeta>
+  );
+}
+
 export function Elemento({ it }: { it: Item }) {
   switch (it.kind) {
     case "cuerpo": return <Cuerpo it={it} />;
@@ -1087,5 +1141,6 @@ export function Elemento({ it }: { it: Item }) {
     case "traductor": return <Traductor it={it} />;
     case "recuperacion": return <Recuperacion it={it} />;
     case "plandescanso": return <PlanDescanso it={it} />;
+    case "rutinasueno": return <RutinaSueno it={it} />;
   }
 }

@@ -1250,6 +1250,8 @@ Lo que mejor me ha funcionado es convertir esto en algo concreto y medible, en t
 
 En la [Pizarra](#/pizarra) está todo esto en el tema "Estrés y descanso": una hoja para poner nota, con espacio para las mediciones siguientes y el cambio, y otra para el plan. Así la persona ve en una sola imagen dónde partió y cómo va.
 
+Si lo que más cuesta es la noche, sigue en [Cuando la cabeza no para de noche](#/articulo/cabeza-que-no-para-sueno-dolor).
+
 **Si eres paciente:** si sientes que nunca terminas de descansar, puede que no sea falta de tiempo libre, sino de desconexión. Prueba una sola idea de la lista durante dos semanas y fíjate cómo duermes y cómo amaneces.
 
 **Si eres clínico:** preguntar por el descanso es parte de entender el dolor, igual que preguntar por la carga de entrenamiento o el sueño. Y conviene saber cuándo derivar: si la preocupación no deja dormir durante semanas, si el ánimo está bajo casi todos los días o si la persona siente que no puede más, lo indicado es sumar a un psicólogo o a un médico.
@@ -1298,6 +1300,109 @@ Me quedo con que descansar no es solo parar: es darle a la cabeza un rato para s
         journal: 'Ergonomics, 66(4):443-453',
         doi: '10.1080/00140139.2022.2095038',
         title: 'Working from home during lockdown: the association between rest breaks and well-being'
+      }
+    ]
+  },
+  {
+    id: '73',
+    slug: 'cabeza-que-no-para-sueno-dolor',
+    title: 'Cuando la cabeza no para de noche: preocupación, sueño y dolor',
+    subtitle: 'Acostarse cansado y quedarse dando vueltas a lo pendiente es muy común. Qué dicen los estudios sobre la preocupación antes de dormir, por qué importa para el dolor y qué se puede probar.',
+    categoryType: 'tematica',
+    categoryValue: 'salud-mental',
+    categoryLabel: 'Mente, estrés y dolor',
+    audience: 'ambos',
+    date: '7 de Diciembre, 2026',
+    author: 'Lukas · MyoKine',
+    readingTime: 7,
+    summary: 'Dormir mal se asocia a más riesgo de desarrollar dolor, y la preocupación antes de dormir es una de las cosas que más cuesta apagar. Hay herramientas simples para probar y una terapia específica cuando el problema se instala.',
+    pullQuote: 'La cabeza no se apaga a la fuerza. Se le ayuda a soltar lo pendiente.',
+    content: `Imagina a alguien que se acuesta a las once, cansado después de un día largo. Apaga la luz y su cabeza empieza: lo que no alcanzó a hacer, la reunión de mañana, una cuenta por pagar, si el dolor de espalda va a estar peor al despertar. Mira la hora a la una, después a las dos. Al otro día amanece cansado y con más dolor, y esa noche le cuesta más dormirse porque ya teme no poder hacerlo.
+
+Esto sigue muy de cerca lo que conté en [Descansar no es lo mismo que desconectarse](#/articulo/descansar-no-es-desconectarse): cuando la cabeza no sale de lo pendiente durante la tarde, muchas veces lo sigue haciendo en la cama.
+
+### Preocuparse y rumiar
+
+Los investigadores agrupan estas formas de pensar bajo el nombre de **pensamiento negativo repetitivo**. Incluye dos cosas parecidas:
+
+- **Preocuparse:** pensar una y otra vez en lo que podría pasar. "¿Y si mañana me duele más?"
+- **Rumiar:** darle vueltas a lo que ya pasó. "¿Por qué le dije eso?", "¿por qué me lesioné?"
+
+Pensar en los problemas no es malo en sí: a veces sirve para resolverlos. El problema es cuando el pensamiento da vueltas sin llegar a ninguna parte, y sobre todo cuando lo hace a la hora de dormir.
+
+### Por qué importa para el dolor
+
+Una revisión de estudios longitudinales con más de 61.000 personas (Afolalu y colaboradores, 2018) encontró que **cuando el sueño empeora, el riesgo de desarrollar una condición dolorosa se multiplica por dos o tres**. También se asoció a peor función física. Y al revés: cuando el sueño mejoraba, la función física también mejoraba un poco.
+
+No significa que dormir mal sea la causa de todo dolor, pero sí que el sueño es una pieza que vale la pena cuidar. Algo de esto conté en la infografía [Sueño y dolor](#/infografias/sueno-y-dolor).
+
+### Lo que se puede probar
+
+**Escribir una lista de mañana, bien específica.** En un estudio en laboratorio de sueño (Scullin y colaboradores, 2018), 57 adultos jóvenes escribieron durante 5 minutos antes de acostarse. A unos les tocó escribir lo que tenían pendiente para los próximos días; a otros, lo que ya habían hecho. **Los que escribieron la lista de pendientes se durmieron más rápido**, y mientras más específica era la lista, más rápido se dormían. Es un estudio pequeño y con personas sanas, pero la idea es simple y no cuesta nada: lo que queda escrito no necesita quedarse dando vueltas.
+
+**Separar la cama de la preocupación.** Una idea de la terapia para el insomnio es que la cama vuelva a asociarse con dormir, no con pensar. Si después de un rato no te duermes y la cabeza no para, puede ayudar levantarse, hacer algo tranquilo con poca luz y volver cuando aparezca el sueño.
+
+**Darle un horario a la preocupación.** Algunos proponen dejar un rato fijo en la tarde para preocuparse, y postergar las preocupaciones hasta ese momento. Quiero ser honesto: la evidencia es mixta. Un ensayo con casi mil personas que lo hicieron por internet (Versluis y colaboradores, 2016) no encontró beneficios, y a muchos les costaba postergar. Puede servirle a algunas personas, pero no lo pondría como primera opción.
+
+**Una rutina para bajar el ritmo.** Dejar el celular fuera de la pieza, bajar las luces y mantener horarios parecidos todos los días son medidas simples que ayudan a que el cuerpo entienda que el día terminó.
+
+### Cuándo hace falta algo más
+
+Si cuesta dormir **tres o más noches por semana durante varios meses** y eso afecta el día, probablemente se trate de insomnio, y ahí lo indicado es la **terapia cognitivo conductual para el insomnio**, con un profesional formado en ella. Un metaanálisis de 15 ensayos (Ballesio y colaboradores, 2021) encontró que esta terapia, además de mejorar el sueño, reduce la preocupación con un efecto moderado a grande; sobre la rumiación el efecto fue pequeño.
+
+Y si la preocupación aparece todo el día, si el ánimo está bajo casi siempre o la persona siente que no puede más, conviene sumar a un psicólogo o a un médico.
+
+### Un plan en conjunto, y ver cómo cambia
+
+En la consulta lo trabajo igual que la desconexión:
+
+1. **Conversar cómo son las noches.** Cuánto demora en dormirse, en qué piensa, cómo amanece.
+2. **Armar juntos una rutina corta.** Dos o tres pasos con hora, que calcen con su vida. Por ejemplo: 22:30 escribir la lista de mañana; 22:40 celular fuera de la pieza.
+3. **Registrar dos semanas.** Cada mañana marcar si se durmió sin dar tantas vueltas y si amaneció más descansado. Al final miramos juntos cuántas noches fueron mejores.
+
+En la [Pizarra](#/pizarra), dentro de "Estrés y descanso", está la herramienta "Apagar la cabeza antes de dormir", con la rutina arriba y el registro de 14 noches abajo.
+
+**Si eres paciente:** no intentes obligarte a dormir; casi siempre empeora las cosas. Prueba una lista de mañana bien específica durante dos semanas y fíjate cómo cambian tus noches.
+
+**Si eres clínico:** preguntar cómo duerme la persona, y en qué piensa cuando no duerme, abre una conversación muy útil sobre el dolor. Y conviene conocer a quién derivar para terapia del insomnio.
+
+### Lo que me llevo
+
+Me quedo con que la cabeza no se apaga a la fuerza: se le ayuda a soltar lo pendiente. Y que cuidar las noches no es un detalle aparte del tratamiento del dolor, sino parte de él.
+
+### Límites
+
+- La relación entre sueño y dolor viene de estudios observacionales: muestra asociación, no prueba que una cosa cause la otra.
+- El estudio de la lista de pendientes es pequeño, de una sola noche y con adultos jóvenes sanos.
+- La evidencia sobre darle un horario a la preocupación es mixta.`,
+    references: [
+      {
+        author: 'Afolalu EF, Ramlee F, Tang NKY.',
+        year: '2018',
+        journal: 'Sleep Medicine Reviews, 39:82-97',
+        doi: '10.1016/j.smrv.2017.08.001',
+        title: 'Effects of sleep changes on pain-related health outcomes in the general population: a systematic review of longitudinal studies with exploratory meta-analysis'
+      },
+      {
+        author: 'Scullin MK, Krueger ML, Ballard HK, Pruett N, Bliwise DL.',
+        year: '2018',
+        journal: 'Journal of Experimental Psychology: General, 147(1):139-146',
+        doi: '10.1037/xge0000374',
+        title: 'The effects of bedtime writing on difficulty falling asleep: a polysomnographic study comparing to-do lists and completed activity lists'
+      },
+      {
+        author: 'Ballesio A, Bacaro V, Vacca M, et al.',
+        year: '2021',
+        journal: 'Sleep Medicine Reviews, 55:101378',
+        doi: '10.1016/j.smrv.2020.101378',
+        title: 'Does cognitive behaviour therapy for insomnia reduce repetitive negative thinking and sleep-related worry beliefs? A systematic review and meta-analysis'
+      },
+      {
+        author: 'Versluis A, Verkuil B, Brosschot JF.',
+        year: '2016',
+        journal: 'British Journal of Health Psychology, 21(2):318-335',
+        doi: '10.1111/bjhp.12170',
+        title: 'Reducing worry and subjective health complaints: a randomized trial of an internet-delivered worry postponement intervention'
       }
     ]
   }

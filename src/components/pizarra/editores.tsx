@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { C, DIMS_SUGERIDOS, HALLAZGOS, IDEAS_DESCONEXION, RECUPERACION, SENALES_DESCANSO, medicionesRec, SIMS_SUGERIDOS, TIEMPOS, TRADUCCIONES, type Item } from "./modelo";
+import { C, DIMS_SUGERIDOS, FILAS_REGISTRO_SUENO, HALLAZGOS, IDEAS_DESCONEXION, PASOS_SUENO, RECUPERACION, SENALES_DESCANSO, medicionesRec, SIMS_SUGERIDOS, TIEMPOS, TRADUCCIONES, type Item } from "./modelo";
 
 // Paneles para editar los datos del elemento seleccionado.
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -413,6 +413,50 @@ export function Editor({ it, set }: { it: Item; set: Set }) {
           )}
           <p className="text-[14px] text-[#5A6170]">Se guarda en este dispositivo. En la próxima sesión agrega una medición y verás el cambio.</p>
           <Texto label="Frase de abajo" area value={d.frase} onChange={(v) => up({ frase: v })} />
+        </div>
+      );
+    }
+    case "rutinasueno": {
+      const pasos: { hora: string; texto: string }[] = d.pasos || [];
+      const reg: (boolean | null)[][] = d.registro || [Array(14).fill(null), Array(14).fill(null)];
+      const ciclo = (v: boolean | null | undefined) => (v === null || v === undefined ? true : v === true ? false : null);
+      return (
+        <div className="space-y-5">
+          <Texto label="Título" value={d.titulo} onChange={(v) => up({ titulo: v })} />
+          <div className="space-y-2">
+            <span className={lbl}>Mi rutina para la noche (máx. 4)</span>
+            {pasos.map((p, i) => (
+              <div key={i} className="flex gap-2 items-start">
+                <input value={p.hora} onChange={(e) => up({ pasos: pasos.map((x, k) => (k === i ? { ...x, hora: e.target.value } : x)) })} className="w-[72px] rounded-[10px] border-[1.5px] border-[#E3E5E8] px-2 py-2 text-[15px]" />
+                <input value={p.texto} onChange={(e) => up({ pasos: pasos.map((x, k) => (k === i ? { ...x, texto: e.target.value } : x)) })} className="flex-1 rounded-[10px] border-[1.5px] border-[#E3E5E8] px-2 py-2 text-[15px]" />
+                <button type="button" aria-label="Quitar" onClick={() => up({ pasos: pasos.filter((_, k) => k !== i) })} className="px-2 py-2 text-[#c0392b] cursor-pointer">✕</button>
+              </div>
+            ))}
+            {pasos.length < 4 && (
+              <div className="flex flex-wrap gap-1.5 pt-1">
+                {PASOS_SUENO.filter((t) => !pasos.some((p) => p.texto === t)).map((t) => (
+                  <button key={t} type="button" onClick={() => up({ pasos: [...pasos, { hora: "", texto: t }] })} className="px-2.5 py-1.5 rounded-[8px] bg-[#F6F7F8] text-[14px] text-[#1D2433] cursor-pointer">+ {t}</button>
+                ))}
+              </div>
+            )}
+          </div>
+          {FILAS_REGISTRO_SUENO.map((f, r) => (
+            <div key={f}>
+              <span className={lbl}>{f}</span>
+              <div className="grid grid-cols-7 gap-1.5">
+                {Array.from({ length: 14 }, (_, k) => {
+                  const v = reg[r]?.[k];
+                  return (
+                    <button key={k} type="button" onClick={() => up({ registro: reg.map((fila, q) => (q === r ? Array.from({ length: 14 }, (_, n) => (n === k ? ciclo(fila?.[n]) : fila?.[n] ?? null)) : fila)) })}
+                      className={`h-9 rounded-[8px] text-[13px] font-semibold cursor-pointer border-[1.5px] ${v === true ? "bg-[#0F5C4D] text-white border-[#0F5C4D]" : v === false ? "bg-[#F3D9D5] border-[#F3D9D5] text-[#1D2433]" : "bg-white border-[#E3E5E8] text-[#5A6170]"}`}>
+                      {k + 1}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          ))}
+          <p className="text-[14px] text-[#5A6170]">Toca cada noche: una vez es sí (verde), dos veces es no, tres veces la deja en blanco. Se guarda en este dispositivo.</p>
         </div>
       );
     }

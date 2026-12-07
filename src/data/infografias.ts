@@ -25,6 +25,7 @@ import img24 from '../assets/images/infografias/24-tu-linea-de-partida.jpg';
 import img25 from '../assets/images/infografias/25-entrena-sin-que-suene-la-alarma.jpg';
 import img26 from '../assets/images/infografias/26-lo-que-muestra-tu-resonancia.jpg';
 import img27 from '../assets/images/infografias/27-descansar-no-es-solo-parar.jpg';
+import img28 from '../assets/images/infografias/28-cuando-la-cabeza-no-para-de-noche.jpg';
 
 export interface Infografia {
   id: string;
@@ -315,5 +316,15 @@ export const INFOGRAFIAS: Infografia[] = [
     image: img27,
     description: "Puedes estar en el sillón y seguir trabajando en tu cabeza. Cuatro formas de recuperarte y cinco ideas para desconectarte.",
     downloadName: 'MyoKine-descansar-no-es-solo-parar.jpg',
+  },
+  {
+    id: 'inf-28',
+    relatedCategories: ['salud-mental', 'sueno', 'dolor-persistente'],
+    slug: "cuando-la-cabeza-no-para-de-noche",
+    title: "Cuando la cabeza no para de noche",
+    topic: "Estrés y descanso",
+    image: img28,
+    description: "Por qué dormir mal se relaciona con el dolor, qué puedes probar esta semana y cuándo consultar por insomnio.",
+    downloadName: 'MyoKine-cuando-la-cabeza-no-para-de-noche.jpg',
   },
 ];

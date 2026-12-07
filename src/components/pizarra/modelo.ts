@@ -31,7 +31,8 @@ export type Kind =
   | "hallazgos"
   | "traductor"
   | "recuperacion"
-  | "plandescanso";
+  | "plandescanso"
+  | "rutinasueno";
 
 export interface Item {
   id: string;
@@ -231,6 +232,15 @@ export const SENALES_DESCANSO = [
   "Más ganas de hacer cosas",
 ];
 
+export const PASOS_SUENO = [
+  "Escribir la lista de mañana (5 min, bien específica)",
+  "Dejar el celular cargando fuera de la pieza",
+  "Bajar las luces y hacer algo tranquilo",
+  "Si no me duermo en un rato, levantarme y volver con sueño",
+  "Acostarme y levantarme a la misma hora",
+];
+export const FILAS_REGISTRO_SUENO = ["Me dormí sin dar tantas vueltas", "Amanecí más descansado"];
+
 /** Compatibilidad con pizarras guardadas antes del seguimiento. */
 export const medicionesRec = (d: any): { etiqueta: string; notas: (number | null)[] }[] =>
   Array.isArray(d.mediciones) && d.mediciones.length ? d.mediciones : [{ etiqueta: "Hoy", notas: Array.isArray(d.notas) ? d.notas : [null, null, null, null] }];
@@ -388,6 +398,16 @@ export function datosIniciales(kind: Kind, preset?: string): any {
         ],
         frase: "Descansar no es solo parar: es darle a la cabeza un rato para salir de lo pendiente.",
       };
+    case "rutinasueno":
+      return {
+        titulo: "Apagar la cabeza antes de dormir",
+        pasos: [
+          { hora: "22:30", texto: PASOS_SUENO[0] },
+          { hora: "22:40", texto: PASOS_SUENO[1] },
+          { hora: "23:00", texto: PASOS_SUENO[2] },
+        ],
+        registro: [Array(14).fill(null), Array(14).fill(null)],
+      };
     case "plandescanso":
       return {
         titulo: "Nuestro plan para descansar mejor",
@@ -464,6 +484,8 @@ export function base(it: Item): { w: number; h: number } {
       return { w: 820, h: 680 };
     case "recuperacion":
       return { w: 760, h: 760 };
+    case "rutinasueno":
+      return { w: 760, h: 150 + Math.min(4, (it.d.pasos || []).length) * 76 + 100 + 2 * 96 + 10 };
     case "plandescanso":
       return { w: 720, h: 96 + 44 * 3 + 44 + 32 + Math.min(3, (it.d.probar || []).length) * 44 + Math.min(3, (it.d.senales || []).length) * 44 + 120 };
     case "prediccion":
@@ -538,6 +560,7 @@ export const CATALOGO: { grupo: string; items: Entrada[] }[] = [
     items: [
       { kind: "recuperacion", nombre: "¿Cómo te recuperas del día?", ayuda: "Nota del 1 al 10 en 4 formas de recuperarse, y cómo cambia" },
       { kind: "plandescanso", nombre: "Plan para descansar mejor", ayuda: "Qué probar, cuándo y cómo sabremos si ayuda" },
+      { kind: "rutinasueno", nombre: "Apagar la cabeza antes de dormir", ayuda: "Rutina para la noche y registro de 2 semanas" },
     ],
   },
   {
@@ -623,6 +646,15 @@ export interface Plantilla {
 }
 
 export const PLANTILLAS: Plantilla[] = [
+  {
+    nombre: "La cabeza que no para de noche",
+    ayuda: "Rutina antes de dormir y registro de 2 semanas (1 hoja)",
+    formato: "vertical",
+    items: [
+      { kind: "titulo", x: 60, y: 46, s: 0.85, d: { texto: "Cuando la cabeza no para" } },
+      { kind: "rutinasueno", x: 52, y: 180, s: 1.28 },
+    ],
+  },
   {
     nombre: "Estrés y descanso",
     ayuda: "Cómo te recuperas del día, un plan juntos y seguimiento (2 hojas)",
@@ -754,8 +786,8 @@ export const TEMAS: Tema[] = [
     miniatura: "¿Cómo te recuperas del día?",
     nombre: "Estrés y descanso",
     ayuda: "Desconectarse, recuperarse del día y dormir mejor",
-    plantillas: ["Estrés y descanso"],
-    items: ["¿Cómo te recuperas del día?", "Plan para descansar mejor", "Horas de sueño", "Lo que influye en tu dolor", "Una alarma más sensible", "Tu semana"],
+    plantillas: ["Estrés y descanso", "La cabeza que no para de noche"],
+    items: ["¿Cómo te recuperas del día?", "Plan para descansar mejor", "Apagar la cabeza antes de dormir", "Horas de sueño", "Lo que influye en tu dolor", "Una alarma más sensible", "Tu semana"],
   },
   {
     id: "miedo",
