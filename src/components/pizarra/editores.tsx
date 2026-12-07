@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { C, DIMS_SUGERIDOS, HALLAZGOS, IDEAS_DESCONEXION, RECUPERACION, SIMS_SUGERIDOS, TIEMPOS, TRADUCCIONES, type Item } from "./modelo";
+import { C, DIMS_SUGERIDOS, HALLAZGOS, IDEAS_DESCONEXION, RECUPERACION, SENALES_DESCANSO, medicionesRec, SIMS_SUGERIDOS, TIEMPOS, TRADUCCIONES, type Item } from "./modelo";
 
 // Paneles para editar los datos del elemento seleccionado.
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -388,21 +388,42 @@ export function Editor({ it, set }: { it: Item; set: Set }) {
           <Texto label="Frase de abajo" area value={d.frase} onChange={(v) => up({ frase: v })} />
         </div>
       );
-    case "recuperacion":
+    case "recuperacion": {
+      const meds = medicionesRec(d);
+      const setMeds = (m: typeof meds) => up({ mediciones: m, notas: undefined });
       return (
-        <div className="space-y-4">
+        <div className="space-y-5">
           <Texto label="Título" value={d.titulo} onChange={(v) => up({ titulo: v })} />
-          {RECUPERACION.map((r, i) => (
-            <Num key={r.n} label={`${r.n} (0 a 10)`} value={d.notas?.[i] ?? NaN} min={0} max={10}
-              onChange={(n) => up({ notas: RECUPERACION.map((_, k) => (k === i ? n : d.notas?.[k] ?? null)) })} />
+          {meds.map((m, j) => (
+            <div key={j} className="rounded-[12px] bg-[#F6F7F8] p-3 space-y-2">
+              <Texto label={j === 0 ? "Primera medición" : `Medición ${j + 1}`} value={m.etiqueta} onChange={(v) => setMeds(meds.map((x, k) => (k === j ? { ...x, etiqueta: v } : x)))} />
+              <div className="grid grid-cols-2 gap-2">
+                {RECUPERACION.map((r, i) => (
+                  <Num key={r.n} label={`${r.n} (1 a 10)`} value={m.notas?.[i] ?? NaN} min={1} max={10}
+                    onChange={(n) => setMeds(meds.map((x, k) => (k === j ? { ...x, notas: RECUPERACION.map((_, q) => (q === i ? n : x.notas?.[q] ?? null)) } : x)))} />
+                ))}
+              </div>
+              {j > 0 && (
+                <button type="button" onClick={() => setMeds(meds.filter((_, k) => k !== j))} className="text-[14px] font-semibold text-[#c0392b] underline underline-offset-4 cursor-pointer">Quitar esta medición</button>
+              )}
+            </div>
           ))}
-          <Texto label="Mi acción esta semana" area value={d.accion} onChange={(v) => up({ accion: v })} />
-          <div className="flex flex-wrap gap-1.5">
-            {IDEAS_DESCONEXION.map((t) => (
-              <button key={t} type="button" onClick={() => up({ accion: t })} className="px-2.5 py-1.5 rounded-[8px] bg-[#F6F7F8] text-[14px] text-[#1D2433] cursor-pointer">{t}</button>
-            ))}
-          </div>
+          {meds.length < 4 && (
+            <button type="button" onClick={() => setMeds([...meds, { etiqueta: `Semana ${meds.length * 2 + 1}`, notas: [null, null, null, null] }])} className="w-full px-3 py-2.5 rounded-[10px] border-[1.5px] border-dashed border-[#0F5C4D] text-[15px] font-semibold text-[#0F5C4D] cursor-pointer">+ Nueva medición</button>
+          )}
+          <p className="text-[14px] text-[#5A6170]">Se guarda en este dispositivo. En la próxima sesión agrega una medición y verás el cambio.</p>
           <Texto label="Frase de abajo" area value={d.frase} onChange={(v) => up({ frase: v })} />
+        </div>
+      );
+    }
+    case "plandescanso":
+      return (
+        <div className="space-y-5">
+          <Texto label="Título" value={d.titulo} onChange={(v) => up({ titulo: v })} />
+          <Lista label="Qué vamos a probar (máx. 3)" items={d.probar} max={3} onChange={(v) => up({ probar: v })} sugeridos={IDEAS_DESCONEXION} />
+          <Texto label="Cuándo" value={d.cuando} onChange={(v) => up({ cuando: v })} />
+          <Lista label="Cómo sabremos si ayuda (máx. 3)" items={d.senales} max={3} onChange={(v) => up({ senales: v })} sugeridos={SENALES_DESCANSO} />
+          <Texto label="Lo revisamos" value={d.revisar} onChange={(v) => up({ revisar: v })} />
         </div>
       );
     case "metafora":

@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { C, FONT, HALLAZGOS, PALETA_TORTA, RECUPERACION, altoListas, filaHallazgo, filasTraductor, altoMeta, altoMotivo, base, filasEscucha, filasPlan, filasTiempo, lineas, type Item } from "./modelo";
+import { C, FONT, HALLAZGOS, PALETA_TORTA, RECUPERACION, medicionesRec, altoListas, filaHallazgo, filasTraductor, altoMeta, altoMotivo, base, filasEscucha, filasPlan, filasTiempo, lineas, type Item } from "./modelo";
 
 // Dibujo de cada elemento en sus coordenadas base (sin escalar).
 
@@ -949,47 +949,108 @@ function Traductor({ it }: { it: Item }) {
   );
 }
 
+const tonoNota = (v: number) => (v <= 3 ? C.rojo : v <= 6 ? "#D9962B" : C.go);
+
 function Recuperacion({ it }: { it: Item }) {
   const { w, h } = base(it);
-  const x0 = 28, xd = 310, paso = (w - xd - 40) / 9;
-  const acc = lineas(it.d.accion || "", 44).slice(0, 2);
-  const yA = 110 + RECUPERACION.length * 112 + 6;
+  const meds = medicionesRec(it.d).slice(0, 4);
+  const x0 = 28, xc = 330, colW = Math.min(100, (w - xc - 28 - (meds.length > 1 ? 90 : 0)) / meds.length);
+  const xCambio = xc + colW * meds.length + 16;
+  const fila = 112, y0 = 190;
+  const val = (raw: unknown) => (raw === null || raw === undefined || raw === "" || Number.isNaN(Number(raw)) ? null : Math.max(1, Math.min(10, Number(raw))));
   return (
     <Tarjeta w={w} h={h} titulo={it.d.titulo}>
+      <T x={x0} y={98} s={19} c={C.ink2}>En una semana normal, del 1 al 10, ¿qué tanto lo logras?</T>
+      {meds.map((m, j) => (
+        <T key={j} x={xc + colW * j + colW / 2} y={y0 - 34} s={17} w={700} a="middle" c={C.ink2}>{(m.etiqueta || "").slice(0, 10)}</T>
+      ))}
+      {meds.length > 1 && meds.slice(1).some((m) => m.notas?.some((v) => val(v) !== null)) && <T x={xCambio + 36} y={y0 - 34} s={17} w={700} a="middle" c={C.ink2}>Cambio</T>}
       {RECUPERACION.map((r, i) => {
-        const y = 118 + i * 112;
-        const raw = it.d.notas?.[i];
-        const v = raw === null || raw === undefined || Number.isNaN(raw) ? null : Math.max(0, Math.min(10, Number(raw)));
+        const y = y0 + i * fila;
         const q = lineas(r.q, 26).slice(0, 2);
+        const primera = val(meds[0]?.notas?.[i]);
+        const conDato = meds.filter((m) => val(m.notas?.[i]) !== null);
+        const ultima = conDato.length > 1 ? val(conDato[conDato.length - 1].notas?.[i]) : null;
+        const dif = primera !== null && ultima !== null ? ultima - primera : null;
         return (
           <g key={i}>
-            {i > 0 && <line x1={x0} x2={w - x0} y1={y - 34} y2={y - 34} stroke={C.rule} strokeWidth={1.5} />}
-            <T x={x0} y={y} s={24} w={700}>{r.n}</T>
+            <rect x={16} y={y - 14} width={w - 32} height={fila - 12} rx={14} fill={i % 2 ? "#fff" : C.soft} />
+            <T x={x0} y={y + 18} s={23} w={700}>{r.n}</T>
             {q.map((l, k) => (
-              <T key={k} x={x0} y={y + 28 + k * 22} s={17} c={C.ink2}>{l}</T>
+              <T key={k} x={x0} y={y + 46 + k * 22} s={17} c={C.ink2}>{l}</T>
             ))}
-            {Array.from({ length: 10 }, (_, k) => (
-              <circle key={k} cx={xd + k * paso} cy={y + 8} r={12} fill={v !== null && k < v ? (v <= 3 ? C.rojo : v <= 6 ? "#E0A33A" : C.go) : C.soft} stroke={C.rule} strokeWidth={1.5} />
-            ))}
-            <T x={xd} y={y + 44} s={14} a="middle" c={C.ink2}>1</T>
-            <T x={xd + 9 * paso} y={y + 44} s={14} a="middle" c={C.ink2}>10</T>
-            <T x={w - x0} y={y - 10} s={22} w={700} a="end" c={v === null ? C.ink2 : C.ink}>{v === null ? "—" : `${v}/10`}</T>
+            {meds.map((m, j) => {
+              const v = val(m.notas?.[i]);
+              const cx = xc + colW * j + colW / 2;
+              return v === null ? (
+                <circle key={j} cx={cx} cy={y + 34} r={28} fill="#fff" stroke={C.rule} strokeWidth={2} strokeDasharray="5 5" />
+              ) : (
+                <g key={j}>
+                  <circle cx={cx} cy={y + 34} r={30} fill={tonoNota(v)} />
+                  <T x={cx} y={y + 44} s={28} w={700} a="middle" c="#fff">{v}</T>
+                </g>
+              );
+            })}
+            {meds.length > 1 && dif !== null && (
+              <T x={xCambio + 36} y={y + 44} s={26} w={700} a="middle" c={dif > 0 ? C.go : dif < 0 ? C.rojo : C.ink2}>{dif > 0 ? `+${dif}` : `${dif}`}</T>
+            )}
           </g>
         );
       })}
-      <rect x={20} y={yA} width={w - 40} height={118} rx={14} fill={C.hl} />
-      <T x={40} y={yA + 34} s={18} w={700} c={C.ink2}>Mi acción esta semana</T>
-      {acc.length && acc[0] ? (
-        acc.map((l, k) => (
-          <T key={k} x={40} y={yA + 70 + k * 30} s={24} w={700}>{l}</T>
-        ))
-      ) : (
-        <T x={40} y={yA + 70} s={20} c={C.ink2} i>La elegimos juntos</T>
-      )}
-      {lineas(it.d.frase, 60).slice(0, 2).map((l, k) => (
-        <T key={k} x={x0} y={h - 70 + k * 26} s={19} w={600} c={C.go}>{l}</T>
+      <g>
+        {[["1 a 3", C.rojo], ["4 a 6", "#D9962B"], ["7 a 10", C.go]].map(([t, c], k) => (
+          <g key={k}>
+            <circle cx={x0 + 10 + k * 130} cy={y0 + 4 * fila + 2} r={9} fill={c} />
+            <T x={x0 + 26 + k * 130} y={y0 + 4 * fila + 8} s={16} c={C.ink2}>{t}</T>
+          </g>
+        ))}
+      </g>
+      {lineas(it.d.frase, 62).slice(0, 2).map((l, k) => (
+        <T key={k} x={x0} y={h - 62 + k * 26} s={19} w={600} c={C.go}>{l}</T>
       ))}
-      <T x={x0} y={h - 16} s={14} c={C.ink2} i>Basado en Sonnentag y Fritz, 2007</T>
+      <T x={x0} y={h - 14} s={14} c={C.ink2} i>Basado en Sonnentag y Fritz, 2007</T>
+    </Tarjeta>
+  );
+}
+
+function PlanDescanso({ it }: { it: Item }) {
+  const { w, h } = base(it);
+  const probar: string[] = (it.d.probar || []).slice(0, 3);
+  const senales: string[] = (it.d.senales || []).slice(0, 3);
+  let y = 96;
+  const bloque = (n: number, titulo: string) => {
+    const g = (
+      <g key={titulo}>
+        <circle cx={44} cy={y + 2} r={17} fill={C.go} />
+        <T x={44} y={y + 9} s={19} w={700} a="middle" c="#fff">{n}</T>
+        <T x={74} y={y + 10} s={22} w={700}>{titulo}</T>
+      </g>
+    );
+    y += 44;
+    return g;
+  };
+  const out: ReactNode[] = [];
+  out.push(bloque(1, "Qué vamos a probar"));
+  probar.forEach((t, k) => {
+    out.push(<rect key={"pr" + k} x={74} y={y - 26} width={w - 74 - 28} height={38} rx={10} fill={C.hl} />);
+    out.push(<T key={"pt" + k} x={90} y={y} s={20} w={600}>{lineas(t, 52)[0]}</T>);
+    y += 44;
+  });
+  y += 16;
+  out.push(bloque(2, "Cuándo"));
+  out.push(<T key="cu" x={74} y={y} s={20}>{lineas(it.d.cuando || "", 56)[0]}</T>);
+  y += 44 + 16;
+  out.push(bloque(3, "Cómo sabremos si ayuda"));
+  senales.forEach((t, k) => {
+    out.push(<T key={"s" + k} x={74} y={y} s={20}>{"✓  " + lineas(t, 52)[0]}</T>);
+    y += 44;
+  });
+  return (
+    <Tarjeta w={w} h={h} titulo={it.d.titulo}>
+      {out}
+      <rect x={20} y={h - 96} width={w - 40} height={70} rx={14} fill={C.soft} />
+      <T x={40} y={h - 66} s={16} w={700} c={C.ink2}>Lo revisamos</T>
+      <T x={40} y={h - 38} s={21} w={700} c={C.go}>{lineas(it.d.revisar || "", 52)[0]}</T>
     </Tarjeta>
   );
 }
@@ -1025,5 +1086,6 @@ export function Elemento({ it }: { it: Item }) {
     case "hallazgos": return <Hallazgos it={it} />;
     case "traductor": return <Traductor it={it} />;
     case "recuperacion": return <Recuperacion it={it} />;
+    case "plandescanso": return <PlanDescanso it={it} />;
   }
 }

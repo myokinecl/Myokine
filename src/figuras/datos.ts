@@ -745,9 +745,9 @@ const LISTA: Figura[] = [
         ],
       },
       {
-        titulo: "Desafiarse y decidir",
+        titulo: "Hacer algo distinto y decidir",
         puntos: [
-          "Desafiarse: hacer algo que te absorba o te enseñe algo nuevo",
+          "Hacer algo distinto: algo que disfrutes y te saque de la rutina",
           "Decidir: sentir que tú eliges qué hacer con tu tiempo",
         ],
       },

@@ -30,7 +30,8 @@ export type Kind =
   | "prediccion"
   | "hallazgos"
   | "traductor"
-  | "recuperacion";
+  | "recuperacion"
+  | "plandescanso";
 
 export interface Item {
   id: string;
@@ -205,21 +206,34 @@ export const TRADUCCIONES: { de: string; a: string }[] = [
   { de: "Espolón calcáneo", a: "Una prolongación del hueso del talón. Muchas personas sin dolor lo tienen." },
 ];
 
-/** Las cuatro experiencias de recuperación (Sonnentag y Fritz 2007). */
+/** Las cuatro experiencias de recuperación (Sonnentag y Fritz 2007), en palabras simples. */
 export const RECUPERACION: { n: string; q: string }[] = [
-  { n: "Desconectar", q: "¿Dejas de pensar en lo pendiente?" },
-  { n: "Relajarse", q: "¿Logras bajar el ritmo?" },
-  { n: "Desafiarse", q: "¿Haces algo que te absorba?" },
-  { n: "Decidir", q: "¿Eliges qué hacer con tu tiempo?" },
+  { n: "Desconectar", q: "Dejar de pensar en el trabajo y en lo pendiente" },
+  { n: "Relajarse", q: "Bajar el ritmo y soltar el cuerpo" },
+  { n: "Hacer algo distinto", q: "Algo que disfrutes y te saque de la rutina" },
+  { n: "Decidir", q: "Sentir que tú eliges qué hacer con tu tiempo" },
 ];
 
 export const IDEAS_DESCONEXION = [
   "Anotar lo pendiente antes de terminar el día",
   "Caminar o ducharme al llegar a la casa",
   "Silenciar el correo y los grupos del trabajo desde las 20:00",
-  "Entrenar o salir a moverme 3 veces esta semana",
-  "Un rato al día para algo que me absorba",
+  "Entrenar o salir a moverme 3 veces por semana",
+  "Un rato al día para algo que disfrute",
+  "Dejar el celular fuera de la pieza al acostarme",
 ];
+
+export const SENALES_DESCANSO = [
+  "Me duermo más rápido",
+  "Amanezco menos cansado",
+  "Pienso menos en el trabajo en la tarde",
+  "Menos dolor al despertar",
+  "Más ganas de hacer cosas",
+];
+
+/** Compatibilidad con pizarras guardadas antes del seguimiento. */
+export const medicionesRec = (d: any): { etiqueta: string; notas: (number | null)[] }[] =>
+  Array.isArray(d.mediciones) && d.mediciones.length ? d.mediciones : [{ etiqueta: "Hoy", notas: Array.isArray(d.notas) ? d.notas : [null, null, null, null] }];
 
 export const PALETA_TORTA = ["#0F5C4D", "#E9B949", "#2563eb", "#c0392b", "#8B5CF6", "#5A6170"];
 
@@ -366,10 +380,21 @@ export function datosIniciales(kind: Kind, preset?: string): any {
       };
     case "recuperacion":
       return {
-        titulo: "¿Descansas o solo paras?",
-        notas: [3, 6, 4, 5],
-        accion: IDEAS_DESCONEXION[0],
+        titulo: "¿Cómo te recuperas del día?",
+        mediciones: [
+          { etiqueta: "Hoy", notas: [3, 6, 4, 5] },
+          { etiqueta: "Semana 3", notas: [null, null, null, null] },
+          { etiqueta: "Semana 6", notas: [null, null, null, null] },
+        ],
         frase: "Descansar no es solo parar: es darle a la cabeza un rato para salir de lo pendiente.",
+      };
+    case "plandescanso":
+      return {
+        titulo: "Nuestro plan para descansar mejor",
+        probar: [IDEAS_DESCONEXION[0], IDEAS_DESCONEXION[1]],
+        cuando: "De lunes a viernes, al terminar el trabajo",
+        senales: [SENALES_DESCANSO[0], SENALES_DESCANSO[1]],
+        revisar: "En 2 semanas, volvemos a poner nota",
       };
     case "metafora":
       return { tipo: preset || "alarma" };
@@ -438,7 +463,9 @@ export function base(it: Item): { w: number; h: number } {
     case "miedo":
       return { w: 820, h: 680 };
     case "recuperacion":
-      return { w: 720, h: 800 };
+      return { w: 760, h: 760 };
+    case "plandescanso":
+      return { w: 720, h: 96 + 44 * 3 + 44 + 32 + Math.min(3, (it.d.probar || []).length) * 44 + Math.min(3, (it.d.senales || []).length) * 44 + 120 };
     case "prediccion":
       return { w: 720, h: 560 };
     case "hallazgos":
@@ -509,7 +536,8 @@ export const CATALOGO: { grupo: string; items: Entrada[] }[] = [
   {
     grupo: "Estrés y descanso",
     items: [
-      { kind: "recuperacion", nombre: "¿Descansas o solo paras?", ayuda: "Las cuatro formas de recuperarse y una acción" },
+      { kind: "recuperacion", nombre: "¿Cómo te recuperas del día?", ayuda: "Nota del 1 al 10 en 4 formas de recuperarse, y cómo cambia" },
+      { kind: "plandescanso", nombre: "Plan para descansar mejor", ayuda: "Qué probar, cuándo y cómo sabremos si ayuda" },
     ],
   },
   {
@@ -597,12 +625,16 @@ export interface Plantilla {
 export const PLANTILLAS: Plantilla[] = [
   {
     nombre: "Estrés y descanso",
-    ayuda: "Cómo te recuperas del día y una acción para la semana",
+    ayuda: "Cómo te recuperas del día, un plan juntos y seguimiento (2 hojas)",
     formato: "vertical",
     items: [
-      { kind: "titulo", x: 60, y: 50, s: 0.85, d: { texto: "Descansar no es solo parar" } },
-      { kind: "recuperacion", x: 60, y: 190, s: 1.33 },
+      { kind: "titulo", x: 60, y: 46, s: 0.85, d: { texto: "Descansar no es solo parar" } },
+      { kind: "recuperacion", x: 52, y: 180, s: 1.28 },
     ],
+    mas: [[
+      { kind: "plandescanso", x: 60, y: 60, s: 1.33 },
+      { kind: "nota", x: 60, y: 940, s: 1.3, d: { texto: "Si algo no funciona, lo ajustamos. No se trata de hacerlo perfecto." } },
+    ]],
   },
   {
     nombre: "Miedo a moverse",
@@ -719,11 +751,11 @@ export interface Tema {
 export const TEMAS: Tema[] = [
   {
     id: "descanso",
-    miniatura: "¿Descansas o solo paras?",
+    miniatura: "¿Cómo te recuperas del día?",
     nombre: "Estrés y descanso",
     ayuda: "Desconectarse, recuperarse del día y dormir mejor",
     plantillas: ["Estrés y descanso"],
-    items: ["¿Descansas o solo paras?", "Horas de sueño", "Lo que influye en tu dolor", "Una alarma más sensible", "Tu semana"],
+    items: ["¿Cómo te recuperas del día?", "Plan para descansar mejor", "Horas de sueño", "Lo que influye en tu dolor", "Una alarma más sensible", "Tu semana"],
   },
   {
     id: "miedo",

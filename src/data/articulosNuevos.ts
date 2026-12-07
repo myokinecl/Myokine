@@ -1195,7 +1195,7 @@ Sabine Sonnentag y Charlotte Fritz (2007) estudiaron cómo se recuperan las pers
 
 - **Desconectar:** dejar de pensar en el trabajo o en los problemas. No basta con estar lejos de la oficina; la mente también tiene que salir.
 - **Relajarse:** bajar el ritmo y la activación del cuerpo.
-- **Desafiarse:** hacer algo que te absorba o te enseñe algo nuevo, como aprender un instrumento, cocinar algo distinto o entrenar.
+- **Hacer algo distinto:** algo que disfrutes y te saque de la rutina, como aprender un instrumento, cocinar algo nuevo o entrenar. Los investigadores lo llaman *dominio*, porque suele traer un pequeño desafío que se siente bien superar.
 - **Decidir:** sentir que tú eliges qué hacer con tu tiempo libre.
 
 Lo interesante es que son cosas diferentes. Alguien puede estar muy relajado viendo el celular y seguir pensando en el trabajo. Y alguien puede estar haciendo algo exigente, como jugar a la pelota, y desconectarse por completo.
@@ -1233,14 +1233,22 @@ Estas son ideas que uso en la consulta, ajustadas a cada persona. No todas tiene
 - **Un cierre del día.** Antes de terminar, anotar lo pendiente para mañana. Lo que queda escrito no necesita quedarse dando vueltas.
 - **Una transición.** Caminar, cambiarse de ropa o ducharse al llegar. Algo que marque que el día de trabajo terminó.
 - **Límites con el celular.** Silenciar el correo y los grupos del trabajo a cierta hora, si el trabajo lo permite.
-- **Algo que te absorba.** Entrenar, tocar música, cocinar, jugar con tus hijos. Cuando algo ocupa toda tu atención, no queda espacio para lo pendiente.
+- **Algo que disfrutes.** Entrenar, tocar música, cocinar, jugar con tus hijos. Cuando estás concentrado en algo que te gusta, queda menos espacio para lo pendiente.
 - **Moverse.** La actividad física aparece una y otra vez en estos estudios, y además es parte del tratamiento del dolor.
 
 ### Cómo lo uso en la consulta
 
 Cuando alguien me cuenta que duerme mal, que siempre está cansado o que el dolor empeora en semanas de mucha carga, le pregunto por su descanso. No solo cuántas horas, sino qué hace y dónde está su cabeza en ese rato.
 
-En la [Pizarra](#/pizarra) armé una herramienta para esto: "¿Descansas o solo paras?". La persona se pone nota del 0 al 10 en las cuatro experiencias y elegimos una acción concreta para la semana. Es una conversación de cinco minutos que muchas veces cambia cómo se entiende el dolor.
+### Un plan en conjunto, y ver cómo cambia
+
+Lo que mejor me ha funcionado es convertir esto en algo concreto y medible, en tres pasos:
+
+1. **Poner nota.** Del 1 al 10, ¿qué tanto logras cada una de las cuatro formas de recuperarte en una semana normal? Casi siempre aparece una más baja que las demás, y por ahí partimos.
+2. **Elegir juntos qué probar.** Una o dos acciones, no más, que calcen con la vida de la persona. Definimos cuándo las va a hacer y cómo vamos a saber si ayudan: dormirse más rápido, amanecer menos cansado o pensar menos en el trabajo en la tarde.
+3. **Volver a medir.** A las dos o tres semanas ponemos nota otra vez. Si subió, seguimos. Si no, ajustamos el plan sin culpas.
+
+En la [Pizarra](#/pizarra) está todo esto en el tema "Estrés y descanso": una hoja para poner nota, con espacio para las mediciones siguientes y el cambio, y otra para el plan. Así la persona ve en una sola imagen dónde partió y cómo va.
 
 **Si eres paciente:** si sientes que nunca terminas de descansar, puede que no sea falta de tiempo libre, sino de desconexión. Prueba una sola idea de la lista durante dos semanas y fíjate cómo duermes y cómo amaneces.
 
