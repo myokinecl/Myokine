@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { C, DIMS_SUGERIDOS, HALLAZGOS, SIMS_SUGERIDOS, TIEMPOS, TRADUCCIONES, type Item } from "./modelo";
+import { C, DIMS_SUGERIDOS, HALLAZGOS, IDEAS_DESCONEXION, RECUPERACION, SIMS_SUGERIDOS, TIEMPOS, TRADUCCIONES, type Item } from "./modelo";
 
 // Paneles para editar los datos del elemento seleccionado.
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -385,6 +385,23 @@ export function Editor({ it, set }: { it: Item; set: Set }) {
               </div>
             </div>
           )}
+          <Texto label="Frase de abajo" area value={d.frase} onChange={(v) => up({ frase: v })} />
+        </div>
+      );
+    case "recuperacion":
+      return (
+        <div className="space-y-4">
+          <Texto label="Título" value={d.titulo} onChange={(v) => up({ titulo: v })} />
+          {RECUPERACION.map((r, i) => (
+            <Num key={r.n} label={`${r.n} (0 a 10)`} value={d.notas?.[i] ?? NaN} min={0} max={10}
+              onChange={(n) => up({ notas: RECUPERACION.map((_, k) => (k === i ? n : d.notas?.[k] ?? null)) })} />
+          ))}
+          <Texto label="Mi acción esta semana" area value={d.accion} onChange={(v) => up({ accion: v })} />
+          <div className="flex flex-wrap gap-1.5">
+            {IDEAS_DESCONEXION.map((t) => (
+              <button key={t} type="button" onClick={() => up({ accion: t })} className="px-2.5 py-1.5 rounded-[8px] bg-[#F6F7F8] text-[14px] text-[#1D2433] cursor-pointer">{t}</button>
+            ))}
+          </div>
           <Texto label="Frase de abajo" area value={d.frase} onChange={(v) => up({ frase: v })} />
         </div>
       );

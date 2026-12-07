@@ -29,7 +29,8 @@ export type Kind =
   | "miedo"
   | "prediccion"
   | "hallazgos"
-  | "traductor";
+  | "traductor"
+  | "recuperacion";
 
 export interface Item {
   id: string;
@@ -204,6 +205,22 @@ export const TRADUCCIONES: { de: string; a: string }[] = [
   { de: "Espolón calcáneo", a: "Una prolongación del hueso del talón. Muchas personas sin dolor lo tienen." },
 ];
 
+/** Las cuatro experiencias de recuperación (Sonnentag y Fritz 2007). */
+export const RECUPERACION: { n: string; q: string }[] = [
+  { n: "Desconectar", q: "¿Dejas de pensar en lo pendiente?" },
+  { n: "Relajarse", q: "¿Logras bajar el ritmo?" },
+  { n: "Desafiarse", q: "¿Haces algo que te absorba?" },
+  { n: "Decidir", q: "¿Eliges qué hacer con tu tiempo?" },
+];
+
+export const IDEAS_DESCONEXION = [
+  "Anotar lo pendiente antes de terminar el día",
+  "Caminar o ducharme al llegar a la casa",
+  "Silenciar el correo y los grupos del trabajo desde las 20:00",
+  "Entrenar o salir a moverme 3 veces esta semana",
+  "Un rato al día para algo que me absorba",
+];
+
 export const PALETA_TORTA = ["#0F5C4D", "#E9B949", "#2563eb", "#c0392b", "#8B5CF6", "#5A6170"];
 
 // ---------- Datos iniciales de cada elemento ----------
@@ -347,6 +364,13 @@ export function datosIniciales(kind: Kind, preset?: string): any {
         pares: TRADUCCIONES.slice(0, 3).map((p) => ({ ...p })),
         frase: "El informe describe la imagen. No dice cuánto te va a doler ni qué puedes hacer.",
       };
+    case "recuperacion":
+      return {
+        titulo: "¿Descansas o solo paras?",
+        notas: [3, 6, 4, 5],
+        accion: IDEAS_DESCONEXION[0],
+        frase: "Descansar no es solo parar: es darle a la cabeza un rato para salir de lo pendiente.",
+      };
     case "metafora":
       return { tipo: preset || "alarma" };
     case "escucha":
@@ -413,6 +437,8 @@ export function base(it: Item): { w: number; h: number } {
       return { w: 600, h: 300 };
     case "miedo":
       return { w: 820, h: 680 };
+    case "recuperacion":
+      return { w: 720, h: 800 };
     case "prediccion":
       return { w: 720, h: 560 };
     case "hallazgos":
@@ -478,6 +504,12 @@ export const CATALOGO: { grupo: string; items: Entrada[] }[] = [
       { kind: "hallazgos", preset: "hombro", nombre: "Personas sin dolor: hombro", ayuda: "Manguito rotador según la edad" },
       { kind: "hallazgos", preset: "rodilla", nombre: "Personas sin dolor: rodilla", ayuda: "Cartílago y menisco según la edad" },
       { kind: "traductor", nombre: "Traductor del informe", ayuda: "Palabras que asustan, en simple" },
+    ],
+  },
+  {
+    grupo: "Estrés y descanso",
+    items: [
+      { kind: "recuperacion", nombre: "¿Descansas o solo paras?", ayuda: "Las cuatro formas de recuperarse y una acción" },
     ],
   },
   {
@@ -563,6 +595,15 @@ export interface Plantilla {
 }
 
 export const PLANTILLAS: Plantilla[] = [
+  {
+    nombre: "Estrés y descanso",
+    ayuda: "Cómo te recuperas del día y una acción para la semana",
+    formato: "vertical",
+    items: [
+      { kind: "titulo", x: 60, y: 50, s: 0.85, d: { texto: "Descansar no es solo parar" } },
+      { kind: "recuperacion", x: 60, y: 190, s: 1.33 },
+    ],
+  },
   {
     nombre: "Miedo a moverse",
     ayuda: "El círculo del miedo, qué muestra la imagen, tu informe y probar de a poco (4 hojas)",
@@ -676,6 +717,14 @@ export interface Tema {
 }
 
 export const TEMAS: Tema[] = [
+  {
+    id: "descanso",
+    miniatura: "¿Descansas o solo paras?",
+    nombre: "Estrés y descanso",
+    ayuda: "Desconectarse, recuperarse del día y dormir mejor",
+    plantillas: ["Estrés y descanso"],
+    items: ["¿Descansas o solo paras?", "Horas de sueño", "Lo que influye en tu dolor", "Una alarma más sensible", "Tu semana"],
+  },
   {
     id: "miedo",
     miniatura: "El círculo del miedo",

@@ -730,6 +730,29 @@ const LISTA: Figura[] = [
       { valor: "≈60%", texto: "de las personas con artrosis en la radiografía tenía una rotura de menisco, tuviera o no síntomas (63% y 60%)" },
     ],
   },
+  {
+    id: "experiencias-recuperacion",
+    tipo: "lista",
+    titulo: "Las cuatro formas de recuperarse",
+    bajada: "Descansar no es solo parar. Estas cuatro experiencias son las que más se relacionan con recuperarse del día.",
+    fuente: "Sonnentag y Fritz. J Occup Health Psychol 2007",
+    columnas: [
+      {
+        titulo: "Desconectar y relajarse",
+        puntos: [
+          "Desconectar: dejar de pensar en el trabajo o en los problemas por un rato",
+          "Relajarse: bajar el ritmo y la activación del cuerpo",
+        ],
+      },
+      {
+        titulo: "Desafiarse y decidir",
+        puntos: [
+          "Desafiarse: hacer algo que te absorba o te enseñe algo nuevo",
+          "Decidir: sentir que tú eliges qué hacer con tu tiempo",
+        ],
+      },
+    ],
+  },
 ];
 
 export const FIGURAS: Record<string, Figura> = Object.fromEntries(LISTA.map((f) => [f.id, f]));

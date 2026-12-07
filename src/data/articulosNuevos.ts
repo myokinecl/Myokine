@@ -547,7 +547,7 @@ Esto no es solo para entender a otros. Si mi sistema nervioso funciona igual, mi
     subtitle: 'Peckham y Hamilton (International Journal of Mental Health Nursing, 2026) proponen mirar el sufrimiento como una adaptación y no solo como una patología. Lo que eso le enseña a la kinesiología sobre cómo hablamos.',
     categoryType: 'tematica',
     categoryValue: 'salud-mental',
-    categoryLabel: 'Salud mental y movimiento',
+    categoryLabel: 'Mente, estrés y dolor',
     audience: 'clinico',
     date: '26 de Noviembre, 2026',
     author: 'Lukas · MyoKine',
@@ -1166,6 +1166,130 @@ Me quedo con que la pregunta útil no es "¿qué muestra la imagen?", sino "¿ca
         journal: 'American Journal of Neuroradiology, 36(4):811-816',
         doi: '10.3174/ajnr.A4173',
         title: 'Systematic literature review of imaging features of spinal degeneration in asymptomatic populations'
+      }
+    ]
+  },
+  {
+    id: '72',
+    slug: 'descansar-no-es-desconectarse',
+    title: 'Descansar no es lo mismo que desconectarse',
+    subtitle: 'Puedes estar en el sillón y seguir trabajando en tu cabeza. Lo que dicen los estudios sobre la desconexión psicológica, y por qué me importa en la consulta.',
+    categoryType: 'tematica',
+    categoryValue: 'salud-mental',
+    categoryLabel: 'Mente, estrés y dolor',
+    audience: 'ambos',
+    date: '7 de Diciembre, 2026',
+    author: 'Lukas · MyoKine',
+    readingTime: 7,
+    summary: 'Recuperarse del día no depende solo de parar, sino de dejar de pensar en lo pendiente. Cuesta más justo cuando hay más estrés, pero se puede entrenar.',
+    pullQuote: 'Descansar no es solo parar: es darle a la cabeza un rato para salir de lo pendiente.',
+    content: `Imagina a alguien que termina de trabajar a las seis, llega a la casa y se tira en el sillón. Pero mientras ve una serie, revisa el correo "por si acaso", repasa la conversación incómoda que tuvo con su jefa y arma mentalmente la lista de mañana. A las once se acuesta cansado, le cuesta dormirse y al otro día amanece igual de agotado. Paró, pero no descansó.
+
+A esto los investigadores le llaman **falta de desconexión psicológica**. Y es algo que veo mucho en la consulta, sobre todo en personas con dolor que se mantiene en el tiempo.
+
+### Qué es desconectarse
+
+Sabine Sonnentag y Charlotte Fritz (2007) estudiaron cómo se recuperan las personas del trabajo en su tiempo libre. Con más de 900 participantes, describieron cuatro experiencias distintas que ayudan a recuperarse:
+
+[[figura:experiencias-recuperacion]]
+
+- **Desconectar:** dejar de pensar en el trabajo o en los problemas. No basta con estar lejos de la oficina; la mente también tiene que salir.
+- **Relajarse:** bajar el ritmo y la activación del cuerpo.
+- **Desafiarse:** hacer algo que te absorba o te enseñe algo nuevo, como aprender un instrumento, cocinar algo distinto o entrenar.
+- **Decidir:** sentir que tú eliges qué hacer con tu tiempo libre.
+
+Lo interesante es que son cosas diferentes. Alguien puede estar muy relajado viendo el celular y seguir pensando en el trabajo. Y alguien puede estar haciendo algo exigente, como jugar a la pelota, y desconectarse por completo.
+
+### Cuesta más justo cuando más se necesita
+
+El modelo que propone Sonnentag se llama de **estrés y desconexión**: cuando el día tiene más carga, más cuesta desconectarse, y sin desconexión el estrés del día sigue presente hasta la noche.
+
+Un estudio de Sonnentag y Lischetzke (2018) lo muestra bien. Siguieron a 137 personas durante una semana, con encuestas al terminar el trabajo y antes de dormir. Los días con tareas que sentían innecesarias terminaban con peor ánimo y menos confianza en sí mismos. Eso se asoció a menos desconexión en la tarde, y la falta de desconexión empeoró todavía más el ánimo a la hora de acostarse.
+
+Es una trampa: cuando más necesitas recuperarte, más difícil es hacerlo.
+
+### Qué tiene que ver con el dolor
+
+El dolor depende de cuánto peligro percibe el sistema nervioso, y el estrés que no se apaga es una de las cosas que lo mantienen más alerta. Lo explico en la serie [Explicar el dolor](#/articulo/explicar-el-dolor-5-las-amenazas-escondidas), donde hablo de las amenazas que no siempre vemos.
+
+Hay algunos datos que apuntan en esa dirección. En un estudio con 382 personas que trabajaban desde la casa (Cropley y colaboradores, 2023), quienes casi no tomaban pausas durante el día reportaban más dolores de cabeza, más cansancio físico y mental, más problemas para dormir, y les costaba más desconectarse en la tarde.
+
+Quiero ser honesto: la relación directa entre desconexión y dolor musculoesquelético todavía está poco estudiada, y la mayoría de los estudios son de asociación. Pero sí sabemos que el sueño, el cansancio y el estrés influyen en el dolor, y la desconexión está muy ligada a los tres. Por eso me parece que vale la pena preguntarlo.
+
+### Se puede entrenar
+
+La buena noticia es que desconectarse es una habilidad, no un rasgo fijo. Un metaanálisis de 30 estudios con 3.725 personas (Karabinski y colaboradores, 2021) encontró que las intervenciones para mejorar la desconexión funcionan, con un efecto moderado. Tres detalles me parecieron importantes:
+
+- Funcionaron mejor las intervenciones más largas y con más práctica.
+- Funcionaron mejor en personas que ya tenían problemas de salud o de recuperación.
+- Las que ayudaban a mirar las exigencias del trabajo de otra forma fueron las más efectivas.
+
+Y en un metaanálisis sobre vacaciones (Grant y colaboradores, 2025), las experiencias que más se relacionaron con sentirse mejor fueron desconectarse y hacer actividad física.
+
+### Ideas para probar
+
+Estas son ideas que uso en la consulta, ajustadas a cada persona. No todas tienen un estudio propio detrás, pero apuntan a lo mismo: ayudar a la cabeza a salir del trabajo.
+
+- **Un cierre del día.** Antes de terminar, anotar lo pendiente para mañana. Lo que queda escrito no necesita quedarse dando vueltas.
+- **Una transición.** Caminar, cambiarse de ropa o ducharse al llegar. Algo que marque que el día de trabajo terminó.
+- **Límites con el celular.** Silenciar el correo y los grupos del trabajo a cierta hora, si el trabajo lo permite.
+- **Algo que te absorba.** Entrenar, tocar música, cocinar, jugar con tus hijos. Cuando algo ocupa toda tu atención, no queda espacio para lo pendiente.
+- **Moverse.** La actividad física aparece una y otra vez en estos estudios, y además es parte del tratamiento del dolor.
+
+### Cómo lo uso en la consulta
+
+Cuando alguien me cuenta que duerme mal, que siempre está cansado o que el dolor empeora en semanas de mucha carga, le pregunto por su descanso. No solo cuántas horas, sino qué hace y dónde está su cabeza en ese rato.
+
+En la [Pizarra](#/pizarra) armé una herramienta para esto: "¿Descansas o solo paras?". La persona se pone nota del 0 al 10 en las cuatro experiencias y elegimos una acción concreta para la semana. Es una conversación de cinco minutos que muchas veces cambia cómo se entiende el dolor.
+
+**Si eres paciente:** si sientes que nunca terminas de descansar, puede que no sea falta de tiempo libre, sino de desconexión. Prueba una sola idea de la lista durante dos semanas y fíjate cómo duermes y cómo amaneces.
+
+**Si eres clínico:** preguntar por el descanso es parte de entender el dolor, igual que preguntar por la carga de entrenamiento o el sueño. Y conviene saber cuándo derivar: si la preocupación no deja dormir durante semanas, si el ánimo está bajo casi todos los días o si la persona siente que no puede más, lo indicado es sumar a un psicólogo o a un médico.
+
+### Lo que me llevo
+
+Me quedo con que descansar no es solo parar: es darle a la cabeza un rato para salir de lo pendiente. Y que eso no es un lujo, sino parte de recuperarse, también del dolor. No se trata de exigirle a nadie que "se relaje", sino de ayudar a encontrar una forma concreta de desconectarse que calce con su vida.
+
+### Límites
+
+- La mayoría de los estudios sobre desconexión son con trabajadores y miden el bienestar, el cansancio o el sueño, no el dolor directamente.
+- El efecto de las intervenciones es moderado y los estudios usan formatos muy distintos.
+- Muchos datos vienen de encuestas en que las personas reportan cómo se sienten, lo que tiene sus limitaciones.`,
+    references: [
+      {
+        author: 'Sonnentag S, Fritz C.',
+        year: '2007',
+        journal: 'Journal of Occupational Health Psychology, 12(3):204-221',
+        doi: '10.1037/1076-8998.12.3.204',
+        title: 'The Recovery Experience Questionnaire: development and validation of a measure for assessing recuperation and unwinding from work'
+      },
+      {
+        author: 'Sonnentag S, Lischetzke T.',
+        year: '2018',
+        journal: 'Journal of Occupational Health Psychology, 23(2):248-261',
+        doi: '10.1037/ocp0000077',
+        title: 'Illegitimate tasks reach into afterwork hours: a multilevel study'
+      },
+      {
+        author: 'Karabinski T, Haun VC, Nübold A, Wendsche J, Wegge J.',
+        year: '2021',
+        journal: 'Journal of Occupational Health Psychology, 26(3):224-242',
+        doi: '10.1037/ocp0000280',
+        title: 'Interventions for improving psychological detachment from work: a meta-analysis'
+      },
+      {
+        author: 'Grant RS, Buchanan BE, Shockley KM.',
+        year: '2025',
+        journal: 'Journal of Applied Psychology, 110(7):887-905',
+        doi: '10.1037/apl0001262',
+        title: 'I need a vacation: a meta-analysis of vacation and employee well-being'
+      },
+      {
+        author: 'Cropley M, Weidenstedt L, Leick B, Sütterlin S.',
+        year: '2023',
+        journal: 'Ergonomics, 66(4):443-453',
+        doi: '10.1080/00140139.2022.2095038',
+        title: 'Working from home during lockdown: the association between rest breaks and well-being'
       }
     ]
   }

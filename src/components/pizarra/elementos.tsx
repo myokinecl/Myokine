@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { C, FONT, HALLAZGOS, PALETA_TORTA, altoListas, filaHallazgo, filasTraductor, altoMeta, altoMotivo, base, filasEscucha, filasPlan, filasTiempo, lineas, type Item } from "./modelo";
+import { C, FONT, HALLAZGOS, PALETA_TORTA, RECUPERACION, altoListas, filaHallazgo, filasTraductor, altoMeta, altoMotivo, base, filasEscucha, filasPlan, filasTiempo, lineas, type Item } from "./modelo";
 
 // Dibujo de cada elemento en sus coordenadas base (sin escalar).
 
@@ -949,6 +949,51 @@ function Traductor({ it }: { it: Item }) {
   );
 }
 
+function Recuperacion({ it }: { it: Item }) {
+  const { w, h } = base(it);
+  const x0 = 28, xd = 310, paso = (w - xd - 40) / 9;
+  const acc = lineas(it.d.accion || "", 44).slice(0, 2);
+  const yA = 110 + RECUPERACION.length * 112 + 6;
+  return (
+    <Tarjeta w={w} h={h} titulo={it.d.titulo}>
+      {RECUPERACION.map((r, i) => {
+        const y = 118 + i * 112;
+        const raw = it.d.notas?.[i];
+        const v = raw === null || raw === undefined || Number.isNaN(raw) ? null : Math.max(0, Math.min(10, Number(raw)));
+        const q = lineas(r.q, 26).slice(0, 2);
+        return (
+          <g key={i}>
+            {i > 0 && <line x1={x0} x2={w - x0} y1={y - 34} y2={y - 34} stroke={C.rule} strokeWidth={1.5} />}
+            <T x={x0} y={y} s={24} w={700}>{r.n}</T>
+            {q.map((l, k) => (
+              <T key={k} x={x0} y={y + 28 + k * 22} s={17} c={C.ink2}>{l}</T>
+            ))}
+            {Array.from({ length: 10 }, (_, k) => (
+              <circle key={k} cx={xd + k * paso} cy={y + 8} r={12} fill={v !== null && k < v ? (v <= 3 ? C.rojo : v <= 6 ? "#E0A33A" : C.go) : C.soft} stroke={C.rule} strokeWidth={1.5} />
+            ))}
+            <T x={xd} y={y + 44} s={14} a="middle" c={C.ink2}>1</T>
+            <T x={xd + 9 * paso} y={y + 44} s={14} a="middle" c={C.ink2}>10</T>
+            <T x={w - x0} y={y - 10} s={22} w={700} a="end" c={v === null ? C.ink2 : C.ink}>{v === null ? "—" : `${v}/10`}</T>
+          </g>
+        );
+      })}
+      <rect x={20} y={yA} width={w - 40} height={118} rx={14} fill={C.hl} />
+      <T x={40} y={yA + 34} s={18} w={700} c={C.ink2}>Mi acción esta semana</T>
+      {acc.length && acc[0] ? (
+        acc.map((l, k) => (
+          <T key={k} x={40} y={yA + 70 + k * 30} s={24} w={700}>{l}</T>
+        ))
+      ) : (
+        <T x={40} y={yA + 70} s={20} c={C.ink2} i>La elegimos juntos</T>
+      )}
+      {lineas(it.d.frase, 60).slice(0, 2).map((l, k) => (
+        <T key={k} x={x0} y={h - 70 + k * 26} s={19} w={600} c={C.go}>{l}</T>
+      ))}
+      <T x={x0} y={h - 16} s={14} c={C.ink2} i>Basado en Sonnentag y Fritz, 2007</T>
+    </Tarjeta>
+  );
+}
+
 export function Elemento({ it }: { it: Item }) {
   switch (it.kind) {
     case "cuerpo": return <Cuerpo it={it} />;
@@ -979,5 +1024,6 @@ export function Elemento({ it }: { it: Item }) {
     case "prediccion": return <Prediccion it={it} />;
     case "hallazgos": return <Hallazgos it={it} />;
     case "traductor": return <Traductor it={it} />;
+    case "recuperacion": return <Recuperacion it={it} />;
   }
 }

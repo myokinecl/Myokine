@@ -24,6 +24,7 @@ import img23 from '../assets/images/infografias/23-ni-evitar-ni-aguantar.jpg';
 import img24 from '../assets/images/infografias/24-tu-linea-de-partida.jpg';
 import img25 from '../assets/images/infografias/25-entrena-sin-que-suene-la-alarma.jpg';
 import img26 from '../assets/images/infografias/26-lo-que-muestra-tu-resonancia.jpg';
+import img27 from '../assets/images/infografias/27-descansar-no-es-solo-parar.jpg';
 
 export interface Infografia {
   id: string;
@@ -304,5 +305,15 @@ export const INFOGRAFIAS: Infografia[] = [
     image: img26,
     description: "Muchas personas sin dolor tienen cambios en la columna, y aumentan con los años. Cómo leer tu informe sin asustarte.",
     downloadName: 'MyoKine-lo-que-muestra-tu-resonancia.jpg',
+  },
+  {
+    id: 'inf-27',
+    relatedCategories: ['salud-mental', 'sueno', 'dolor-persistente'],
+    slug: "descansar-no-es-solo-parar",
+    title: "Descansar no es solo parar",
+    topic: "Estrés y descanso",
+    image: img27,
+    description: "Puedes estar en el sillón y seguir trabajando en tu cabeza. Cuatro formas de recuperarte y cinco ideas para desconectarte.",
+    downloadName: 'MyoKine-descansar-no-es-solo-parar.jpg',
   },
 ];

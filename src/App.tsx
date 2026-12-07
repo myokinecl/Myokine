@@ -900,6 +900,12 @@ Lee el artículo completo en MyoKine (@myokinecl)
               </div>
             )}
 
+            {selectedArticle.categoryValue === "salud-mental" && (
+              <div className="mb-8 rounded-xl bg-[#F6F7F8] px-4 py-3 text-sm text-[#1D2433]/80 leading-relaxed">
+                Esta sección es psicología aplicada a la kinesiología: cómo el estrés, el descanso y los pensamientos se relacionan con el dolor y el movimiento. No reemplaza la atención con un psicólogo o un médico cuando hace falta.
+              </div>
+            )}
+
             {/* Category & Date */}
             <div className="flex flex-wrap items-center gap-2.5 text-sm font-semibold text-[#0F5C4D] mb-4">
               <span>{selectedArticle.categoryLabel}</span>
