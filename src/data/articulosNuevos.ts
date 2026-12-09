@@ -1425,5 +1425,95 @@ Me quedo con que la cabeza no se apaga a la fuerza: se le ayuda a soltar lo pend
         title: 'Reducing worry and subjective health complaints: a randomized trial of an internet-delivered worry postponement intervention'
       }
     ]
+  },
+  {
+    id: '74',
+    slug: 'ejercicio-hipoalgesia-una-sesion-y-regular-vaegter-2020',
+    title: 'El ejercicio baja el dolor, pero no igual en todos',
+    subtitle: 'Una revisión de Vaegter y Jones sobre lo que pasa con el dolor después de una sesión de ejercicio y después de semanas de entrenamiento, en personas con y sin dolor persistente.',
+    categoryType: 'tematica',
+    categoryValue: 'dolor-persistente',
+    categoryLabel: 'Dolor persistente y neurociencia',
+    audience: 'ambos',
+    date: '8 de Diciembre, 2026',
+    author: 'Lukas · MyoKine',
+    readingTime: 7,
+    summary: 'Una sola sesión de ejercicio suele bajar la sensibilidad al dolor en personas sin dolor, pero en dolor persistente la respuesta es más variable. Empezar suave, por zonas que no duelen, y conversar lo que la persona espera del ejercicio puede marcar la diferencia.',
+    pullQuote: 'Si después de entrenar a alguien le duele más, no siempre es que el ejercicio no le sirva. A veces es que la dosis o la zona no eran las de partida.',
+    paraHoy: {
+      decir: 'Moverse suele bajar el dolor, pero cada cuerpo responde distinto. Vamos a encontrar juntos por dónde partir.',
+      hacer: 'Antes de indicar ejercicio, preguntar qué espera la persona que pase con su dolor y qué tipo de ejercicio prefiere.',
+      evitar: 'Partir con alta intensidad justo en la zona que más duele en alguien muy sensibilizado.',
+    },
+    content: `Casi todos los que trabajamos con dolor lo hemos visto: una persona termina la sesión diciendo que se siente mejor, y otra, con un ejercicio parecido, llega a la siguiente diciendo que quedó peor. Esta revisión de Henrik Vaegter y Matthew Jones (2020) ayuda a entender por qué.
+
+### Qué es la hipoalgesia inducida por ejercicio
+
+Así se llama a la baja en la sensibilidad al dolor que aparece después de hacer ejercicio. Se describió por primera vez hace unos 40 años y se estudia casi siempre en laboratorio: se mide cuánta presión aguanta la persona antes de sentir dolor, antes y después de moverse.
+
+Sirve separar dos cosas que la revisión distingue bien:
+
+- **El umbral:** el punto en que algo empieza a doler.
+- **La tolerancia:** cuánto dolor la persona puede aguantar una vez que aparece.
+
+[[figura:eih-una-sesion-vs-regular]]
+
+### Una sola sesión, en personas sin dolor
+
+En personas sin dolor, el ejercicio aeróbico, el de fuerza y el isométrico (por ejemplo, una sentadilla contra la pared) **suelen subir el umbral de dolor entre un 15 y un 20%** comparado con quedarse en reposo. El efecto es mayor cerca de los músculos que trabajaron y **dura poco: desde unos 5 hasta unos 30 minutos**.
+
+No hace falta mucho. En un estudio con 35 personas sin dolor, una contracción isométrica de 3 minutos de rodilla y una caminata de 6 minutos subieron cerca de un 20% la tolerancia al dolor.
+
+También influye lo que la persona espera. En un ensayo, explicar antes del ejercicio que este puede bajar el dolor aumentó un poco el efecto.
+
+Y algo importante: la respuesta no es igual en todos, ni en la misma persona de un día a otro.
+
+### Entrenar durante semanas
+
+Con el entrenamiento regular, en personas sin dolor, lo que más cambia es la **tolerancia** más que el umbral. Los deportistas, por ejemplo, toleran más dolor que personas menos activas. La revisión cita además un metaanálisis según el cual **hacer ejercicio 2 a 3 veces por semana reduce en un 33% el riesgo de dolor lumbar**.
+
+En tratamiento, las mejoras clínicamente relevantes del dolor suelen aparecer **entre las 8 y 12 semanas**. Una sesión no reemplaza eso, pero puede ser una buena puerta de entrada.
+
+### Qué pasa en dolor persistente
+
+Aquí la respuesta es menos predecible. En algunos cuadros, como dolor musculoesquelético crónico, dolor de hombro, dolor patelofemoral o artrosis de rodilla, se ha visto hipoalgesia después de una sesión. En otros, como fibromialgia, latigazo cervical o dolor generalizado, el efecto es menor y a veces el dolor incluso sube un rato.
+
+Los autores proponen algunas razones:
+
+- **Un sistema nervioso más sensibilizado**, con menos capacidad de frenar el dolor desde arriba (lo conté en [Modulación descendente y ejercicio](#/articulo/neurociencia-dolor-practica-parte-6-modulacion-descendente-ejercicio-eih-hoegh-2024)).
+- **La dosis.** En fibromialgia, 20 minutos de ejercicio aeróbico a una intensidad elegida por la persona (cerca del 45% de la frecuencia cardíaca máxima) bajaron más el dolor que una intensidad indicada más alta. En epicondilalgia, el isométrico por sobre el umbral de dolor aumentó el dolor; por debajo, no.
+- **La zona.** Ejercitar la parte que duele a veces da menos efecto, o más dolor, que ejercitar una zona que no duele.
+- **Las expectativas.** Muchas personas con dolor persistente esperan que el ejercicio les aumente el dolor, y esas creencias pesan.
+
+### Lo que proponen para la práctica
+
+1. **Partir por zonas que no duelan y con ejercicio de baja intensidad**, como caminar, puede ser un buen primer paso.
+2. **Preguntar antes** qué cree la persona que le hará el ejercicio, qué espera y qué tipo de ejercicio prefiere.
+3. **Trabajar esas creencias con educación.** Hay algo de evidencia de que combinar ejercicio y educación funciona mejor que cada uno por separado.
+
+Esto calza con lo que conté en [Entrenar sin que suene la alarma](#/articulo/explicar-el-dolor-8-entrenar-sin-que-suene-la-alarma) y en [Fisiología de la analgesia inducida por ejercicio](#/articulo/fisiologia-ejercicio-analgesia-inducida).
+
+**Si eres paciente:** si un ejercicio te dejó con más dolor, no significa que moverte te haga daño ni que el ejercicio no sea para ti. Muchas veces hay que ajustar cuánto, cómo y por dónde empezar.
+
+**Si eres clínico:** antes de pensar que la persona "no responde", revisa la dosis, la zona y lo que espera. Y explícale qué puede sentir durante y después.
+
+### Lo que me llevo
+
+Me quedo con que el efecto del ejercicio sobre el dolor no es un interruptor que funciona igual en todos. En dolor persistente, partir suave y en conjunto con la persona no es ir lento: es darle al sistema nervioso la oportunidad de responder bien.
+
+### Límites
+
+- La mayoría de los estudios sobre este efecto son pequeños (50 personas o menos) y sin grupo control, por lo que probablemente sobreestiman el efecto.
+- Casi todo se mide en laboratorio con estímulos de presión, calor o frío; no es lo mismo que el dolor clínico del día a día.
+- Los métodos varían mucho entre estudios, y el tamaño real del efecto de una sola sesión todavía no se conoce.`,
+    references: [
+      {
+        author: 'Vaegter HB, Jones MD.',
+        year: '2020',
+        journal: 'PAIN Reports, 5(5):e823',
+        doi: '10.1097/PR9.0000000000000823',
+        title: 'Exercise-induced hypoalgesia after acute and regular exercise: experimental and clinical manifestations and possible mechanisms in individuals with and without pain'
+      }
+    ]
   }
 ];

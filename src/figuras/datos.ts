@@ -753,6 +753,33 @@ const LISTA: Figura[] = [
       },
     ],
   },
+  {
+    id: "eih-una-sesion-vs-regular",
+    tipo: "lista",
+    titulo: "Lo que hace el ejercicio sobre el dolor",
+    bajada: "Una sesión y semanas de entrenamiento no hacen lo mismo.",
+    fuente: "Vaegter y Jones · PAIN Reports 2020",
+    columnas: [
+      {
+        titulo: "Una sesión",
+        puntos: [
+          "En personas sin dolor, sube el umbral de dolor cerca del músculo que trabajó",
+          "El efecto dura poco: de minutos a media hora",
+          "Puede bastar poco: una caminata corta o una contracción sostenida",
+          "En dolor persistente la respuesta es más variable",
+        ],
+      },
+      {
+        titulo: "Entrenar semanas",
+        tono: "gris",
+        puntos: [
+          "Mejora sobre todo la tolerancia al dolor, más que el umbral",
+          "Las mejoras clínicas del dolor suelen verse entre 8 y 12 semanas",
+          "Hacer ejercicio 2 a 3 veces por semana se asocia a menos riesgo de dolor lumbar",
+        ],
+      },
+    ],
+  },
 ];
 
 export const FIGURAS: Record<string, Figura> = Object.fromEntries(LISTA.map((f) => [f.id, f]));
