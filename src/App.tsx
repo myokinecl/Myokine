@@ -1,3 +1,4 @@
+import { Buscador } from "./components/Buscador";
 import { useState, useEffect, useMemo, useRef, FormEvent, MouseEvent } from "react";
 import {
   BookOpen,
@@ -984,6 +985,26 @@ Lee el artículo completo en MyoKine (@myokinecl)
               </div>
             </div>
 
+            {selectedArticle.paraHoy && (
+              <section aria-labelledby="para-hoy" className="mt-10 rounded-[18px] border-[1.5px] border-[#1D2433] overflow-hidden">
+                <h2 id="para-hoy" className="font-display text-[19px] sm:text-[21px] font-bold text-[#1D2433] px-5 sm:px-7 pt-5 sm:pt-6">
+                  Para usar hoy
+                </h2>
+                <dl className="px-5 sm:px-7 pb-5 sm:pb-6 pt-2 divide-y divide-[#E3E5E8]">
+                  {([
+                    ["Qué decir", selectedArticle.paraHoy.decir],
+                    ["Qué hacer", selectedArticle.paraHoy.hacer],
+                    ["Qué evitar", selectedArticle.paraHoy.evitar],
+                  ] as const).map(([t, v]) => (
+                    <div key={t} className="py-3.5 grid grid-cols-1 sm:grid-cols-[120px_minmax(0,1fr)] gap-1 sm:gap-5">
+                      <dt className="text-[15px] font-semibold text-[#0F5C4D]">{t}</dt>
+                      <dd className="m-0 font-serif text-[17px] sm:text-[18px] leading-relaxed text-[#1D2433]">{v}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </section>
+            )}
+
             {/* Lo que me llevo + Neutral Instagram Share */}
             {selectedArticle.pullQuote && (
               <div className="my-10 p-6 sm:p-8 bg-[#F6F7F8]/70 border-l-2 border-[#0F5C4D] rounded-r-xl relative">
@@ -1153,7 +1174,7 @@ Lee el artículo completo en MyoKine (@myokinecl)
         {activeTab === "journal" && !selectedArticle && (
           <div className="space-y-14">
             {/* 1. HERO */}
-            <section className="grid grid-cols-1 lg:grid-cols-[1.15fr_0.85fr] gap-12 lg:gap-16 items-end pt-2 sm:pt-6">
+            <section className="grid grid-cols-1 lg:grid-cols-[1.15fr_0.85fr] gap-12 lg:gap-16 items-center pt-2 sm:pt-6">
               <div>
                 <h1 className="font-display text-[40px] sm:text-6xl lg:text-[64px] font-bold leading-[1.04] tracking-[-0.035em] text-[#1D2433] max-w-[13ch]">
                   Leer evidencia para <mark className="hl">atender mejor</mark> a tus pacientes
@@ -1161,13 +1182,20 @@ Lee el artículo completo en MyoKine (@myokinecl)
                 <p className="font-serif text-[19px] sm:text-[22px] leading-relaxed text-[#5A6170] mt-6 mb-8 max-w-[34em]">
                   Soy Lukas, kinesiólogo. Acá comparto información y recursos sobre dolor, ejercicio y rehabilitación, explicados de forma simple, para que te sirvan a ti o a tus pacientes.
                 </p>
-                <div className="flex flex-wrap gap-3.5">
-                  <button
-                    type="button"
-                    onClick={scrollToCatalogTop}
-                    className="bg-[#0F5C4D] text-white rounded-[10px] px-6 py-3.5 text-[17px] font-semibold hover:bg-[#0B4A3E] transition-colors cursor-pointer"
-                  >
-                    Leer el journal
+                <div className="max-w-[40rem]">
+                  <Buscador
+                    articulos={SORTED_ARTICLES}
+                    infografias={INFOGRAFIAS}
+                    onArticulo={openArticle}
+                    onInfografia={(i) => {
+                      window.location.hash = `#/infografias/${i.slug}`;
+                    }}
+                    onPizarra={() => navigateToTab("pizarra")}
+                  />
+                </div>
+                <div className="flex flex-wrap gap-x-6 gap-y-2 mt-6 text-[17px] font-semibold">
+                  <button type="button" onClick={scrollToCatalogTop} className="text-[#0F5C4D] underline underline-offset-4 cursor-pointer">
+                    Ver los {SORTED_ARTICLES.length} artículos
                   </button>
                   <button
                     type="button"
@@ -1175,7 +1203,7 @@ Lee el artículo completo en MyoKine (@myokinecl)
                       navigateToTab("sobre-mi");
                       setTimeout(() => document.getElementById("servicios")?.scrollIntoView({ behavior: "smooth" }), 300);
                     }}
-                    className="border-[1.5px] border-[#1D2433] text-[#1D2433] rounded-[10px] px-6 py-3.5 text-[17px] font-semibold hover:bg-[#1D2433] hover:text-white transition-colors cursor-pointer"
+                    className="text-[#1D2433] underline underline-offset-4 cursor-pointer"
                   >
                     Atención kinésica
                   </button>

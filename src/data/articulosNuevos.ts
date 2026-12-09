@@ -931,6 +931,11 @@ Las guías se basan sobre todo en dolor lumbar, cervical, de rodilla y de hombro
     readingTime: 5,
     summary: 'Tener tendinopatía de Aquiles se asocia a un riesgo algo mayor de que el tendón se corte, pero sigue siendo poco frecuente. Hay factores que suman riesgo y otros que están en tus manos, y el ejercicio está entre estos últimos.',
     pullQuote: 'El ejercicio no es lo que pone en riesgo al tendón. Es lo que lo prepara.',
+    paraHoy: {
+      decir: 'Que el tendón se corte es poco frecuente, incluso con dolor. El ejercicio que vamos a hacer sube de a poco y prepara al tendón.',
+      hacer: 'Ejercicio de pantorrilla que progresa según cómo responde el tendón, y avisar al médico que hay un tendón sensible antes de un antibiótico o una infiltración.',
+      evitar: 'Volver al deporte en pocos días después de semanas sin entrenar.',
+    },
     content: `Cuando alguien llega con dolor en el tendón de Aquiles, muchas veces la pregunta de fondo no es "¿cuándo se me pasa?", sino "¿se me puede cortar?". A veces lo dicen directo. Otras veces aparece cuando les propongo hacer ejercicio con carga y se quedan mirando el pie con desconfianza.
 
 Es una pregunta razonable. Casi todos conocen a alguien, o vieron a un futbolista, a quien se le cortó el Aquiles jugando. Y si el tendón ya duele, la idea de que esté "a punto de ceder" se instala fácil.
@@ -1045,6 +1050,11 @@ La evidencia sobre factores de riesgo de rotura es de certeza baja: viene sobre 
     readingTime: 8,
     summary: 'Los cambios en el manguito rotador, el cartílago y el menisco aumentan con la edad y son muy frecuentes en personas que no sienten nada. La imagen describe cómo está la estructura; no dice cuánto te va a doler ni qué puedes hacer.',
     pullQuote: 'Si un cambio aparece en muchas personas sin dolor, no alcanza por sí solo para explicar el dolor de una persona en particular.',
+    paraHoy: {
+      decir: 'Lo que dice tu informe lo tiene mucha gente de tu edad que no siente nada. Por eso no asumimos que eso es lo que te duele.',
+      hacer: 'Mirar cómo empezó el dolor, qué movimientos cuestan y cómo responde a la carga, y partir con ejercicio.',
+      evitar: 'Explicar el informe con palabras como \'roto\' o \'gastado\'.',
+    },
     content: `Imagina a alguien de 55 años que lleva un par de meses con dolor en el hombro al levantar el brazo. Se hace una ecografía y el informe dice "rotura parcial del supraespinoso". Desde ese día deja de levantar el brazo sobre la cabeza, duerme pendiente del hombro y se pregunta si va a necesitar una cirugía.
 
 Es una reacción muy comprensible. La palabra "rotura" suena a algo que se rompió y que hay que cuidar. Lo que casi nadie le cuenta es que muchas personas de su edad, sin ningún dolor, tendrían un informe parecido.
@@ -1183,6 +1193,11 @@ Me quedo con que la pregunta útil no es "¿qué muestra la imagen?", sino "¿ca
     readingTime: 7,
     summary: 'Recuperarse del día no depende solo de parar, sino de dejar de pensar en lo pendiente. Cuesta más justo cuando hay más estrés, pero se puede entrenar.',
     pullQuote: 'Descansar no es solo parar: es darle a la cabeza un rato para salir de lo pendiente.',
+    paraHoy: {
+      decir: 'Descansar también es darle a la cabeza un rato libre de lo pendiente.',
+      hacer: 'Poner nota del 1 al 10 a las cuatro formas de recuperarse, elegir juntos una o dos acciones y volver a medir en dos o tres semanas.',
+      evitar: 'Pedirle a la persona que se relaje sin darle una forma concreta de hacerlo.',
+    },
     content: `Imagina a alguien que termina de trabajar a las seis, llega a la casa y se tira en el sillón. Pero mientras ve una serie, revisa el correo "por si acaso", repasa la conversación incómoda que tuvo con su jefa y arma mentalmente la lista de mañana. A las once se acuesta cansado, le cuesta dormirse y al otro día amanece igual de agotado. Paró, pero no descansó.
 
 A esto los investigadores le llaman **falta de desconexión psicológica**. Y es algo que veo mucho en la consulta, sobre todo en personas con dolor que se mantiene en el tiempo.
@@ -1317,6 +1332,11 @@ Me quedo con que descansar no es solo parar: es darle a la cabeza un rato para s
     readingTime: 7,
     summary: 'Dormir mal se asocia a más riesgo de desarrollar dolor, y la preocupación antes de dormir es una de las cosas que más cuesta apagar. Hay herramientas simples para probar y una terapia específica cuando el problema se instala.',
     pullQuote: 'La cabeza no se apaga a la fuerza. Se le ayuda a soltar lo pendiente.',
+    paraHoy: {
+      decir: 'Cuando cuesta dormir, el dolor suele estar más alto. Cuidar las noches es parte del tratamiento.',
+      hacer: 'Probar una lista de pendientes bien específica, de 5 minutos, antes de acostarse, y anotar durante dos semanas cómo fueron las noches.',
+      evitar: 'Obligarse a dormir o quedarse mucho rato en la cama dando vueltas.',
+    },
     content: `Imagina a alguien que se acuesta a las once, cansado después de un día largo. Apaga la luz y su cabeza empieza: lo que no alcanzó a hacer, la reunión de mañana, una cuenta por pagar, si el dolor de espalda va a estar peor al despertar. Mira la hora a la una, después a las dos. Al otro día amanece cansado y con más dolor, y esa noche le cuesta más dormirse porque ya teme no poder hacerlo.
 
 Esto sigue muy de cerca lo que conté en [Descansar no es lo mismo que desconectarse](#/articulo/descansar-no-es-desconectarse): cuando la cabeza no sale de lo pendiente durante la tarde, muchas veces lo sigue haciendo en la cama.

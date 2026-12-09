@@ -1,0 +1,182 @@
+import { useMemo, useState } from "react";
+import { Search, X } from "lucide-react";
+import type { Article } from "../data";
+import type { Infografia } from "../data/infografias";
+import { TEMAS } from "./pizarra/modelo";
+
+/** Quita tildes y pasa a minúsculas para comparar. */
+const norm = (s: string) =>
+  s
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[̀-ͯ]/g, "")
+    .replace(/[^a-z0-9ñ\s]/g, " ");
+
+/** Palabras que la gente usa y cómo se llaman en los artículos. */
+const SINONIMOS: Record<string, string[]> = {
+  espalda: ["lumbar", "columna", "lumbago"],
+  lumbago: ["lumbar", "espalda"],
+  hernia: ["disco", "discal", "protrusion", "resonancia"],
+  resonancia: ["imagen", "informe", "radiografia", "ecografia"],
+  tendon: ["tendinopatia", "tendones"],
+  aquiles: ["tendon", "tobillo"],
+  dormir: ["sueno", "insomnio", "noche"],
+  duermo: ["dormir", "sueno", "insomnio", "noche"],
+  sueno: ["dormir", "noche", "descanso"],
+  estres: ["descanso", "desconectar", "preocupacion"],
+  miedo: ["evitar", "moverme", "catastrofizacion"],
+  entrenar: ["ejercicio", "fuerza", "carga", "entrenamiento"],
+  pesas: ["fuerza", "entrenamiento"],
+  rodilla: ["menisco", "cartilago", "artrosis"],
+  hombro: ["manguito", "supraespinoso"],
+  explicar: ["educacion", "explicarle", "paciente", "conversar"],
+  dolor: ["alarma"],
+};
+
+const STOP = new Set(["el", "la", "los", "las", "de", "del", "y", "a", "en", "me", "mi", "que", "por", "con", "un", "una", "es", "se", "al", "lo", "como", "para", "si", "no", "puedo", "tengo", "duele", "hay", "le", "su", "mis", "o"]);
+
+/** Raíz simple: "moverme" encuentra "moverte", "explico" encuentra "explicar". */
+const raiz = (w: string) => (w.length > 5 ? w.slice(0, w.length - 2) : w);
+
+const terminos = (q: string) => {
+  const palabras = norm(q).split(/\s+/).filter((w) => w.length > 2 && !STOP.has(w));
+  const extra = palabras.flatMap((w) => SINONIMOS[w] || []);
+  const base = palabras.map(raiz);
+  return { base, todos: Array.from(new Set([...base, ...extra.map(raiz)])) };
+};
+
+const puntaje = (campos: [string, number][], t: { base: string[]; todos: string[] }) => {
+  let p = 0;
+  for (const w of t.todos) {
+    const peso = t.base.includes(w) ? 1 : 0.5;
+    for (const [texto, f] of campos) if (texto.includes(w)) p += f * peso;
+  }
+  return p;
+};
+
+export const PREGUNTAS = [
+  "Mi resonancia dice hernia",
+  "¿Puedo entrenar con dolor?",
+  "¿Se me puede cortar el tendón de Aquiles?",
+  "Duermo mal y me duele más",
+  "Me da miedo moverme",
+  "¿Cómo le explico el dolor a un paciente?",
+];
+
+type Resultado =
+  | { tipo: "articulo"; a: Article; p: number }
+  | { tipo: "infografia"; i: Infografia; p: number }
+  | { tipo: "pizarra"; id: string; nombre: string; ayuda: string; p: number };
+
+export function Buscador({
+  articulos,
+  infografias,
+  onArticulo,
+  onInfografia,
+  onPizarra,
+}: {
+  articulos: Article[];
+  infografias: Infografia[];
+  onArticulo: (a: Article) => void;
+  onInfografia: (i: Infografia) => void;
+  onPizarra: () => void;
+}) {
+  const [q, setQ] = useState("");
+
+  const indice = useMemo(
+    () => ({
+      arts: articulos.map((a) => ({ a, t: norm(a.title), s: norm(`${a.subtitle} ${a.summary} ${a.categoryLabel}`), c: norm(a.content) })),
+      infs: infografias.map((i) => ({ i, t: norm(i.title), s: norm(`${i.description} ${i.topic}`) })),
+      temas: TEMAS.map((t) => ({ t, x: norm(`${t.nombre} ${t.ayuda} ${t.items.join(" ")}`) })),
+    }),
+    [articulos, infografias]
+  );
+
+  const resultados = useMemo<Resultado[]>(() => {
+    const t = terminos(q);
+    if (!t.base.length) return [];
+    const r: Resultado[] = [];
+    for (const x of indice.arts) {
+      const p = puntaje([[x.t, 6], [x.s, 3], [x.c, 0.4]], t);
+      if (p >= 3) r.push({ tipo: "articulo", a: x.a, p });
+    }
+    for (const x of indice.infs) {
+      const p = puntaje([[x.t, 6], [x.s, 3]], t);
+      if (p >= 3) r.push({ tipo: "infografia", i: x.i, p: p * 0.9 });
+    }
+    for (const x of indice.temas) {
+      const p = puntaje([[x.x, 3]], t);
+      if (p >= 3) r.push({ tipo: "pizarra", id: x.t.id, nombre: x.t.nombre, ayuda: x.t.ayuda, p: p * 0.8 });
+    }
+    return r.sort((a, b) => b.p - a.p).slice(0, 7);
+  }, [q, indice]);
+
+  const etiqueta = (r: Resultado) => (r.tipo === "articulo" ? `Artículo · ${r.a.readingTime} min` : r.tipo === "infografia" ? "Infografía para enviar" : "Herramienta de la Pizarra");
+
+  return (
+    <div>
+      <label htmlFor="buscador" className="block font-display text-[19px] sm:text-[21px] font-semibold text-[#1D2433] mb-3">
+        ¿Qué necesitas entender o explicar hoy?
+      </label>
+      <div className="relative">
+        <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-[#5A6170]" aria-hidden="true" />
+        <input
+          id="buscador"
+          type="text"
+          inputMode="search"
+          enterKeyHint="search"
+          value={q}
+          onChange={(e) => setQ(e.target.value)}
+          placeholder="Escribe una duda, un síntoma o un tema"
+          autoComplete="off"
+          className="w-full rounded-[14px] border-[1.5px] border-[#1D2433] bg-white pl-12 pr-12 py-4 text-[17px] text-[#1D2433] placeholder:text-[#5A6170] focus:outline-none focus:ring-4 focus:ring-[#F5E663]"
+        />
+        {q && (
+          <button type="button" onClick={() => setQ("")} aria-label="Borrar búsqueda" className="absolute right-3 top-1/2 -translate-y-1/2 p-2 rounded-lg text-[#5A6170] hover:text-[#1D2433] cursor-pointer">
+            <X className="w-5 h-5" />
+          </button>
+        )}
+      </div>
+
+      {!q && (
+        <div className="flex gap-2 mt-4 overflow-x-auto pb-1 -mx-4 px-4 sm:mx-0 sm:px-0 sm:flex-wrap sm:overflow-visible">
+          {PREGUNTAS.map((p) => (
+            <button key={p} type="button" onClick={() => setQ(p)} className="shrink-0 px-3.5 py-2 rounded-[10px] bg-[#F6F7F8] border border-[#E3E5E8] text-[15px] text-[#1D2433] hover:bg-[#F5E663] hover:border-[#F5E663] transition-colors cursor-pointer">
+              {p}
+            </button>
+          ))}
+        </div>
+      )}
+
+      {q && (
+        <div className="mt-4" aria-live="polite">
+          {resultados.length ? (
+            <ul className="divide-y divide-[#E3E5E8] border-y border-[#E3E5E8]">
+              {resultados.map((r, k) => (
+                <li key={k}>
+                  <button
+                    type="button"
+                    onClick={() => (r.tipo === "articulo" ? onArticulo(r.a) : r.tipo === "infografia" ? onInfografia(r.i) : onPizarra())}
+                    className="w-full text-left py-4 flex flex-col gap-1 cursor-pointer group"
+                  >
+                    <span className="text-[13px] font-semibold text-[#0F5C4D]">{etiqueta(r)}</span>
+                    <span className="font-display text-[18px] font-semibold leading-snug text-[#1D2433] group-hover:underline">
+                      {r.tipo === "articulo" ? r.a.title : r.tipo === "infografia" ? r.i.title : r.nombre}
+                    </span>
+                    <span className="font-serif text-[15px] leading-relaxed text-[#5A6170] line-clamp-2">
+                      {r.tipo === "articulo" ? r.a.summary : r.tipo === "infografia" ? r.i.description : r.ayuda}
+                    </span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p className="font-serif text-[17px] text-[#5A6170]">
+              No encontré nada con esas palabras. Prueba con otra, como "espalda", "tendón" o "sueño", o escríbeme por WhatsApp.
+            </p>
+          )}
+        </div>
+      )}
+    </div>
+  );
+}
