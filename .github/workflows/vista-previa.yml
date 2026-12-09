@@ -1,0 +1,27 @@
+name: Vista previa del rediseño (no toca myokine.web.app)
+
+on:
+  push:
+    branches: [rediseno]
+  workflow_dispatch:
+
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - uses: FirebaseExtended/action-hosting-deploy@v0
+        id: deploy
+        with:
+          repoToken: ${{ secrets.GITHUB_TOKEN }}
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          projectId: myokine-aa19f
+          channelId: rediseno
+          expires: 30d
+      - run: echo "Vista previa ${{ steps.deploy.outputs.details_url }}"
