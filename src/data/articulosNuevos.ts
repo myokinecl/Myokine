@@ -1515,5 +1515,114 @@ Me quedo con que el efecto del ejercicio sobre el dolor no es un interruptor que
         title: 'Exercise-induced hypoalgesia after acute and regular exercise: experimental and clinical manifestations and possible mechanisms in individuals with and without pain'
       }
     ]
+  },
+  {
+    id: '75',
+    slug: 'dolor-persistente-fisiologia-no-anatomia',
+    title: 'Cuando el dolor persiste, el problema es más de cómo funcionas que de cómo estás hecho',
+    subtitle: 'Si el dolor lleva meses, mirar solo la estructura deja la mitad de la historia afuera. Qué cambia en el sistema nervioso cuando el dolor se queda, y por qué eso abre caminos para tratarlo.',
+    categoryType: 'tematica',
+    categoryValue: 'dolor-persistente',
+    categoryLabel: 'Dolor persistente y neurociencia',
+    audience: 'ambos',
+    date: '9 de Diciembre, 2026',
+    author: 'Lukas · MyoKine',
+    readingTime: 7,
+    summary: 'Cuando el dolor dura meses, lo que mejor lo explica no suele ser una estructura dañada, sino un sistema nervioso que cambió su forma de procesar las señales. La buena noticia: la fisiología cambia, y se puede entrenar.',
+    pullQuote: 'Tu anatomía cuenta una parte. Cuando el dolor persiste, tu fisiología cuenta el resto.',
+    paraHoy: {
+      decir: 'Tu dolor es real. Que dure tanto tiene más que ver con cómo está funcionando tu sistema nervioso que con algo que se haya quebrado.',
+      hacer: 'Preguntar por sueño, estrés, ánimo y miedo a moverse con la misma atención que se le da a la imagen.',
+      evitar: 'Explicar un dolor de meses solo con un hallazgo de la resonancia.',
+    },
+    content: `Muchas personas llegan a la consulta con la misma pregunta: "si ya pasó tanto tiempo, ¿qué tengo dañado que no se mejora?". Detrás suele haber una idea razonable: si duele, algo tiene que estar mal en la estructura. Y si el dolor sigue, es porque eso no se ha reparado.
+
+Cuando el dolor es reciente, esa idea muchas veces calza. Cuando lleva meses, casi nunca alcanza.
+
+### El dolor no es un medidor de daño
+
+La Asociación Internacional para el Estudio del Dolor (IASP) actualizó su definición en 2020 (Raja y colaboradores). Hoy describe el dolor como una experiencia sensorial y emocional asociada a un daño real o potencial de los tejidos, **o parecida a la que se asocia a ese daño**. Ese último agregado importa: reconoce que puede haber dolor real sin un daño que lo explique.
+
+Y entre las notas que acompañan a la definición aparece otra idea clave: dolor y nocicepción (la señal de peligro que viaja desde los tejidos) no son lo mismo. El dolor no se puede deducir solo de la actividad de los nervios que llevan esa señal. Y el mismo grupo reconoce que, en el dolor crónico, la relación entre el dolor y el estado de los tejidos es menos predecible.
+
+### Lo que la estructura no logra explicar
+
+Una revisión de Brinjikji y colaboradores (2015), con más de 3.000 personas **sin dolor**, encontró cambios en los discos de la columna en el 37% de las personas de 20 años y en el 96% de las de 80. Los abombamientos del disco iban del 30% al 84%. Los autores concluyen que muchos de estos hallazgos son parte del envejecimiento normal. Lo mismo pasa en el hombro y la rodilla, como conté en [Hombro y rodilla en personas sin dolor](#/articulo/hombro-rodilla-imagen-personas-sin-dolor) y en la [paradoja de la imagen lumbar](#/articulo/paradoja-imagenologia-lumbar).
+
+Si esos hallazgos están en tanta gente sin dolor, difícilmente explican por sí solos un dolor que dura años.
+
+[[figura:dolor-persistente-fisiologia]]
+
+### Qué cambia cuando el dolor se queda
+
+**El cerebro procesa el mismo dolor de otra forma.** Un grupo de la Universidad de Northwestern (Hashmi y colaboradores, 2013) comparó con resonancia funcional a 94 personas con dolor lumbar de unos 2 meses y a 59 con dolor lumbar de más de 10 años. En el dolor reciente, la actividad aparecía en las zonas que procesan el dolor agudo. En el dolor de años, se concentraba en circuitos ligados a las emociones. A un grupo lo siguieron durante un año: en quienes el dolor persistió se vio ese mismo cambio; en quienes se recuperaron, la actividad fue bajando.
+
+Ojo con cómo se lee esto: que participen circuitos emocionales **no significa que el dolor sea inventado o "psicológico"**. Significa que el sistema nervioso reorganizó la forma de producirlo.
+
+**Hay señales tempranas de quién va a seguir con dolor.** En otro estudio del mismo grupo (Baliki y colaboradores, 2012), la conexión entre dos zonas del cerebro (el núcleo accumbens y la corteza prefrontal), medida al inicio, ayudaba a predecir qué personas con dolor lumbar subagudo seguirían con dolor un año después. Lo que pesaba no era la espalda: era cómo estaba funcionando el cerebro.
+
+**El sistema se vuelve más sensible.** En 2021, una revisión en The Lancet (Fitzcharles y colaboradores) describió el **dolor nociplástico**: un dolor que se explica por un procesamiento aumentado del dolor en el sistema nervioso central y por cambios en cómo se modula. Suele ser más extendido o más intenso de lo que se esperaría por el tejido, y viene acompañado de cansancio, problemas de sueño, de memoria o de ánimo. Puede aparecer solo, como en la fibromialgia, o mezclado con dolor de los tejidos, como pasa a menudo en el dolor lumbar crónico. Lo expliqué con más detalle en la [Parte 8 de la serie de neurociencia del dolor](#/articulo/neurociencia-dolor-practica-parte-8-dolor-nociceptivo-neuropatico-nociplastico-hoegh-2025).
+
+### Por qué esto es una buena noticia
+
+Si el problema fuera solo una estructura que no tiene vuelta, habría poco que hacer. Pero la fisiología se mueve. El sistema nervioso que aprendió a proteger de más también puede volver a calibrarse.
+
+Esa misma revisión de The Lancet advierte que este tipo de dolor **responde peor a los tratamientos dirigidos al tejido**: antiinflamatorios, opioides, cirugías o infiltraciones. Y responde mejor a lo que actúa sobre todo el sistema:
+
+- **Moverse y entrenar** de forma progresiva, partiendo donde el cuerpo tolera (lo conté en [El ejercicio baja el dolor, pero no igual en todos](#/articulo/ejercicio-hipoalgesia-una-sesion-y-regular-vaegter-2020)).
+- **Entender el dolor**, porque las creencias de daño mantienen al sistema en alerta.
+- **Dormir mejor y bajar la carga de estrés**, que suben la sensibilidad ([Cuando la cabeza no para de noche](#/articulo/cabeza-que-no-para-sueno-dolor)).
+- **Volver a lo que importa**, aunque sea de a poco.
+
+**Si eres paciente:** que tu dolor tenga más que ver con tu fisiología no quiere decir que sea menos real ni que esté en tu cabeza. Quiere decir que hay más cosas que se pueden cambiar de las que creías.
+
+**Si eres clínico:** la imagen sirve para descartar lo que hay que descartar. Pero en un dolor de meses, preguntar cómo duerme, qué cree que tiene, qué ha dejado de hacer y cómo está su estrés suele explicar más que el informe.
+
+### Lo que me llevo
+
+Me quedo con que la pregunta cambia con el tiempo. Al principio vale preguntar qué le pasó al tejido. Cuando el dolor persiste, la pregunta más útil es cómo está funcionando el sistema que lo produce. Y esa pregunta abre puertas en vez de cerrarlas.
+
+### Límites
+
+- Que el dolor persistente sea sobre todo un tema de funcionamiento no significa que el tejido nunca importe: muchas veces conviven ambas cosas, y hay que descartar causas que sí necesitan otro manejo.
+- Los estudios de resonancia funcional muestran asociaciones en grupos; no sirven para diagnosticar a una persona en particular.
+- El dolor nociplástico es un concepto relativamente nuevo y sus mecanismos todavía no se entienden del todo.`,
+    references: [
+      {
+        author: 'Raja SN, Carr DB, Cohen M, et al.',
+        year: '2020',
+        journal: 'Pain, 161(9):1976-1982',
+        doi: '10.1097/j.pain.0000000000001939',
+        title: 'The revised International Association for the Study of Pain definition of pain: concepts, challenges, and compromises'
+      },
+      {
+        author: 'Brinjikji W, Luetmer PH, Comstock B, et al.',
+        year: '2015',
+        journal: 'American Journal of Neuroradiology, 36(4):811-816',
+        doi: '10.3174/ajnr.A4173',
+        title: 'Systematic literature review of imaging features of spinal degeneration in asymptomatic populations'
+      },
+      {
+        author: 'Hashmi JA, Baliki MN, Huang L, et al.',
+        year: '2013',
+        journal: 'Brain, 136(Pt 9):2751-2768',
+        doi: '10.1093/brain/awt211',
+        title: 'Shape shifting pain: chronification of back pain shifts brain representation from nociceptive to emotional circuits'
+      },
+      {
+        author: 'Baliki MN, Petre B, Torbey S, et al.',
+        year: '2012',
+        journal: 'Nature Neuroscience, 15(8):1117-1119',
+        doi: '10.1038/nn.3153',
+        title: 'Corticostriatal functional connectivity predicts transition to chronic back pain'
+      },
+      {
+        author: 'Fitzcharles MA, Cohen SP, Clauw DJ, et al.',
+        year: '2021',
+        journal: 'The Lancet, 397(10289):2098-2110',
+        doi: '10.1016/S0140-6736(21)00392-5',
+        title: 'Nociplastic pain: towards an understanding of prevalent pain conditions'
+      }
+    ]
   }
 ];

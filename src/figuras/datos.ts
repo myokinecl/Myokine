@@ -780,6 +780,33 @@ const LISTA: Figura[] = [
       },
     ],
   },
+  {
+    id: "dolor-persistente-fisiologia",
+    tipo: "lista",
+    titulo: "Cuando el dolor dura meses",
+    bajada: "Pesa más cómo está funcionando tu sistema que cómo se ve tu estructura.",
+    fuente: "Fitzcharles 2021 · Hashmi 2013 · Brinjikji 2015",
+    columnas: [
+      {
+        titulo: "Lo que suele estar cambiando",
+        puntos: [
+          "Un sistema nervioso más sensible, que amplifica las señales",
+          "Menos capacidad de frenar el dolor desde arriba",
+          "Más participación de las zonas que procesan emociones",
+          "Sueño, cansancio, ánimo y estrés metidos en la ecuación",
+        ],
+      },
+      {
+        titulo: "Lo que la imagen no logra explicar",
+        tono: "gris",
+        puntos: [
+          "Muchos hallazgos aparecen igual en personas sin dolor",
+          "Dolor más extendido o intenso que lo que muestra el tejido",
+          "Por qué duele más en semanas de estrés o de mal dormir",
+        ],
+      },
+    ],
+  },
 ];
 
 export const FIGURAS: Record<string, Figura> = Object.fromEntries(LISTA.map((f) => [f.id, f]));
