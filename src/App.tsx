@@ -1398,25 +1398,6 @@ Lee el artículo completo en MyoKine (@myokinecl)
                 )}
               </div>
 
-              <div className="flex flex-wrap gap-2.5">
-                {([
-                  ["paciente", "Para pacientes"],
-                  ["clinico", "Para clínicos"],
-                ] as const).map(([v, label]) => (
-                  <button
-                    key={v}
-                    type="button"
-                    onClick={() => handleAudienceChoice(v)}
-                    className={`px-4 py-2 rounded-[10px] text-[15px] font-semibold border-[1.5px] transition-colors cursor-pointer ${
-                      audienceFilter === v
-                        ? "bg-[#1D2433] text-white border-[#1D2433]"
-                        : "bg-white text-[#1D2433] border-[#1D2433]/25 hover:border-[#1D2433]"
-                    }`}
-                  >
-                    {label}
-                  </button>
-                ))}
-              </div>
 
               {/* Compact Horizontal Scrollable Topic Chips */}
               {(grupo === "todos" || (TEMAS_JOURNAL.find((t) => t.id === grupo)?.categorias.filter((c) => TOPIC_CHIPS.some((x) => x.value === c)).length ?? 0) > 1) && (

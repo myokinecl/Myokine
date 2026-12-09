@@ -2,15 +2,15 @@
 export interface TemaJournal {
   id: string;
   nombre: string;
-  icono: "dolor" | "espalda" | "articulaciones" | "tendones" | "fuerza" | "mente" | "nutricion" | "clinicos";
+  icono: "dolor" | "espalda" | "hombro" | "articulaciones" | "fuerza" | "mente" | "nutricion" | "clinicos";
   categorias: string[];
 }
 
 export const TEMAS_JOURNAL: TemaJournal[] = [
   { id: "entender-el-dolor", nombre: "Entender el dolor", icono: "dolor", categorias: ["explicar-dolor", "dolor-persistente", "evidencia-dolor"] },
-  { id: "espalda", nombre: "Espalda", icono: "espalda", categorias: ["columna-lumbar", "columna-cervical"] },
-  { id: "hombro-rodilla-cadera", nombre: "Hombro, rodilla y cadera", icono: "articulaciones", categorias: ["hombro", "rodilla", "cadera", "codo-muneca"] },
-  { id: "tobillo-pie-tendones", nombre: "Tobillo, pie y tendones", icono: "tendones", categorias: ["tobillo-pie"] },
+  { id: "lumbar-pelvis-cadera", nombre: "Lumbar, pelvis y cadera", icono: "espalda", categorias: ["columna-lumbar", "cadera"] },
+  { id: "hombro", nombre: "Hombro", icono: "hombro", categorias: ["hombro", "columna-cervical", "codo-muneca"] },
+  { id: "rodilla-tobillo-pie", nombre: "Rodilla, tobillo y pie", icono: "articulaciones", categorias: ["rodilla", "tobillo-pie"] },
   { id: "fuerza-entrenamiento", nombre: "Fuerza y entrenamiento", icono: "fuerza", categorias: ["entrenamiento-fuerza", "ciencias-deporte", "retorno-deporte"] },
   { id: "mente-estres-sueno", nombre: "Mente, estrés y sueño", icono: "mente", categorias: ["salud-mental", "sueno"] },
   { id: "nutricion-fisiologia", nombre: "Nutrición y fisiología", icono: "nutricion", categorias: ["nutricion", "fisiologia-clinica"] },

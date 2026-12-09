@@ -14,10 +14,12 @@ export function IconoTema({ icono }: { icono: TemaJournal["icono"] }) {
       )}
       {icono === "espalda" && (
         <g {...p}>
-          {[8, 15, 22, 29, 36].map((y) => (
-            <rect key={y} x="18" y={y} width="12" height="5" rx="2" />
+          {[4, 10, 16, 22].map((y) => (
+            <rect key={y} x="19" y={y} width="10" height="4" rx="1.5" />
           ))}
-          <path d="M24 6v36" strokeDasharray="1 6" />
+          <path d="M14 30c3-3 17-3 20 0l-3 9c-4 3-10 3-14 0Z" />
+          <circle cx="11" cy="37" r="3" />
+          <circle cx="37" cy="37" r="3" />
         </g>
       )}
       {icono === "articulaciones" && (
@@ -27,10 +29,11 @@ export function IconoTema({ icono }: { icono: TemaJournal["icono"] }) {
           <path d="M14 6h8M26 42h8" />
         </g>
       )}
-      {icono === "tendones" && (
+      {icono === "hombro" && (
         <g {...p}>
-          <path d="M20 6v22c0 6-6 8-6 12h22c0-3-3-5-7-6-3-1-5-3-5-7V6" />
-          <path d="M23 12v14" />
+          <path d="M8 18c6-6 14-8 22-6 5 1 8 5 8 10" />
+          <circle cx="34" cy="22" r="5" />
+          <path d="M33 27l-3 16M39 25l2 18" />
         </g>
       )}
       {icono === "fuerza" && (
