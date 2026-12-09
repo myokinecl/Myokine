@@ -1,6 +1,7 @@
 import { Buscador } from "./components/Buscador";
 import { IconoTema } from "./components/IconoTema";
 import { TEMAS_JOURNAL } from "./data/temas";
+import { PARA_HOY } from "./data/paraHoy";
 import { useState, useEffect, useMemo, useRef, FormEvent, MouseEvent } from "react";
 import {
   BookOpen,
@@ -1013,16 +1014,16 @@ Lee el artículo completo en MyoKine (@myokinecl)
               </div>
             </div>
 
-            {selectedArticle.paraHoy && (
+            {(selectedArticle.paraHoy ?? PARA_HOY[selectedArticle.slug]) && (
               <section aria-labelledby="para-hoy" className="mt-10 rounded-[18px] border-[1.5px] border-[#1D2433] overflow-hidden">
                 <h2 id="para-hoy" className="font-display text-[19px] sm:text-[21px] font-bold text-[#1D2433] px-5 sm:px-7 pt-5 sm:pt-6">
                   Para usar hoy
                 </h2>
                 <dl className="px-5 sm:px-7 pb-5 sm:pb-6 pt-2 divide-y divide-[#E3E5E8]">
                   {([
-                    ["Qué decir", selectedArticle.paraHoy.decir],
-                    ["Qué hacer", selectedArticle.paraHoy.hacer],
-                    ["Qué evitar", selectedArticle.paraHoy.evitar],
+                    ["Qué decir", (selectedArticle.paraHoy ?? PARA_HOY[selectedArticle.slug])!.decir],
+                    ["Qué hacer", (selectedArticle.paraHoy ?? PARA_HOY[selectedArticle.slug])!.hacer],
+                    ["Qué evitar", (selectedArticle.paraHoy ?? PARA_HOY[selectedArticle.slug])!.evitar],
                   ] as const).map(([t, v]) => (
                     <div key={t} className="py-3.5 grid grid-cols-1 sm:grid-cols-[120px_minmax(0,1fr)] gap-1 sm:gap-5">
                       <dt className="text-[15px] font-semibold text-[#0F5C4D]">{t}</dt>
