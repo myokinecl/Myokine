@@ -22,6 +22,8 @@ export interface Article {
   references: Reference[];
   summary: string; // 2-line description that hooks
   audience?: 'paciente' | 'clinico' | 'ambos';
+  /** Lo que se puede aplicar hoy, en tres líneas. Aparece al inicio del artículo. */
+  paraHoy?: { decir: string; hacer: string; evitar: string };
   /** Si es true, no aparece en el journal: solo se ve en #/borradores. */
   borrador?: boolean;
 }

@@ -931,6 +931,11 @@ Las guías se basan sobre todo en dolor lumbar, cervical, de rodilla y de hombro
     readingTime: 5,
     summary: 'Tener tendinopatía de Aquiles se asocia a un riesgo algo mayor de que el tendón se corte, pero sigue siendo poco frecuente. Hay factores que suman riesgo y otros que están en tus manos, y el ejercicio está entre estos últimos.',
     pullQuote: 'El ejercicio no es lo que pone en riesgo al tendón. Es lo que lo prepara.',
+    paraHoy: {
+      decir: 'Que el tendón se corte es poco frecuente, incluso con dolor. El ejercicio que vamos a hacer sube de a poco y prepara al tendón.',
+      hacer: 'Ejercicio de pantorrilla que progresa según cómo responde el tendón, y avisar al médico que hay un tendón sensible antes de un antibiótico o una infiltración.',
+      evitar: 'Volver al deporte en pocos días después de semanas sin entrenar.',
+    },
     content: `Cuando alguien llega con dolor en el tendón de Aquiles, muchas veces la pregunta de fondo no es "¿cuándo se me pasa?", sino "¿se me puede cortar?". A veces lo dicen directo. Otras veces aparece cuando les propongo hacer ejercicio con carga y se quedan mirando el pie con desconfianza.
 
 Es una pregunta razonable. Casi todos conocen a alguien, o vieron a un futbolista, a quien se le cortó el Aquiles jugando. Y si el tendón ya duele, la idea de que esté "a punto de ceder" se instala fácil.
@@ -1045,6 +1050,11 @@ La evidencia sobre factores de riesgo de rotura es de certeza baja: viene sobre 
     readingTime: 8,
     summary: 'Los cambios en el manguito rotador, el cartílago y el menisco aumentan con la edad y son muy frecuentes en personas que no sienten nada. La imagen describe cómo está la estructura; no dice cuánto te va a doler ni qué puedes hacer.',
     pullQuote: 'Si un cambio aparece en muchas personas sin dolor, no alcanza por sí solo para explicar el dolor de una persona en particular.',
+    paraHoy: {
+      decir: 'Lo que dice tu informe lo tiene mucha gente de tu edad que no siente nada. Por eso no asumimos que eso es lo que te duele.',
+      hacer: 'Mirar cómo empezó el dolor, qué movimientos cuestan y cómo responde a la carga, y partir con ejercicio.',
+      evitar: 'Explicar el informe con palabras como \'roto\' o \'gastado\'.',
+    },
     content: `Imagina a alguien de 55 años que lleva un par de meses con dolor en el hombro al levantar el brazo. Se hace una ecografía y el informe dice "rotura parcial del supraespinoso". Desde ese día deja de levantar el brazo sobre la cabeza, duerme pendiente del hombro y se pregunta si va a necesitar una cirugía.
 
 Es una reacción muy comprensible. La palabra "rotura" suena a algo que se rompió y que hay que cuidar. Lo que casi nadie le cuenta es que muchas personas de su edad, sin ningún dolor, tendrían un informe parecido.
@@ -1183,6 +1193,11 @@ Me quedo con que la pregunta útil no es "¿qué muestra la imagen?", sino "¿ca
     readingTime: 7,
     summary: 'Recuperarse del día no depende solo de parar, sino de dejar de pensar en lo pendiente. Cuesta más justo cuando hay más estrés, pero se puede entrenar.',
     pullQuote: 'Descansar no es solo parar: es darle a la cabeza un rato para salir de lo pendiente.',
+    paraHoy: {
+      decir: 'Descansar también es darle a la cabeza un rato libre de lo pendiente.',
+      hacer: 'Poner nota del 1 al 10 a las cuatro formas de recuperarse, elegir juntos una o dos acciones y volver a medir en dos o tres semanas.',
+      evitar: 'Pedirle a la persona que se relaje sin darle una forma concreta de hacerlo.',
+    },
     content: `Imagina a alguien que termina de trabajar a las seis, llega a la casa y se tira en el sillón. Pero mientras ve una serie, revisa el correo "por si acaso", repasa la conversación incómoda que tuvo con su jefa y arma mentalmente la lista de mañana. A las once se acuesta cansado, le cuesta dormirse y al otro día amanece igual de agotado. Paró, pero no descansó.
 
 A esto los investigadores le llaman **falta de desconexión psicológica**. Y es algo que veo mucho en la consulta, sobre todo en personas con dolor que se mantiene en el tiempo.
@@ -1317,6 +1332,11 @@ Me quedo con que descansar no es solo parar: es darle a la cabeza un rato para s
     readingTime: 7,
     summary: 'Dormir mal se asocia a más riesgo de desarrollar dolor, y la preocupación antes de dormir es una de las cosas que más cuesta apagar. Hay herramientas simples para probar y una terapia específica cuando el problema se instala.',
     pullQuote: 'La cabeza no se apaga a la fuerza. Se le ayuda a soltar lo pendiente.',
+    paraHoy: {
+      decir: 'Cuando cuesta dormir, el dolor suele estar más alto. Cuidar las noches es parte del tratamiento.',
+      hacer: 'Probar una lista de pendientes bien específica, de 5 minutos, antes de acostarse, y anotar durante dos semanas cómo fueron las noches.',
+      evitar: 'Obligarse a dormir o quedarse mucho rato en la cama dando vueltas.',
+    },
     content: `Imagina a alguien que se acuesta a las once, cansado después de un día largo. Apaga la luz y su cabeza empieza: lo que no alcanzó a hacer, la reunión de mañana, una cuenta por pagar, si el dolor de espalda va a estar peor al despertar. Mira la hora a la una, después a las dos. Al otro día amanece cansado y con más dolor, y esa noche le cuesta más dormirse porque ya teme no poder hacerlo.
 
 Esto sigue muy de cerca lo que conté en [Descansar no es lo mismo que desconectarse](#/articulo/descansar-no-es-desconectarse): cuando la cabeza no sale de lo pendiente durante la tarde, muchas veces lo sigue haciendo en la cama.
@@ -1403,6 +1423,96 @@ Me quedo con que la cabeza no se apaga a la fuerza: se le ayuda a soltar lo pend
         journal: 'British Journal of Health Psychology, 21(2):318-335',
         doi: '10.1111/bjhp.12170',
         title: 'Reducing worry and subjective health complaints: a randomized trial of an internet-delivered worry postponement intervention'
+      }
+    ]
+  },
+  {
+    id: '74',
+    slug: 'ejercicio-hipoalgesia-una-sesion-y-regular-vaegter-2020',
+    title: 'El ejercicio baja el dolor, pero no igual en todos',
+    subtitle: 'Una revisión de Vaegter y Jones sobre lo que pasa con el dolor después de una sesión de ejercicio y después de semanas de entrenamiento, en personas con y sin dolor persistente.',
+    categoryType: 'tematica',
+    categoryValue: 'dolor-persistente',
+    categoryLabel: 'Dolor persistente y neurociencia',
+    audience: 'ambos',
+    date: '8 de Diciembre, 2026',
+    author: 'Lukas · MyoKine',
+    readingTime: 7,
+    summary: 'Una sola sesión de ejercicio suele bajar la sensibilidad al dolor en personas sin dolor, pero en dolor persistente la respuesta es más variable. Empezar suave, por zonas que no duelen, y conversar lo que la persona espera del ejercicio puede marcar la diferencia.',
+    pullQuote: 'Si después de entrenar a alguien le duele más, no siempre es que el ejercicio no le sirva. A veces es que la dosis o la zona no eran las de partida.',
+    paraHoy: {
+      decir: 'Moverse suele bajar el dolor, pero cada cuerpo responde distinto. Vamos a encontrar juntos por dónde partir.',
+      hacer: 'Antes de indicar ejercicio, preguntar qué espera la persona que pase con su dolor y qué tipo de ejercicio prefiere.',
+      evitar: 'Partir con alta intensidad justo en la zona que más duele en alguien muy sensibilizado.',
+    },
+    content: `Casi todos los que trabajamos con dolor lo hemos visto: una persona termina la sesión diciendo que se siente mejor, y otra, con un ejercicio parecido, llega a la siguiente diciendo que quedó peor. Esta revisión de Henrik Vaegter y Matthew Jones (2020) ayuda a entender por qué.
+
+### Qué es la hipoalgesia inducida por ejercicio
+
+Así se llama a la baja en la sensibilidad al dolor que aparece después de hacer ejercicio. Se describió por primera vez hace unos 40 años y se estudia casi siempre en laboratorio: se mide cuánta presión aguanta la persona antes de sentir dolor, antes y después de moverse.
+
+Sirve separar dos cosas que la revisión distingue bien:
+
+- **El umbral:** el punto en que algo empieza a doler.
+- **La tolerancia:** cuánto dolor la persona puede aguantar una vez que aparece.
+
+[[figura:eih-una-sesion-vs-regular]]
+
+### Una sola sesión, en personas sin dolor
+
+En personas sin dolor, el ejercicio aeróbico, el de fuerza y el isométrico (por ejemplo, una sentadilla contra la pared) **suelen subir el umbral de dolor entre un 15 y un 20%** comparado con quedarse en reposo. El efecto es mayor cerca de los músculos que trabajaron y **dura poco: desde unos 5 hasta unos 30 minutos**.
+
+No hace falta mucho. En un estudio con 35 personas sin dolor, una contracción isométrica de 3 minutos de rodilla y una caminata de 6 minutos subieron cerca de un 20% la tolerancia al dolor.
+
+También influye lo que la persona espera. En un ensayo, explicar antes del ejercicio que este puede bajar el dolor aumentó un poco el efecto.
+
+Y algo importante: la respuesta no es igual en todos, ni en la misma persona de un día a otro.
+
+### Entrenar durante semanas
+
+Con el entrenamiento regular, en personas sin dolor, lo que más cambia es la **tolerancia** más que el umbral. Los deportistas, por ejemplo, toleran más dolor que personas menos activas. La revisión cita además un metaanálisis según el cual **hacer ejercicio 2 a 3 veces por semana reduce en un 33% el riesgo de dolor lumbar**.
+
+En tratamiento, las mejoras clínicamente relevantes del dolor suelen aparecer **entre las 8 y 12 semanas**. Una sesión no reemplaza eso, pero puede ser una buena puerta de entrada.
+
+### Qué pasa en dolor persistente
+
+Aquí la respuesta es menos predecible. En algunos cuadros, como dolor musculoesquelético crónico, dolor de hombro, dolor patelofemoral o artrosis de rodilla, se ha visto hipoalgesia después de una sesión. En otros, como fibromialgia, latigazo cervical o dolor generalizado, el efecto es menor y a veces el dolor incluso sube un rato.
+
+Los autores proponen algunas razones:
+
+- **Un sistema nervioso más sensibilizado**, con menos capacidad de frenar el dolor desde arriba (lo conté en [Modulación descendente y ejercicio](#/articulo/neurociencia-dolor-practica-parte-6-modulacion-descendente-ejercicio-eih-hoegh-2024)).
+- **La dosis.** En fibromialgia, 20 minutos de ejercicio aeróbico a una intensidad elegida por la persona (cerca del 45% de la frecuencia cardíaca máxima) bajaron más el dolor que una intensidad indicada más alta. En epicondilalgia, el isométrico por sobre el umbral de dolor aumentó el dolor; por debajo, no.
+- **La zona.** Ejercitar la parte que duele a veces da menos efecto, o más dolor, que ejercitar una zona que no duele.
+- **Las expectativas.** Muchas personas con dolor persistente esperan que el ejercicio les aumente el dolor, y esas creencias pesan.
+
+### Lo que proponen para la práctica
+
+1. **Partir por zonas que no duelan y con ejercicio de baja intensidad**, como caminar, puede ser un buen primer paso.
+2. **Preguntar antes** qué cree la persona que le hará el ejercicio, qué espera y qué tipo de ejercicio prefiere.
+3. **Trabajar esas creencias con educación.** Hay algo de evidencia de que combinar ejercicio y educación funciona mejor que cada uno por separado.
+
+Esto calza con lo que conté en [Entrenar sin que suene la alarma](#/articulo/explicar-el-dolor-8-entrenar-sin-que-suene-la-alarma) y en [Fisiología de la analgesia inducida por ejercicio](#/articulo/fisiologia-ejercicio-analgesia-inducida).
+
+**Si eres paciente:** si un ejercicio te dejó con más dolor, no significa que moverte te haga daño ni que el ejercicio no sea para ti. Muchas veces hay que ajustar cuánto, cómo y por dónde empezar.
+
+**Si eres clínico:** antes de pensar que la persona "no responde", revisa la dosis, la zona y lo que espera. Y explícale qué puede sentir durante y después.
+
+### Lo que me llevo
+
+Me quedo con que el efecto del ejercicio sobre el dolor no es un interruptor que funciona igual en todos. En dolor persistente, partir suave y en conjunto con la persona no es ir lento: es darle al sistema nervioso la oportunidad de responder bien.
+
+### Límites
+
+- La mayoría de los estudios sobre este efecto son pequeños (50 personas o menos) y sin grupo control, por lo que probablemente sobreestiman el efecto.
+- Casi todo se mide en laboratorio con estímulos de presión, calor o frío; no es lo mismo que el dolor clínico del día a día.
+- Los métodos varían mucho entre estudios, y el tamaño real del efecto de una sola sesión todavía no se conoce.`,
+    references: [
+      {
+        author: 'Vaegter HB, Jones MD.',
+        year: '2020',
+        journal: 'PAIN Reports, 5(5):e823',
+        doi: '10.1097/PR9.0000000000000823',
+        title: 'Exercise-induced hypoalgesia after acute and regular exercise: experimental and clinical manifestations and possible mechanisms in individuals with and without pain'
       }
     ]
   }

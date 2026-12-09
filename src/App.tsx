@@ -1,3 +1,7 @@
+import { Buscador } from "./components/Buscador";
+import { IconoTema } from "./components/IconoTema";
+import { TEMAS_JOURNAL } from "./data/temas";
+import { PARA_HOY } from "./data/paraHoy";
 import { useState, useEffect, useMemo, useRef, FormEvent, MouseEvent } from "react";
 import {
   BookOpen,
@@ -97,6 +101,8 @@ export default function App() {
   // Filters on Journal
   const [audienceFilter, setAudienceFilter] = useState<AudienceFilter>("todos");
   const [selectedTopic, setSelectedTopic] = useState<string | null>(null);
+  /** null = portada; "todos" = todos los artículos; otro = id de un tema. */
+  const [grupo, setGrupo] = useState<string | null>(null);
   const catalogSectionRef = useRef<HTMLDivElement | null>(null);
 
   // Infografias filter
@@ -157,6 +163,18 @@ export default function App() {
     const syncFromHash = () => {
       const rawHash = window.location.hash || "#/";
       const clean = rawHash.replace(/^#\/?/, "").replace(/\/+$/, "");
+
+      if (clean === "articulos" || clean.startsWith("temas/")) {
+        const id = clean === "articulos" ? "todos" : clean.slice(6);
+        setActiveTab("journal");
+        setSelectedArticle(null);
+        setSelectedInfografia(null);
+        setSelectedTopic(null);
+        setGrupo(TEMAS_JOURNAL.some((t) => t.id === id) ? id : "todos");
+        window.scrollTo({ top: 0 });
+        return;
+      }
+      setGrupo(null);
 
       if (!clean || clean === "journal") {
         setActiveTab("journal");
@@ -347,11 +365,23 @@ export default function App() {
       if (selectedTopic && a.categoryValue !== selectedTopic) {
         return false;
       }
+      if (grupo && grupo !== "todos") {
+        const t = TEMAS_JOURNAL.find((x) => x.id === grupo);
+        if (t && !t.categorias.includes(a.categoryValue)) return false;
+      }
       return true;
     });
-  }, [articles, audienceFilter, selectedTopic]);
+  }, [articles, audienceFilter, selectedTopic, grupo]);
+
+  const abrirGrupo = (id: string) => {
+    window.location.hash = id === "todos" ? "#/articulos" : `#/temas/${id}`;
+  };
 
   const scrollToCatalogTop = () => {
+    if (grupo === null) {
+      abrirGrupo("todos");
+      return;
+    }
     if (catalogSectionRef.current) {
       const y =
         catalogSectionRef.current.getBoundingClientRect().top + window.scrollY - 76;
@@ -984,6 +1014,26 @@ Lee el artículo completo en MyoKine (@myokinecl)
               </div>
             </div>
 
+            {(selectedArticle.paraHoy ?? PARA_HOY[selectedArticle.slug]) && (
+              <section aria-labelledby="para-hoy" className="mt-10 rounded-[18px] border-[1.5px] border-[#1D2433] overflow-hidden">
+                <h2 id="para-hoy" className="font-display text-[19px] sm:text-[21px] font-bold text-[#1D2433] px-5 sm:px-7 pt-5 sm:pt-6">
+                  Para usar hoy
+                </h2>
+                <dl className="px-5 sm:px-7 pb-5 sm:pb-6 pt-2 divide-y divide-[#E3E5E8]">
+                  {([
+                    ["Qué decir", (selectedArticle.paraHoy ?? PARA_HOY[selectedArticle.slug])!.decir],
+                    ["Qué hacer", (selectedArticle.paraHoy ?? PARA_HOY[selectedArticle.slug])!.hacer],
+                    ["Qué evitar", (selectedArticle.paraHoy ?? PARA_HOY[selectedArticle.slug])!.evitar],
+                  ] as const).map(([t, v]) => (
+                    <div key={t} className="py-3.5 grid grid-cols-1 sm:grid-cols-[120px_minmax(0,1fr)] gap-1 sm:gap-5">
+                      <dt className="text-[15px] font-semibold text-[#0F5C4D]">{t}</dt>
+                      <dd className="m-0 font-serif text-[17px] sm:text-[18px] leading-relaxed text-[#1D2433]">{v}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </section>
+            )}
+
             {/* Lo que me llevo + Neutral Instagram Share */}
             {selectedArticle.pullQuote && (
               <div className="my-10 p-6 sm:p-8 bg-[#F6F7F8]/70 border-l-2 border-[#0F5C4D] rounded-r-xl relative">
@@ -1152,8 +1202,10 @@ Lee el artículo completo en MyoKine (@myokinecl)
         {/* VIEW 1: PORTADA / JOURNAL */}
         {activeTab === "journal" && !selectedArticle && (
           <div className="space-y-14">
+            {grupo === null && (
+              <>
             {/* 1. HERO */}
-            <section className="grid grid-cols-1 lg:grid-cols-[1.15fr_0.85fr] gap-12 lg:gap-16 items-end pt-2 sm:pt-6">
+            <section className="grid grid-cols-1 lg:grid-cols-[1.15fr_0.85fr] gap-12 lg:gap-16 items-center pt-2 sm:pt-6">
               <div>
                 <h1 className="font-display text-[40px] sm:text-6xl lg:text-[64px] font-bold leading-[1.04] tracking-[-0.035em] text-[#1D2433] max-w-[13ch]">
                   Leer evidencia para <mark className="hl">atender mejor</mark> a tus pacientes
@@ -1161,13 +1213,20 @@ Lee el artículo completo en MyoKine (@myokinecl)
                 <p className="font-serif text-[19px] sm:text-[22px] leading-relaxed text-[#5A6170] mt-6 mb-8 max-w-[34em]">
                   Soy Lukas, kinesiólogo. Acá comparto información y recursos sobre dolor, ejercicio y rehabilitación, explicados de forma simple, para que te sirvan a ti o a tus pacientes.
                 </p>
-                <div className="flex flex-wrap gap-3.5">
-                  <button
-                    type="button"
-                    onClick={scrollToCatalogTop}
-                    className="bg-[#0F5C4D] text-white rounded-[10px] px-6 py-3.5 text-[17px] font-semibold hover:bg-[#0B4A3E] transition-colors cursor-pointer"
-                  >
-                    Leer el journal
+                <div className="max-w-[40rem]">
+                  <Buscador
+                    articulos={SORTED_ARTICLES}
+                    infografias={INFOGRAFIAS}
+                    onArticulo={openArticle}
+                    onInfografia={(i) => {
+                      window.location.hash = `#/infografias/${i.slug}`;
+                    }}
+                    onPizarra={() => navigateToTab("pizarra")}
+                  />
+                </div>
+                <div className="flex flex-wrap gap-x-6 gap-y-2 mt-6 text-[17px] font-semibold">
+                  <button type="button" onClick={scrollToCatalogTop} className="text-[#0F5C4D] underline underline-offset-4 cursor-pointer">
+                    Ver los {SORTED_ARTICLES.length} artículos
                   </button>
                   <button
                     type="button"
@@ -1175,7 +1234,7 @@ Lee el artículo completo en MyoKine (@myokinecl)
                       navigateToTab("sobre-mi");
                       setTimeout(() => document.getElementById("servicios")?.scrollIntoView({ behavior: "smooth" }), 300);
                     }}
-                    className="border-[1.5px] border-[#1D2433] text-[#1D2433] rounded-[10px] px-6 py-3.5 text-[17px] font-semibold hover:bg-[#1D2433] hover:text-white transition-colors cursor-pointer"
+                    className="text-[#1D2433] underline underline-offset-4 cursor-pointer"
                   >
                     Atención kinésica
                   </button>
@@ -1272,7 +1331,41 @@ Lee el artículo completo en MyoKine (@myokinecl)
               ))}
             </section>
 
-            {/* 3. FULL LISTING WITH COMPACT TOPIC FILTER */}
+
+            {/* TEMAS */}
+            <section aria-labelledby="temas-titulo">
+              <div className="flex items-baseline justify-between border-b-[1.5px] border-[#1D2433] pb-3.5 mb-6">
+                <h2 id="temas-titulo" className="font-display text-[26px] sm:text-3xl font-bold tracking-[-0.02em] text-[#1D2433]">
+                  Explora por tema
+                </h2>
+              </div>
+              <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
+                {TEMAS_JOURNAL.map((t) => {
+                  const n = SORTED_ARTICLES.filter((x) => t.categorias.includes(x.categoryValue)).length;
+                  return (
+                    <a
+                      key={t.id}
+                      href={`#/temas/${t.id}`}
+                      className="bg-[#F6F7F8] hover:bg-[#ECEEF0] transition-colors rounded-[14px] px-3 py-7 sm:py-10 flex flex-col items-center justify-center gap-4 text-center no-underline"
+                    >
+                      <IconoTema icono={t.icono} />
+                      <span className="font-display text-[17px] sm:text-[20px] font-semibold leading-snug text-[#1D2433]">{t.nombre}</span>
+                      <span className="text-[14px] text-[#5A6170] tabular-nums">{n} {n === 1 ? "artículo" : "artículos"}</span>
+                    </a>
+                  );
+                })}
+              </div>
+              <div className="flex justify-center mt-8">
+                <a href="#/articulos" className="bg-[#0F5C4D] text-white rounded-[10px] px-6 py-3.5 text-[17px] font-semibold hover:bg-[#0B4A3E] transition-colors no-underline">
+                  Ver todos los artículos
+                </a>
+              </div>
+            </section>
+              </>
+            )}
+
+            {/* 3. LISTADO (vista propia: todos o un tema) */}
+            {grupo !== null && (
             <section
               ref={catalogSectionRef}
               id="listado-articulos"
@@ -1280,9 +1373,10 @@ Lee el artículo completo en MyoKine (@myokinecl)
             >
               <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-[#1D2433]/10 pb-4">
                 <div>
-                  <h2 className="font-display text-[26px] sm:text-3xl font-bold tracking-[-0.02em] text-[#1D2433]">
-                    Todos los artículos
-                  </h2>
+                  <a href="#/" className="inline-block mb-3 text-[15px] font-semibold text-[#0F5C4D] underline underline-offset-4">← Volver a la portada</a>
+                  <h1 className="font-display text-[30px] sm:text-4xl font-bold tracking-[-0.02em] text-[#1D2433]">
+                    {grupo === "todos" ? "Todos los artículos" : TEMAS_JOURNAL.find((t) => t.id === grupo)?.nombre}
+                  </h1>
                   <p className="text-sm text-[#1D2433]/55 mt-1 tabular-nums">
                     {filteredCatalogArticles.length}{" "}
                     {filteredCatalogArticles.length === 1 ? "publicación" : "publicaciones"}
@@ -1305,27 +1399,9 @@ Lee el artículo completo en MyoKine (@myokinecl)
                 )}
               </div>
 
-              <div className="flex flex-wrap gap-2.5">
-                {([
-                  ["paciente", "Para pacientes"],
-                  ["clinico", "Para clínicos"],
-                ] as const).map(([v, label]) => (
-                  <button
-                    key={v}
-                    type="button"
-                    onClick={() => handleAudienceChoice(v)}
-                    className={`px-4 py-2 rounded-[10px] text-[15px] font-semibold border-[1.5px] transition-colors cursor-pointer ${
-                      audienceFilter === v
-                        ? "bg-[#1D2433] text-white border-[#1D2433]"
-                        : "bg-white text-[#1D2433] border-[#1D2433]/25 hover:border-[#1D2433]"
-                    }`}
-                  >
-                    {label}
-                  </button>
-                ))}
-              </div>
 
               {/* Compact Horizontal Scrollable Topic Chips */}
+              {(grupo === "todos" || (TEMAS_JOURNAL.find((t) => t.id === grupo)?.categorias.filter((c) => TOPIC_CHIPS.some((x) => x.value === c)).length ?? 0) > 1) && (
               <div className="flex items-center gap-2 overflow-x-auto pb-2 -mx-4 px-4 sm:mx-0 sm:px-0">
                 <button
                   type="button"
@@ -1338,7 +1414,7 @@ Lee el artículo completo en MyoKine (@myokinecl)
                 >
                   Todos
                 </button>
-                {TOPIC_CHIPS.map((topic) => (
+                {TOPIC_CHIPS.filter((topic) => grupo === "todos" || TEMAS_JOURNAL.find((t) => t.id === grupo)?.categorias.includes(topic.value)).map((topic) => (
                   <button
                     key={topic.value}
                     type="button"
@@ -1357,6 +1433,7 @@ Lee el artículo completo en MyoKine (@myokinecl)
                   </button>
                 ))}
               </div>
+              )}
 
               {/* Articles Grid */}
               {filteredCatalogArticles.length === 0 ? (
@@ -1383,6 +1460,7 @@ Lee el artículo completo en MyoKine (@myokinecl)
                 </div>
               )}
             </section>
+            )}
 
             {/* 4. CONTACTO (WhatsApp / Instagram) */}
             <ContactBlock
