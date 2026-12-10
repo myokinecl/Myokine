@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { C, DIMS_SUGERIDOS, FILAS_REGISTRO_SUENO, HALLAZGOS, IDEAS_DESCONEXION, PASOS_SUENO, RECUPERACION, SENALES_DESCANSO, medicionesRec, SIMS_SUGERIDOS, TIEMPOS, TRADUCCIONES, type Item } from "./modelo";
+import { C, COSAS_IMPORTAN, DIMS_SUGERIDOS, FILAS_REGISTRO_SUENO, HALLAZGOS, IDEAS_DESCONEXION, PASOS_SUENO, RECUPERACION, SENALES_DESCANSO, medicionesRec, SIMS_SUGERIDOS, TIEMPOS, TRADUCCIONES, type Item } from "./modelo";
 
 // Paneles para editar los datos del elemento seleccionado.
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -460,6 +460,82 @@ export function Editor({ it, set }: { it: Item; set: Set }) {
         </div>
       );
     }
+    case "seguimiento": {
+      const filas: { n: string; q: string }[] = d.filas || [];
+      const meds: { etiqueta: string; notas: (number | null)[] }[] = d.mediciones || [];
+      const setMeds = (m: typeof meds) => up({ mediciones: m });
+      const setFilas = (f: typeof filas, quitar?: number) =>
+        up({
+          filas: f,
+          mediciones: meds.map((m) => ({
+            ...m,
+            notas: quitar !== undefined ? m.notas.filter((_, k) => k !== quitar) : f.map((_, k) => m.notas?.[k] ?? null),
+          })),
+        });
+      return (
+        <div className="space-y-5">
+          <Texto label="Título" value={d.titulo} onChange={(v) => up({ titulo: v })} />
+          <Texto label="Pregunta" area value={d.pregunta} onChange={(v) => up({ pregunta: v })} />
+          <div className="space-y-2">
+            <span className={lbl}>Filas (máx. 5)</span>
+            {filas.map((f, i) => (
+              <div key={i} className="flex gap-2 items-start">
+                <div className="flex-1 space-y-1">
+                  <input value={f.n} onChange={(e) => setFilas(filas.map((x, k) => (k === i ? { ...x, n: e.target.value } : x)))} className={inp} />
+                  <input value={f.q} placeholder="Detalle (opcional)" onChange={(e) => setFilas(filas.map((x, k) => (k === i ? { ...x, q: e.target.value } : x)))} className="w-full rounded-[10px] border-[1.5px] border-[#E3E5E8] px-3 py-2 text-[15px]" />
+                </div>
+                <button type="button" aria-label="Quitar fila" onClick={() => setFilas(filas.filter((_, k) => k !== i), i)} className="px-2 py-2 text-[#c0392b] cursor-pointer">✕</button>
+              </div>
+            ))}
+            {filas.length < 5 && (
+              <button type="button" onClick={() => setFilas([...filas, { n: "Nueva fila", q: "" }])} className="w-full px-3 py-2 rounded-[10px] border-[1.5px] border-dashed border-[#0F5C4D] text-[15px] font-semibold text-[#0F5C4D] cursor-pointer">+ Agregar fila</button>
+            )}
+          </div>
+          {meds.map((m, j) => (
+            <div key={j} className="rounded-[12px] bg-[#F6F7F8] p-3 space-y-2">
+              <Texto label={j === 0 ? "Primera medición" : `Medición ${j + 1}`} value={m.etiqueta} onChange={(v) => setMeds(meds.map((x, k) => (k === j ? { ...x, etiqueta: v } : x)))} />
+              <div className="grid grid-cols-2 gap-2">
+                {filas.map((f, i) => (
+                  <Num key={i} label={`${f.n} (1 a 10)`} value={m.notas?.[i] ?? NaN} min={1} max={10}
+                    onChange={(n) => setMeds(meds.map((x, k) => (k === j ? { ...x, notas: filas.map((_, q) => (q === i ? n : x.notas?.[q] ?? null)) } : x)))} />
+                ))}
+              </div>
+              {j > 0 && (
+                <button type="button" onClick={() => setMeds(meds.filter((_, k) => k !== j))} className="text-[14px] font-semibold text-[#c0392b] underline underline-offset-4 cursor-pointer">Quitar esta medición</button>
+              )}
+            </div>
+          ))}
+          {meds.length < 4 && (
+            <button type="button" onClick={() => setMeds([...meds, { etiqueta: `Semana ${meds.length * 4}`, notas: filas.map(() => null) }])} className="w-full px-3 py-2.5 rounded-[10px] border-[1.5px] border-dashed border-[#0F5C4D] text-[15px] font-semibold text-[#0F5C4D] cursor-pointer">+ Nueva medición</button>
+          )}
+          <p className="text-[14px] text-[#5A6170]">Se guarda en este dispositivo. En la próxima sesión agrega una medición y verás el cambio.</p>
+          <Texto label="Frase de abajo" area value={d.frase} onChange={(v) => up({ frase: v })} />
+        </div>
+      );
+    }
+    case "expectativas":
+      return (
+        <div className="space-y-4">
+          <Texto label="Título" value={d.titulo} onChange={(v) => up({ titulo: v })} />
+          <Texto label="Lo que espera (en sus palabras)" area value={d.espera} onChange={(v) => up({ espera: v })} />
+          <Texto label="Cuándo lo espera" value={d.tiempo} onChange={(v) => up({ tiempo: v })} />
+          <Num label="¿Cuánto cree que va a mejorar? (1 a 10)" value={d.confianza ?? NaN} min={1} max={10} onChange={(n) => up({ confianza: n })} />
+          <Texto label="Lo más probable (lo que le explicas tú)" area value={d.probable} onChange={(v) => up({ probable: v })} />
+          <Texto label="Lo que hará la persona" value={d.tu} onChange={(v) => up({ tu: v })} />
+          <Texto label="Lo que harás tú" value={d.yo} onChange={(v) => up({ yo: v })} />
+          <Texto label="Frase de abajo" value={d.frase} onChange={(v) => up({ frase: v })} />
+        </div>
+      );
+    case "valores":
+      return (
+        <div className="space-y-5">
+          <Texto label="Título" value={d.titulo} onChange={(v) => up({ titulo: v })} />
+          <Lista label="Lo que más le importa (máx. 4)" items={d.importa} max={4} onChange={(v) => up({ importa: v })} sugeridos={COSAS_IMPORTAN} />
+          <Lista label="Lo que ha dejado de hacer por el dolor (máx. 4)" items={d.deje} max={4} onChange={(v) => up({ deje: v })} />
+          <Texto label="Un paso pequeño esta semana" area value={d.paso} onChange={(v) => up({ paso: v })} />
+          <Texto label="Frase de abajo" value={d.frase} onChange={(v) => up({ frase: v })} />
+        </div>
+      );
     case "plandescanso":
       return (
         <div className="space-y-5">

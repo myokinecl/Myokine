@@ -2069,8 +2069,7 @@ Todo lo mencionado acá está respaldado por los papers que se dejan a continuac
       {
         author: 'Davies G, Riemann BL, Manske R.',
         year: '2015',
-        journal: 'International Journal of Sports Physical Therapy',
-        doi: '10.1123/ijspt.2015.760',
+        journal: 'International Journal of Sports Physical Therapy, 10(6):760-786',
         title: 'Current concepts of plyometric exercise'
       }
     ]
@@ -2169,7 +2168,7 @@ Los autores señalan que el efecto es comparable o mayor al de muchos tratamient
         author: 'Sluka KA, Frey-Law L, Hoeger Bement M.',
         year: '2018',
         journal: 'PAIN',
-        doi: '10.1097/j.pain.0000000000001110',
+        doi: '10.1097/j.pain.0000000000001235',
         title: 'Exercise-induced pain and analgesia? Underlying mechanisms and clinical translation'
       }
     ]
@@ -4003,8 +4002,8 @@ Lo mismo pasa en el hombro y la rodilla: lo cuento en [este artículo](#/articul
       {
         author: 'O\'Sullivan P, Caneiro JP, O\'Keeffe M, et al.',
         year: '2018',
-        journal: 'British Journal of Sports Medicine',
-        doi: '10.1136/bjsports-2017-098563',
+        journal: 'Physical Therapy, 98(5):408-423',
+        doi: '10.1093/ptj/pzy022',
         title: 'Cognitive Functional Therapy: An Integrated Behavioral Approach for the Targeted Management of Disabling Low Back Pain'
       }
     ]

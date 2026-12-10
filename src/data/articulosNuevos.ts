@@ -1574,6 +1574,10 @@ Esa misma revisión de The Lancet advierte que este tipo de dolor **responde peo
 - **Dormir mejor y bajar la carga de estrés**, que suben la sensibilidad ([Cuando la cabeza no para de noche](#/articulo/cabeza-que-no-para-sueno-dolor)).
 - **Volver a lo que importa**, aunque sea de a poco.
 
+En la [Pizarra](#/pizarra), dentro de "Confianza y aceptación", está la herramienta **"Lo que influye hoy en tu dolor"**: la persona pone nota a su sueño, estrés, miedo, creencias y ánimo, y en unas semanas vuelven a mirarlo juntos.
+
+Y si quieres algo para mandarle a la persona, está la infografía [para pacientes](#/infografias/por-que-sigue-doliendo).
+
 **Si eres paciente:** que tu dolor tenga más que ver con tu fisiología no quiere decir que sea menos real ni que esté en tu cabeza. Quiere decir que hay más cosas que se pueden cambiar de las que creías.
 
 **Si eres clínico:** la imagen sirve para descartar lo que hay que descartar. Pero en un dolor de meses, preguntar cómo duerme, qué cree que tiene, qué ha dejado de hacer y cómo está su estrés suele explicar más que el informe.
@@ -1622,6 +1626,244 @@ Me quedo con que la pregunta cambia con el tiempo. Al principio vale preguntar q
         journal: 'The Lancet, 397(10289):2098-2110',
         doi: '10.1016/S0140-6736(21)00392-5',
         title: 'Nociplastic pain: towards an understanding of prevalent pain conditions'
+      }
+    ]
+  },
+  {
+    id: '76',
+    slug: 'autoeficacia-sentirse-capaz-dolor',
+    title: 'Sentirte capaz también es parte de la recuperación',
+    subtitle: 'Qué es la autoeficacia, por qué se asocia a una mejor evolución del dolor y cómo se puede construir en la consulta, paso a paso.',
+    categoryType: 'tematica',
+    categoryValue: 'salud-mental',
+    categoryLabel: 'Mente, estrés y dolor',
+    audience: 'ambos',
+    date: '10 de Diciembre, 2026',
+    author: 'Lukas · MyoKine',
+    readingTime: 6,
+    summary: 'Sentirse capaz de hacer cosas a pesar del dolor se asocia a mejor función, más actividad y menos discapacidad. No se logra convenciendo a nadie: se construye haciendo, con logros pequeños y medidos.',
+    pullQuote: 'La confianza no se da con palabras. Se construye con pruebas que salen bien.',
+    paraHoy: {
+      decir: 'Vamos a elegir algo que hoy te cuesta y lo vamos a probar en una versión que sí puedas hacer.',
+      hacer: 'Preguntar del 1 al 10 qué tan capaz se siente la persona de hacer 3 o 4 cosas que le importan, y volver a preguntarlo en unas semanas.',
+      evitar: 'Asumir que alguien no quiere hacer los ejercicios cuando quizás no se siente capaz.',
+    },
+    content: `Dos personas con un dolor parecido pueden evolucionar muy distinto. Una de las diferencias que más se repite en los estudios no está en la imagen ni en la fuerza, sino en algo más simple: **qué tan capaz se siente cada una de hacer cosas a pesar del dolor**.
+
+### Qué es la autoeficacia
+
+El psicólogo Albert Bandura (1977) llamó **autoeficacia** a la confianza que tiene una persona en su propia capacidad de hacer algo. No es lo mismo que la autoestima ni que el optimismo: es una confianza concreta, sobre tareas concretas. Alguien puede sentirse muy capaz de caminar 30 minutos y muy poco capaz de agacharse a recoger algo del suelo.
+
+### Qué dicen los estudios en dolor
+
+Una revisión sistemática de Martinez-Calderon y colaboradores (2018) reunió **27 estudios longitudinales** en personas con dolor musculoesquelético crónico. Encontró que más autoeficacia se asociaba a **mejor función física, más actividad física, mejor estado de salud y mejor situación laboral**, y a **menos intensidad de dolor, menos discapacidad, menos síntomas depresivos y menos cansancio**.
+
+[[figura:autoeficacia-pronostico]]
+
+Los autores son prudentes: la calidad de los estudios era baja, así que hay que tomarlo con cautela. Aun así, recomiendan identificar a las personas con baja autoeficacia **antes** de indicar un tratamiento, porque cambia cómo conviene plantearlo.
+
+### Cómo se construye
+
+La autoeficacia no sube porque alguien nos diga "tú puedes". Sube cuando la persona **hace algo y le sale**. Por eso, en la consulta, me sirve pensar así:
+
+1. **Elegir tareas que importen.** No ejercicios sueltos, sino cosas de su vida: agacharse, caminar, trabajar, entrenar.
+2. **Medir la confianza.** Del 1 al 10, qué tan capaz se siente de hacer cada una, aunque haya algo de dolor.
+3. **Bajar la dificultad hasta que salga.** Si agacharse a recoger algo del suelo es un 3, quizás agacharse a una silla es un 7. Partimos ahí.
+4. **Hacer visible el logro.** Anotarlo, mostrarlo, volver a medir en unas semanas.
+
+Esto se conecta mucho con [Entrenar sin que suene la alarma](#/articulo/explicar-el-dolor-8-entrenar-sin-que-suene-la-alarma) y con la herramienta "Lo que creo / lo que pasó" de la Pizarra: cuando una prueba sale bien, el miedo baja y la confianza sube.
+
+En la [Pizarra](#/pizarra), dentro de "Confianza y aceptación", está la herramienta **"¿Qué tan capaz te sientes?"**, con notas del 1 al 10 en el tiempo.
+
+Y si quieres algo para mandarle a la persona, está la infografía [para pacientes](#/infografias/la-confianza-tambien-se-entrena).
+
+**Si eres paciente:** si algo te cuesta, no significa que no puedas. Significa que hay que encontrar la versión que hoy sí puedes hacer, y subir desde ahí.
+
+**Si eres clínico:** cuando alguien "no hace los ejercicios", vale la pena preguntar qué tan capaz se siente de hacerlos antes de pensar en falta de motivación.
+
+### Lo que me llevo
+
+Me quedo con que la confianza no se entrega con palabras: se construye con pruebas que salen bien. Y que medirla es tan simple como preguntar.
+
+### Límites
+
+- La revisión reunió estudios de baja calidad; muestran asociación, no prueban que subir la autoeficacia cause la mejoría.
+- Los estudios usaron distintas formas de medir la autoeficacia.
+- La escala del 1 al 10 de la Pizarra es una herramienta de conversación, no un cuestionario validado.`,
+    references: [
+      {
+        author: 'Bandura A.',
+        year: '1977',
+        journal: 'Psychological Review, 84(2):191-215',
+        doi: '10.1037//0033-295x.84.2.191',
+        title: 'Self-efficacy: toward a unifying theory of behavioral change'
+      },
+      {
+        author: 'Martinez-Calderon J, Zamora-Campos C, Navarro-Ledesma S, Luque-Suarez A.',
+        year: '2018',
+        journal: 'The Journal of Pain, 19(1):10-34',
+        doi: '10.1016/j.jpain.2017.08.008',
+        title: 'The role of self-efficacy on the prognosis of chronic musculoskeletal pain: a systematic review'
+      }
+    ]
+  },
+  {
+    id: '77',
+    slug: 'expectativas-lo-que-esperas-tambien-cuenta',
+    title: 'Lo que esperas también cuenta',
+    subtitle: 'Las expectativas de recuperación se asocian a cómo le va a la persona. Por qué conviene preguntarlas al inicio y cómo ponerse de acuerdo sin prometer de más.',
+    categoryType: 'tematica',
+    categoryValue: 'salud-mental',
+    categoryLabel: 'Mente, estrés y dolor',
+    audience: 'ambos',
+    date: '10 de Diciembre, 2026',
+    author: 'Lukas · MyoKine',
+    readingTime: 6,
+    summary: 'Esperar mejorar se asocia a mejores resultados, y las personas llegan con expectativas concretas que muchas veces nadie les pregunta. Conversarlas al inicio ayuda a ponerse de acuerdo en algo realista.',
+    pullQuote: 'No se trata de prometer que todo va a salir bien. Se trata de saber qué espera la persona y llegar a algo realista juntos.',
+    paraHoy: {
+      decir: 'Antes de empezar, cuéntame qué esperas que pase y en cuánto tiempo.',
+      hacer: 'Escribir con la persona lo que espera, lo más probable, lo que hará ella y lo que harás tú.',
+      evitar: 'Prometer plazos o resultados que no dependen de nosotros.',
+    },
+    content: `Todos llegamos a una consulta con una idea de lo que va a pasar. "Me van a hacer masajes", "en dos semanas estoy bien", "esto no se me va a quitar nunca". Esas ideas pesan más de lo que parece, y muchas veces nadie las pregunta.
+
+### Lo que dicen los estudios
+
+Una revisión sistemática de Mondloch, Cole y Frank (2001) buscó si lo que las personas esperan de su recuperación se relaciona con cómo les va después. De 45 artículos, 16 tenían calidad moderada, y **15 de esos 16 encontraron que esperar mejorar se asociaba a mejores resultados de salud**. La fuerza de la relación cambiaba según la condición y cómo se medía. Los autores concluyen que conviene **aclarar las expectativas de cada persona y ayudarle a tener expectativas adecuadas**.
+
+[[figura:expectativas-cifras]]
+
+¿Y qué esperan las personas? Subialka y colaboradores (2022) entrevistaron a **25 personas antes de su primera sesión de kinesiología** por un problema musculoesquelético. Querían entender qué les pasaba, cómo podían mejorar, qué iba a hacer el kinesiólogo y cuánto tiempo iban a tener que ir. Muchas no tenían claro qué lugar ocupaba la kinesiología en su tratamiento.
+
+En el artículo sobre [el ejercicio y el dolor](#/articulo/ejercicio-hipoalgesia-una-sesion-y-regular-vaegter-2020) vimos algo parecido: explicar antes que el ejercicio puede bajar el dolor aumentó un poco su efecto.
+
+### Expectativas no es pensamiento positivo
+
+Ojo con una trampa: esto no significa prometer que todo va a salir bien. Una expectativa poco realista ("en dos semanas se me quita") puede terminar en frustración cuando no se cumple. Lo que buscamos es una expectativa **ajustada**: que la persona espere mejorar, sepa cómo suele ser el camino y entienda qué parte depende de ella.
+
+### Cómo lo trabajo en la consulta
+
+1. **Preguntar.** ¿Qué esperas que pase? ¿En cuánto tiempo? ¿Qué crees que vamos a hacer?
+2. **Contar lo más probable.** Con honestidad: que se mejora de a poco, con días mejores y peores.
+3. **Repartir el trabajo.** Qué hará la persona y qué haré yo.
+4. **Volver a mirarlo.** Las expectativas cambian a medida que la persona avanza.
+
+En la [Pizarra](#/pizarra), dentro de "Confianza y aceptación", está la herramienta **"Lo que esperas"**, con estas cuatro partes en una sola hoja.
+
+Y si quieres algo para mandarle a la persona, está la infografía [para pacientes](#/infografias/lo-que-esperas-tambien-cuenta).
+
+**Si eres paciente:** cuéntale a tu kinesiólogo qué esperas, aunque te parezca obvio. Es parte del tratamiento.
+
+**Si eres clínico:** muchas veces lo que se vive como "falta de adherencia" es una expectativa distinta que nunca se conversó.
+
+### Lo que me llevo
+
+Me quedo con que preguntar qué espera la persona toma un par de minutos y cambia toda la conversación que viene después.
+
+### Límites
+
+- La revisión de Mondloch es de 2001 y mezcla muchas condiciones; muestra asociación, no causa.
+- El estudio de Subialka es cualitativo, con 25 personas en un solo lugar.
+- No sabemos cuánto cambia el resultado cuando se trabajan las expectativas de forma explícita.`,
+    references: [
+      {
+        author: 'Mondloch MV, Cole DC, Frank JW.',
+        year: '2001',
+        journal: 'CMAJ, 165(2):174-179',
+        title: "Does how you do depend on how you think you'll do? A systematic review of the evidence for a relation between patients' recovery expectations and health outcomes"
+      },
+      {
+        author: 'Subialka JA, Smith K, Signorino JA, Young JL, Rhon DI, Rentmeester C.',
+        year: '2022',
+        journal: 'Musculoskeletal Science and Practice, 59:102543',
+        doi: '10.1016/j.msksp.2022.102543',
+        title: 'What do patients referred to physical therapy for a musculoskeletal condition expect? A qualitative assessment'
+      }
+    ]
+  },
+  {
+    id: '78',
+    slug: 'aceptacion-dolor-no-es-resignarse',
+    title: 'Aceptar el dolor no es resignarse',
+    subtitle: 'Qué propone la terapia de aceptación y compromiso, qué mejora y qué no según los estudios, y cómo llevar la idea a la consulta kinésica.',
+    categoryType: 'tematica',
+    categoryValue: 'salud-mental',
+    categoryLabel: 'Mente, estrés y dolor',
+    audience: 'ambos',
+    date: '10 de Diciembre, 2026',
+    author: 'Lukas · MyoKine',
+    readingTime: 6,
+    summary: 'Aceptar no es rendirse: es dejar de poner la vida en pausa hasta que el dolor se vaya. La terapia de aceptación y compromiso mejora la función, la ansiedad y el ánimo, aunque no necesariamente la intensidad del dolor.',
+    pullQuote: 'A veces la pregunta no es cómo hago para que no me duela, sino qué quiero hacer con mi vida aunque me duela un poco.',
+    paraHoy: {
+      decir: 'No tenemos que esperar a que el dolor se vaya para que vuelvas a hacer lo que te importa.',
+      hacer: 'Preguntar qué le importa a la persona, qué ha dejado de hacer por el dolor y acordar un paso pequeño para esta semana.',
+      evitar: 'Decir "tienes que aprender a vivir con esto" como si fuera el final de la conversación.',
+    },
+    content: `"Tienes que aprender a vivir con el dolor." Pocas frases caen tan mal en una consulta. Suena a que ya no hay nada que hacer. Y sin embargo, bien entendida, la idea de aceptación es una de las herramientas con más respaldo en dolor persistente.
+
+### Aceptar no es rendirse
+
+En este contexto, aceptar **no es resignarse ni dejar de tratar el dolor**. Es dejar de poner la vida en pausa hasta que el dolor desaparezca. Es pasar de "cuando no me duela, vuelvo a jugar con mis hijos" a "voy a jugar 10 minutos el sábado, aunque me moleste un poco".
+
+La **terapia de aceptación y compromiso** (ACT, por su sigla en inglés) busca justamente eso: aumentar las acciones que la persona valora, aun con dolor presente.
+
+### Lo que dicen los estudios
+
+Una revisión con metaanálisis de Hughes y colaboradores (2017) reunió **11 ensayos** de esta terapia en adultos con dolor crónico. Comparada con no recibir otra intervención o con el tratamiento habitual:
+
+- Mejoró la **aceptación del dolor y la flexibilidad psicológica**, con efectos medianos a grandes.
+- Mejoró la **función en el día a día, la ansiedad y el ánimo**, con efectos pequeños a medianos.
+- **No cambió de forma clara la intensidad del dolor ni la calidad de vida.**
+- Los efectos fueron menores en el seguimiento.
+
+[[figura:act-resultados]]
+
+Me parece un resultado honesto y útil: esta terapia no promete bajar el dolor, pero ayuda a que la persona funcione y viva mejor. Los autores advierten que algunos problemas de método pueden haber inflado los efectos, y que hay pocos ensayos que la comparen con otros tratamientos activos. McCracken y Vowles (2014) la describen como una evolución dentro de las terapias cognitivo conductuales para el dolor crónico.
+
+### Cómo llevarlo a la consulta kinésica
+
+La terapia la aplica un psicólogo formado en ella. Pero la idea de fondo calza muy bien con lo que hacemos:
+
+1. **Preguntar qué le importa a la persona.** No solo qué le duele.
+2. **Ver qué ha dejado de hacer por el dolor.**
+3. **Acordar un paso pequeño**, posible esta semana, aunque haya algo de dolor.
+4. **Revisar cómo fue** y elegir el siguiente.
+
+Esto se lleva muy bien con [entender por qué el dolor persiste](#/articulo/dolor-persistente-fisiologia-no-anatomia) y con [sentirse capaz](#/articulo/autoeficacia-sentirse-capaz-dolor).
+
+En la [Pizarra](#/pizarra), dentro de "Confianza y aceptación", están **"Lo que te importa"** y **"¿Cuánto estás viviendo lo que te importa?"**, para hacer seguimiento en el tiempo.
+
+Y si quieres algo para mandarle a la persona, está la infografía [para pacientes](#/infografias/aceptar-no-es-resignarse).
+
+**Si eres paciente:** aceptar no es rendirse. Es recuperar terreno en tu vida mientras el dolor también va cambiando.
+
+**Si eres clínico:** si la persona está muy atrapada en el dolor o en el ánimo bajo, conviene sumar a un psicólogo. La aceptación funciona mejor como trabajo en equipo.
+
+### Lo que me llevo
+
+Me quedo con que a veces la pregunta más útil no es "¿cómo hago para que no me duela?", sino "¿qué quiero hacer con mi vida, aunque me duela un poco?".
+
+### Límites
+
+- La revisión reunió solo 11 ensayos, con limitaciones de método que pueden sobrestimar los efectos.
+- Hay pocos ensayos que comparen esta terapia con otros tratamientos activos.
+- Las herramientas de la Pizarra toman la idea central; no reemplazan la terapia hecha por un psicólogo.`,
+    references: [
+      {
+        author: 'Hughes LS, Clark J, Colclough JA, Dale E, McMillan D.',
+        year: '2017',
+        journal: 'The Clinical Journal of Pain, 33(6):552-568',
+        doi: '10.1097/AJP.0000000000000425',
+        title: 'Acceptance and Commitment Therapy (ACT) for chronic pain: a systematic review and meta-analyses'
+      },
+      {
+        author: 'McCracken LM, Vowles KE.',
+        year: '2014',
+        journal: 'American Psychologist, 69(2):178-187',
+        doi: '10.1037/a0035623',
+        title: 'Acceptance and commitment therapy and mindfulness for chronic pain: model, process, and progress'
       }
     ]
   }

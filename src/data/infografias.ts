@@ -26,6 +26,10 @@ import img25 from '../assets/images/infografias/25-entrena-sin-que-suene-la-alar
 import img26 from '../assets/images/infografias/26-lo-que-muestra-tu-resonancia.jpg';
 import img27 from '../assets/images/infografias/27-descansar-no-es-solo-parar.jpg';
 import img28 from '../assets/images/infografias/28-cuando-la-cabeza-no-para-de-noche.jpg';
+import img29 from '../assets/images/infografias/29-por-que-sigue-doliendo.jpg';
+import img30 from '../assets/images/infografias/30-sentirte-capaz.jpg';
+import img31 from '../assets/images/infografias/31-lo-que-esperas-cuenta.jpg';
+import img32 from '../assets/images/infografias/32-aceptar-no-es-resignarse.jpg';
 
 export interface Infografia {
   id: string;
@@ -326,5 +330,45 @@ export const INFOGRAFIAS: Infografia[] = [
     image: img28,
     description: "Por qué dormir mal se relaciona con el dolor, qué puedes probar esta semana y cuándo consultar por insomnio.",
     downloadName: 'MyoKine-cuando-la-cabeza-no-para-de-noche.jpg',
+  },
+  {
+    id: 'inf-29',
+    relatedCategories: ['dolor-persistente', 'explicar-dolor', 'evidencia-dolor'],
+    slug: "por-que-sigue-doliendo",
+    title: "Por qué sigue doliendo",
+    topic: "Dolor persistente",
+    image: img29,
+    description: "Cuando el dolor dura meses, pesa más cómo funciona tu sistema nervioso que cómo se ve una imagen. Qué vamos a trabajar.",
+    downloadName: 'MyoKine-por-que-sigue-doliendo.jpg',
+  },
+  {
+    id: 'inf-30',
+    relatedCategories: ['salud-mental', 'dolor-persistente'],
+    slug: "la-confianza-tambien-se-entrena",
+    title: "La confianza también se entrena",
+    topic: "Confianza y aceptación",
+    image: img30,
+    description: "Sentirte capaz de hacer cosas se asocia a una mejor evolución. Cómo se construye, paso a paso.",
+    downloadName: 'MyoKine-la-confianza-tambien-se-entrena.jpg',
+  },
+  {
+    id: 'inf-31',
+    relatedCategories: ['salud-mental', 'dolor-persistente'],
+    slug: "lo-que-esperas-tambien-cuenta",
+    title: "Lo que esperas también cuenta",
+    topic: "Confianza y aceptación",
+    image: img31,
+    description: "Tus expectativas se relacionan con cómo te va. Cuatro preguntas para conversar en tu primera sesión.",
+    downloadName: 'MyoKine-lo-que-esperas-tambien-cuenta.jpg',
+  },
+  {
+    id: 'inf-32',
+    relatedCategories: ['salud-mental', 'dolor-persistente'],
+    slug: "aceptar-no-es-resignarse",
+    title: "Aceptar no es resignarse",
+    topic: "Confianza y aceptación",
+    image: img32,
+    description: "Dejar de poner la vida en pausa hasta que el dolor se vaya, y volver de a poco a lo que te importa.",
+    downloadName: 'MyoKine-aceptar-no-es-resignarse.jpg',
   },
 ];

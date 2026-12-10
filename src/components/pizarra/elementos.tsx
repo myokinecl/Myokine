@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { C, FONT, FILAS_REGISTRO_SUENO, HALLAZGOS, PALETA_TORTA, RECUPERACION, medicionesRec, altoListas, filaHallazgo, filasTraductor, altoMeta, altoMotivo, base, filasEscucha, filasPlan, filasTiempo, lineas, type Item } from "./modelo";
+import { C, FONT, FILAS_REGISTRO_SUENO, filaSeg, HALLAZGOS, PALETA_TORTA, RECUPERACION, medicionesRec, altoListas, filaHallazgo, filasTraductor, altoMeta, altoMotivo, base, filasEscucha, filasPlan, filasTiempo, lineas, type Item } from "./modelo";
 
 // Dibujo de cada elemento en sus coordenadas base (sin escalar).
 
@@ -1109,6 +1109,178 @@ function RutinaSueno({ it }: { it: Item }) {
   );
 }
 
+// ---------- Seguimiento genérico: notas del 1 al 10 en el tiempo ----------
+function Seguimiento({ it }: { it: Item }) {
+  const { w, h } = base(it);
+  const filas: { n: string; q: string }[] = (it.d.filas || []).slice(0, 5);
+  const meds: { etiqueta: string; notas: (number | null)[] }[] = (it.d.mediciones || []).slice(0, 4);
+  const mala = it.d.alta === "mala";
+  const x0 = 28, xc = 330, colW = Math.min(110, (w - xc - 28 - (meds.length > 1 ? 90 : 0)) / Math.max(1, meds.length));
+  const xCambio = xc + colW * meds.length + 16;
+  const fila = filaSeg, y0 = 190;
+  const val = (raw: unknown) => (raw === null || raw === undefined || raw === "" || Number.isNaN(Number(raw)) ? null : Math.max(1, Math.min(10, Number(raw))));
+  const tono = (v: number) => {
+    const bueno = mala ? v <= 3 : v >= 7;
+    const malo = mala ? v >= 7 : v <= 3;
+    return bueno ? C.go : malo ? C.rojo : "#D9962B";
+  };
+  const preg = lineas(it.d.pregunta || "", 60).slice(0, 2);
+  const yLeyenda = y0 + filas.length * fila + 2;
+  return (
+    <Tarjeta w={w} h={h} titulo={it.d.titulo}>
+      {preg.map((l, k) => (
+        <T key={k} x={x0} y={94 + k * 24} s={19} c={C.ink2}>{l}</T>
+      ))}
+      {meds.map((m, j) => (
+        <T key={j} x={xc + colW * j + colW / 2} y={y0 - 34} s={17} w={700} a="middle" c={C.ink2}>{(m.etiqueta || "").slice(0, 10)}</T>
+      ))}
+      {meds.length > 1 && meds.slice(1).some((m) => m.notas?.some((v) => val(v) !== null)) && <T x={xCambio + 36} y={y0 - 34} s={17} w={700} a="middle" c={C.ink2}>Cambio</T>}
+      {filas.map((f, i) => {
+        const y = y0 + i * fila;
+        const q = lineas(f.q || "", 26).slice(0, 2);
+        const primera = val(meds[0]?.notas?.[i]);
+        const conDato = meds.filter((m) => val(m.notas?.[i]) !== null);
+        const ultima = conDato.length > 1 ? val(conDato[conDato.length - 1].notas?.[i]) : null;
+        const dif = primera !== null && ultima !== null ? ultima - primera : null;
+        const mejora = dif !== null && (mala ? dif < 0 : dif > 0);
+        const empeora = dif !== null && (mala ? dif > 0 : dif < 0);
+        return (
+          <g key={i}>
+            <rect x={16} y={y - 14} width={w - 32} height={fila - 12} rx={14} fill={i % 2 ? "#fff" : C.soft} />
+            <T x={x0} y={y + 18} s={22} w={700}>{lineas(f.n, 22)[0]}</T>
+            {q.map((l, k) => (
+              <T key={k} x={x0} y={y + 44 + k * 21} s={16} c={C.ink2}>{l}</T>
+            ))}
+            {meds.map((m, j) => {
+              const v = val(m.notas?.[i]);
+              const cx = xc + colW * j + colW / 2;
+              return v === null ? (
+                <circle key={j} cx={cx} cy={y + 32} r={27} fill="#fff" stroke={C.rule} strokeWidth={2} strokeDasharray="5 5" />
+              ) : (
+                <g key={j}>
+                  <circle cx={cx} cy={y + 32} r={29} fill={tono(v)} />
+                  <T x={cx} y={y + 42} s={27} w={700} a="middle" c="#fff">{v}</T>
+                </g>
+              );
+            })}
+            {meds.length > 1 && dif !== null && (
+              <T x={xCambio + 36} y={y + 42} s={25} w={700} a="middle" c={mejora ? C.go : empeora ? C.rojo : C.ink2}>{dif > 0 ? `+${dif}` : `${dif}`}</T>
+            )}
+          </g>
+        );
+      })}
+      <g>
+        {(mala ? [["1 a 3", C.go], ["4 a 6", "#D9962B"], ["7 a 10", C.rojo]] : [["1 a 3", C.rojo], ["4 a 6", "#D9962B"], ["7 a 10", C.go]]).map(([t, c], k) => (
+          <g key={k}>
+            <circle cx={x0 + 10 + k * 130} cy={yLeyenda} r={9} fill={c} />
+            <T x={x0 + 26 + k * 130} y={yLeyenda + 6} s={16} c={C.ink2}>{t}</T>
+          </g>
+        ))}
+      </g>
+      {lineas(it.d.frase || "", 62).slice(0, 2).map((l, k) => (
+        <T key={k} x={x0} y={h - 66 + k * 26} s={19} w={600} c={C.go}>{l}</T>
+      ))}
+      {it.d.fuente && <T x={x0} y={h - 14} s={14} c={C.ink2} i>{it.d.fuente}</T>}
+    </Tarjeta>
+  );
+}
+
+// ---------- Lo que esperas ----------
+function Expectativas({ it }: { it: Item }) {
+  const { w, h } = base(it);
+  const d = it.d;
+  const colW = (w - 28 * 2 - 24) / 2;
+  const x2 = 28 + colW + 24;
+  const top = 96;
+  const alto = 300;
+  const espera = lineas(d.espera || "", 24).slice(0, 4);
+  const tiempo = lineas(d.tiempo || "", 26).slice(0, 2);
+  const probable = lineas(d.probable || "", 24).slice(0, 7);
+  const conf = d.confianza === null || d.confianza === undefined || d.confianza === "" || Number.isNaN(Number(d.confianza)) ? null : Math.max(1, Math.min(10, Number(d.confianza)));
+  const yC = top + alto + 70;
+  const yR = yC + 130;
+  const fila = (y: number, etiqueta: string, texto: string, color: string) => (
+    <g>
+      <rect x={28} y={y} width={w - 56} height={92} rx={14} fill={C.soft} />
+      <T x={48} y={y + 34} s={18} w={700} c={color}>{etiqueta}</T>
+      {lineas(texto || "", 52).slice(0, 2).map((l, k) => (
+        <T key={k} x={48} y={y + 64 + k * 26} s={21}>{l}</T>
+      ))}
+    </g>
+  );
+  return (
+    <Tarjeta w={w} h={h} titulo={d.titulo}>
+      <rect x={28} y={top} width={colW} height={alto} rx={16} fill={C.hl} />
+      <T x={48} y={top + 38} s={19} w={700}>Lo que esperas</T>
+      {espera.map((l, k) => (
+        <T key={k} x={48} y={top + 80 + k * 30} s={23} i>{l}</T>
+      ))}
+      {tiempo.map((l, k) => (
+        <T key={k} x={48} y={top + alto - 46 + k * 24} s={18} c={C.ink2}>{(k === 0 ? "Cuándo: " : "") + l}</T>
+      ))}
+      <rect x={x2} y={top} width={colW} height={alto} rx={16} fill="#E3F0EA" />
+      <T x={x2 + 20} y={top + 38} s={19} w={700} c={C.go}>Lo más probable</T>
+      {probable.map((l, k) => (
+        <T key={k} x={x2 + 20} y={top + 78 + k * 28} s={20}>{l}</T>
+      ))}
+      <T x={28} y={yC} s={19} c={C.ink2}>Del 1 al 10, ¿cuánto crees que vas a mejorar?</T>
+      {Array.from({ length: 10 }, (_, k) => {
+        const n = k + 1;
+        const cw = (w - 56) / 10;
+        const on = conf !== null && n <= conf;
+        return (
+          <g key={k}>
+            <rect x={28 + k * cw + 3} y={yC + 18} width={cw - 6} height={52} rx={10} fill={on ? C.go : "#fff"} stroke={on ? C.go : C.rule} strokeWidth={2} />
+            <T x={28 + k * cw + cw / 2} y={yC + 52} s={20} w={700} a="middle" c={on ? "#fff" : C.ink2}>{n}</T>
+          </g>
+        );
+      })}
+      {fila(yR, "Lo que harás tú", d.tu, C.go)}
+      {fila(yR + 108, "Lo que haré yo", d.yo, C.ink)}
+      {lineas(d.frase || "", 62).slice(0, 2).map((l, k) => (
+        <T key={k} x={28} y={h - 52 + k * 26} s={19} w={600} c={C.go}>{l}</T>
+      ))}
+    </Tarjeta>
+  );
+}
+
+// ---------- Lo que te importa ----------
+function Valores({ it }: { it: Item }) {
+  const { w, h } = base(it);
+  const d = it.d;
+  const importa: string[] = (d.importa || []).slice(0, 4);
+  const deje: string[] = (d.deje || []).slice(0, 4);
+  const paso = lineas(d.paso || "", 40).slice(0, 3);
+  let y = 100;
+  const out: ReactNode[] = [];
+  out.push(<T key="t1" x={28} y={y} s={20} w={700}>Lo que más te importa</T>);
+  y += 20;
+  importa.forEach((t, k) => {
+    out.push(<rect key={"ri" + k} x={28} y={y} width={w - 56} height={40} rx={10} fill={C.hl} />);
+    out.push(<T key={"ti" + k} x={46} y={y + 28} s={21} w={600}>{lineas(t, 50)[0]}</T>);
+    y += 48;
+  });
+  y += 42;
+  out.push(<T key="t2" x={28} y={y} s={20} w={700} c={C.ink2}>Lo que has dejado de hacer por el dolor</T>);
+  y += 12;
+  deje.forEach((t, k) => {
+    out.push(<T key={"td" + k} x={46} y={y + 28} s={20} c={C.ink2}>{"–  " + lineas(t, 52)[0]}</T>);
+    y += 40;
+  });
+  y += 30;
+  out.push(<rect key="rp" x={28} y={y} width={w - 56} height={50 + paso.length * 34} rx={16} fill="#E3F0EA" />);
+  out.push(<T key="tp" x={48} y={y + 34} s={19} w={700} c={C.go}>Un paso pequeño esta semana, aunque haya algo de dolor</T>);
+  paso.forEach((l, k) => out.push(<T key={"pp" + k} x={48} y={y + 70 + k * 34} s={24} w={700}>{l}</T>));
+  return (
+    <Tarjeta w={w} h={h} titulo={d.titulo}>
+      {out}
+      {lineas(d.frase || "", 58).slice(0, 2).map((l, k) => (
+        <T key={k} x={28} y={h - 46 + k * 26} s={19} w={600} c={C.go}>{l}</T>
+      ))}
+    </Tarjeta>
+  );
+}
+
 export function Elemento({ it }: { it: Item }) {
   switch (it.kind) {
     case "cuerpo": return <Cuerpo it={it} />;
@@ -1142,5 +1314,8 @@ export function Elemento({ it }: { it: Item }) {
     case "recuperacion": return <Recuperacion it={it} />;
     case "plandescanso": return <PlanDescanso it={it} />;
     case "rutinasueno": return <RutinaSueno it={it} />;
+    case "seguimiento": return <Seguimiento it={it} />;
+    case "expectativas": return <Expectativas it={it} />;
+    case "valores": return <Valores it={it} />;
   }
 }

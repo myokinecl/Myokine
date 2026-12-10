@@ -807,6 +807,71 @@ const LISTA: Figura[] = [
       },
     ],
   },
+  {
+    id: "autoeficacia-pronostico",
+    tipo: "lista",
+    titulo: "Sentirte capaz se asocia a una mejor evolución",
+    bajada: "Lo que encontraron 27 estudios en personas con dolor musculoesquelético crónico.",
+    fuente: "Martinez-Calderon y colaboradores · J Pain 2018",
+    columnas: [
+      {
+        titulo: "Más confianza se asoció a más",
+        puntos: [
+          "Función física",
+          "Actividad física",
+          "Situación laboral",
+          "Estado de salud",
+        ],
+      },
+      {
+        titulo: "Y a menos",
+        tono: "gris",
+        puntos: [
+          "Intensidad del dolor",
+          "Discapacidad",
+          "Síntomas depresivos",
+          "Cansancio",
+        ],
+      },
+    ],
+  },
+  {
+    id: "expectativas-cifras",
+    tipo: "cifras",
+    titulo: "Lo que esperas también pesa",
+    bajada: "Dos estudios sobre las expectativas de las personas que consultan.",
+    fuente: "Mondloch, Cole y Frank · CMAJ 2001 · Subialka y colaboradores · MSKSP 2022",
+    items: [
+      { valor: "15 de 16", texto: "estudios de calidad moderada encontraron que esperar mejorar se asociaba a mejores resultados" },
+      { valor: "25", texto: "personas entrevistadas antes de kinesiología querían entender qué les pasa, cómo mejorar y cuánto va a durar" },
+    ],
+  },
+  {
+    id: "act-resultados",
+    tipo: "lista",
+    titulo: "Terapia de aceptación y compromiso en dolor crónico",
+    bajada: "Comparada con no hacer nada distinto o con el tratamiento habitual, en 11 ensayos.",
+    fuente: "Hughes y colaboradores · Clin J Pain 2017",
+    columnas: [
+      {
+        titulo: "Mejoró",
+        puntos: [
+          "Aceptación del dolor y flexibilidad (efecto mediano a grande)",
+          "Función en el día a día (efecto pequeño a mediano)",
+          "Ansiedad y ánimo (efecto pequeño a mediano)",
+        ],
+      },
+      {
+        titulo: "No cambió de forma clara",
+        tono: "gris",
+        puntos: [
+          "La intensidad del dolor",
+          "La calidad de vida",
+          "Los efectos fueron menores en el seguimiento",
+        ],
+      },
+    ],
+  },
 ];
 
 export const FIGURAS: Record<string, Figura> = Object.fromEntries(LISTA.map((f) => [f.id, f]));

@@ -32,7 +32,10 @@ export type Kind =
   | "traductor"
   | "recuperacion"
   | "plandescanso"
-  | "rutinasueno";
+  | "rutinasueno"
+  | "seguimiento"
+  | "expectativas"
+  | "valores";
 
 export interface Item {
   id: string;
@@ -241,6 +244,71 @@ export const PASOS_SUENO = [
 ];
 export const FILAS_REGISTRO_SUENO = ["Me dormí sin dar tantas vueltas", "Amanecí más descansado"];
 
+/** Presets del seguimiento con notas del 1 al 10 en el tiempo. */
+export interface FilaSeg { n: string; q: string }
+export const SEGUIMIENTOS: Record<string, { titulo: string; pregunta: string; filas: FilaSeg[]; alta: "buena" | "mala"; frase: string; fuente: string }> = {
+  influye: {
+    titulo: "Lo que influye hoy en tu dolor",
+    pregunta: "Del 1 al 10, ¿cuánto pesa hoy en tu dolor?",
+    filas: [
+      { n: "Dormir mal", q: "Cuánto te cuesta dormir o descansar" },
+      { n: "Estrés", q: "Preocupaciones, trabajo, presión" },
+      { n: "Miedo a moverme", q: "Evitar movimientos por miedo a dañarte" },
+      { n: "Lo que creo que tengo", q: "Pensar que hay algo dañado" },
+      { n: "Ánimo", q: "Sentirte decaído o sin ganas" },
+    ],
+    alta: "mala",
+    frase: "Todo esto cambia cómo funciona tu sistema nervioso. Y todo esto se puede trabajar.",
+    fuente: "Basado en Fitzcharles y colaboradores, 2021",
+  },
+  confianza: {
+    titulo: "¿Qué tan capaz te sientes?",
+    pregunta: "Del 1 al 10, ¿qué tan capaz te sientes de hacerlo, aunque haya algo de dolor?",
+    filas: [
+      { n: "Agacharme", q: "Recoger algo del suelo" },
+      { n: "Caminar", q: "30 minutos seguidos" },
+      { n: "Trabajar", q: "Mi jornada completa" },
+      { n: "Entrenar", q: "Volver a mi rutina" },
+    ],
+    alta: "buena",
+    frase: "La confianza crece haciendo: cada logro pequeño cuenta.",
+    fuente: "Basado en Bandura, 1977, y Martinez-Calderon y colaboradores, 2018",
+  },
+  vivir: {
+    titulo: "¿Cuánto estás viviendo lo que te importa?",
+    pregunta: "Del 1 al 10, ¿cuánto espacio le das hoy?",
+    filas: [
+      { n: "Familia y pareja", q: "Tiempo y planes con ellos" },
+      { n: "Trabajo o estudio", q: "Hacerlo como quieres" },
+      { n: "Moverme", q: "Entrenar, caminar, jugar" },
+      { n: "Amigos y tiempo libre", q: "Salir, compartir, disfrutar" },
+    ],
+    alta: "buena",
+    frase: "No hace falta esperar a que el dolor se vaya para volver a lo que te importa.",
+    fuente: "Basado en Hughes y colaboradores, 2017",
+  },
+};
+export const datosSeguimiento = (preset?: string) => {
+  const p = SEGUIMIENTOS[preset || "influye"] || SEGUIMIENTOS.influye;
+  return {
+    titulo: p.titulo,
+    pregunta: p.pregunta,
+    filas: p.filas.map((f) => ({ ...f })),
+    alta: p.alta,
+    frase: p.frase,
+    fuente: p.fuente,
+    mediciones: [
+      { etiqueta: "Hoy", notas: p.filas.map(() => null) },
+      { etiqueta: "Semana 4", notas: p.filas.map(() => null) },
+      { etiqueta: "Semana 8", notas: p.filas.map(() => null) },
+    ],
+  };
+};
+export const filaSeg = 104;
+export const altoSeguimiento = (d: any) => 190 + Math.min(5, (d.filas || []).length) * filaSeg + 40 + 100;
+
+export const COSAS_IMPORTAN = ["Jugar con mis hijos", "Volver a trotar", "Trabajar sin estar pendiente del dolor", "Juntarme con amigos", "Viajar", "Hacer las cosas de la casa"];
+
 /** Compatibilidad con pizarras guardadas antes del seguimiento. */
 export const medicionesRec = (d: any): { etiqueta: string; notas: (number | null)[] }[] =>
   Array.isArray(d.mediciones) && d.mediciones.length ? d.mediciones : [{ etiqueta: "Hoy", notas: Array.isArray(d.notas) ? d.notas : [null, null, null, null] }];
@@ -416,6 +484,27 @@ export function datosIniciales(kind: Kind, preset?: string): any {
         senales: [SENALES_DESCANSO[0], SENALES_DESCANSO[1]],
         revisar: "En 2 semanas, volvemos a poner nota",
       };
+    case "seguimiento":
+      return datosSeguimiento(preset);
+    case "expectativas":
+      return {
+        titulo: "Lo que esperas",
+        espera: "Que se me quite el dolor",
+        tiempo: "En un par de semanas",
+        confianza: null,
+        probable: "Mejorar de a poco, con días mejores y peores. El dolor baja a medida que vuelves a hacer cosas.",
+        tu: "Moverme cada día y hacer los ejercicios",
+        yo: "Explicarte qué pasa y ajustar el plan contigo",
+        frase: "Lo que esperas también cuenta. Por eso lo conversamos.",
+      };
+    case "valores":
+      return {
+        titulo: "Lo que te importa",
+        importa: [COSAS_IMPORTAN[0], COSAS_IMPORTAN[1]],
+        deje: ["Salir a trotar", "Jugar a la pelota en la plaza"],
+        paso: "Jugar 10 minutos en la plaza el sábado",
+        frase: "El dolor puede venir contigo. Lo que te importa marca el camino.",
+      };
     case "metafora":
       return { tipo: preset || "alarma" };
     case "escucha":
@@ -490,6 +579,12 @@ export function base(it: Item): { w: number; h: number } {
       return { w: 720, h: 96 + 44 * 3 + 44 + 32 + Math.min(3, (it.d.probar || []).length) * 44 + Math.min(3, (it.d.senales || []).length) * 44 + 120 };
     case "prediccion":
       return { w: 720, h: 560 };
+    case "seguimiento":
+      return { w: 760, h: altoSeguimiento(it.d) };
+    case "expectativas":
+      return { w: 760, h: 880 };
+    case "valores":
+      return { w: 720, h: 254 + Math.min(4, (it.d.importa || []).length) * 48 + Math.min(4, (it.d.deje || []).length) * 40 + 34 * Math.min(3, lineas(it.d.paso || "", 40).length) + 110 };
     case "hallazgos":
       {
       const z = HALLAZGOS[it.d.zona] || HALLAZGOS.lumbar;
@@ -553,6 +648,16 @@ export const CATALOGO: { grupo: string; items: Entrada[] }[] = [
       { kind: "hallazgos", preset: "hombro", nombre: "Personas sin dolor: hombro", ayuda: "Manguito rotador según la edad" },
       { kind: "hallazgos", preset: "rodilla", nombre: "Personas sin dolor: rodilla", ayuda: "Cartílago y menisco según la edad" },
       { kind: "traductor", nombre: "Traductor del informe", ayuda: "Palabras que asustan, en simple" },
+    ],
+  },
+  {
+    grupo: "Confianza y aceptación",
+    items: [
+      { kind: "seguimiento", preset: "influye", nombre: "Lo que influye hoy en tu dolor", ayuda: "Sueño, estrés, miedo, creencias y ánimo, y cómo cambian" },
+      { kind: "seguimiento", preset: "confianza", nombre: "¿Qué tan capaz te sientes?", ayuda: "Confianza para hacer cosas, y cómo crece" },
+      { kind: "expectativas", nombre: "Lo que esperas", ayuda: "Qué espera, qué es más probable y quién hace qué" },
+      { kind: "valores", nombre: "Lo que te importa", ayuda: "Lo que dejó de hacer y un paso pequeño" },
+      { kind: "seguimiento", preset: "vivir", nombre: "¿Cuánto estás viviendo lo que te importa?", ayuda: "Nota por área de la vida, y cómo cambia" },
     ],
   },
   {
@@ -646,6 +751,42 @@ export interface Plantilla {
 }
 
 export const PLANTILLAS: Plantilla[] = [
+  {
+    nombre: "Por qué sigue doliendo",
+    ayuda: "Lo que influye hoy en el dolor, la alarma sensible y qué vamos a trabajar (2 hojas)",
+    formato: "vertical",
+    items: [
+      { kind: "titulo", x: 60, y: 46, s: 0.85, d: { texto: "Por qué sigue doliendo" } },
+      { kind: "seguimiento", preset: "influye", x: 52, y: 180, s: 1.28 },
+    ],
+    mas: [[
+      { kind: "metafora", preset: "alarma", x: 60, y: 50, s: 1.5 },
+      { kind: "plan", x: 60, y: 750, s: 1.5, d: { titulo: "Lo que vamos a trabajar", items: ["Moverte y entrenar de a poco", "Entender qué te pasa", "Dormir mejor y bajar el estrés", "Volver a lo que te importa"] } },
+    ]],
+  },
+  {
+    nombre: "Confianza y expectativas",
+    ayuda: "Qué esperas, qué es más probable y cómo crece tu confianza (2 hojas)",
+    formato: "vertical",
+    items: [
+      { kind: "expectativas", x: 52, y: 60, s: 1.28 },
+    ],
+    mas: [[
+      { kind: "seguimiento", preset: "confianza", x: 52, y: 60, s: 1.28 },
+    ]],
+  },
+  {
+    nombre: "Volver a lo que importa",
+    ayuda: "Lo que te importa, un paso pequeño y cómo cambia con el tiempo (2 hojas)",
+    formato: "vertical",
+    items: [
+      { kind: "valores", x: 60, y: 60, s: 1.33 },
+      { kind: "nota", x: 60, y: 980, s: 1.3, d: { texto: "Cada semana revisamos cómo fue y elegimos el siguiente paso." } },
+    ],
+    mas: [[
+      { kind: "seguimiento", preset: "vivir", x: 52, y: 60, s: 1.28 },
+    ]],
+  },
   {
     nombre: "La cabeza que no para de noche",
     ayuda: "Rutina antes de dormir y registro de 2 semanas (1 hoja)",
@@ -782,6 +923,14 @@ export interface Tema {
 
 export const TEMAS: Tema[] = [
   {
+    id: "confianza",
+    miniatura: "Lo que influye hoy en tu dolor",
+    nombre: "Confianza y aceptación",
+    ayuda: "Lo que influye en el dolor, lo que esperas, tu confianza y lo que te importa",
+    plantillas: ["Por qué sigue doliendo", "Confianza y expectativas", "Volver a lo que importa"],
+    items: ["Lo que influye hoy en tu dolor", "Lo que esperas", "¿Qué tan capaz te sientes?", "Lo que te importa", "¿Cuánto estás viviendo lo que te importa?", "Una alarma más sensible"],
+  },
+  {
     id: "descanso",
     miniatura: "¿Cómo te recuperas del día?",
     nombre: "Estrés y descanso",
@@ -802,8 +951,8 @@ export const TEMAS: Tema[] = [
     miniatura: "Una alarma más sensible",
     nombre: "Dolor persistente",
     ayuda: "Alarma sensible, qué suma peligro y cómo avanzar",
-    plantillas: ["Dolor persistente"],
-    items: ["Una alarma más sensible", "DIMs y SIMs", "Lo que influye en tu dolor", "Ni evitar ni aguantar", "El margen de protección", "La mejora no es lineal", "Lo que me contaste"],
+    plantillas: ["Por qué sigue doliendo", "Dolor persistente"],
+    items: ["Lo que influye hoy en tu dolor", "Una alarma más sensible", "DIMs y SIMs", "Lo que influye en tu dolor", "Ni evitar ni aguantar", "El margen de protección", "La mejora no es lineal", "Lo que me contaste"],
   },
   {
     id: "hombro",
