@@ -5,6 +5,10 @@ on:
     branches: [rediseno]
   workflow_dispatch:
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   preview:
     runs-on: ubuntu-latest
@@ -12,10 +16,14 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
           cache: npm
       - run: npm ci
+      - name: Revisar tipos, enlaces, figuras y páginas para compartir
+        run: npm run verificar
       - run: npm run build
+        env:
+          VITE_BORRADORES: "1"
       - uses: FirebaseExtended/action-hosting-deploy@v0
         id: deploy
         with:

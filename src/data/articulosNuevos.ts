@@ -1041,7 +1041,7 @@ La evidencia sobre factores de riesgo de rotura es de certeza baja: viene sobre 
     slug: 'hombro-rodilla-imagen-personas-sin-dolor',
     title: 'Hombro y rodilla: lo que muestra la imagen en personas sin dolor',
     subtitle: 'Lo que pasa en la columna también pasa en el hombro y la rodilla. Cinco estudios que me ayudan a explicar un informe de resonancia o ecografía sin asustar a nadie.',
-    categoryType: 'tematica',
+    categoryType: 'paciente',
     categoryValue: 'evidencia-dolor',
     categoryLabel: '¿Qué dice la evidencia sobre mi dolor?',
     audience: 'ambos',

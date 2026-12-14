@@ -2,7 +2,7 @@ import { Buscador } from "./components/Buscador";
 import { IconoTema } from "./components/IconoTema";
 import { TEMAS_JOURNAL } from "./data/temas";
 import { PARA_HOY } from "./data/paraHoy";
-import { useState, useEffect, useMemo, useRef, FormEvent, MouseEvent } from "react";
+import { useState, useEffect, useMemo, useRef, lazy, Suspense, FormEvent, MouseEvent } from "react";
 import {
   BookOpen,
   Heart,
@@ -30,11 +30,12 @@ import { STATIC_ARTICLES, CATEGORIES, Article, BORRADORES } from "./data";
 import { INFOGRAFIAS, Infografia } from "./data/infografias";
 import { InfografiaCompartir, descargarPdfInfografia, linkInfografia } from "./components/InfografiaCompartir";
 import { CLINICAL_QUESTIONS, ClinicalQuestion } from "./questions";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, MotionConfig, motion } from "motion/react";
 import { MarkdownRenderer } from "./components/MarkdownRenderer";
 import { ContactBlock, ServicesSection, WhatsAppShareButton, SITE_URL } from "./components/Contacto";
 import { ComoTrabajo } from "./components/ComoTrabajo";
-import { Pizarra } from "./components/Pizarra";
+import { miniatura, imagenWeb } from "./data/infografiasImagenes";
+const Pizarra = lazy(() => import("./components/Pizarra").then((m) => ({ default: m.Pizarra })));
 import { ARTICULOS_OCULTOS } from "./data/revision";
 import exercisePolypillImg from "./assets/images/exercise_polypill_1781741842587.jpg";
 
@@ -78,7 +79,9 @@ const SORTED_ARTICLES: Article[] = STATIC_ARTICLES.filter((a) => !ARTICULOS_OCUL
   .sort((a, b) => parseSpanishDate(b.date) - parseSpanishDate(a.date));
 
 // Borradores: no salen en el journal, solo en #/borradores (para revisión de Lukas).
-const ARTICULOS_BORRADOR: Article[] = BORRADORES.filter((a) => a.borrador).map((a) => ({
+// Solo existen en desarrollo y en la vista previa (VITE_BORRADORES=1); nunca en myokine.web.app.
+const VER_BORRADORES = import.meta.env.DEV || import.meta.env.VITE_BORRADORES === "1";
+const ARTICULOS_BORRADOR: Article[] = !VER_BORRADORES ? [] : BORRADORES.filter((a) => a.borrador).map((a) => ({
   ...a,
   readingTime: minutosLectura(a.content),
 }));
@@ -89,8 +92,16 @@ const TOPIC_CHIPS = [
   ...CATEGORIES.paciente,
 ].filter((cat) => SORTED_ARTICLES.some((a) => a.categoryValue === cat.value));
 
+/** "04 de Agosto, 2026" → "4 de agosto de 2026" */
+function fechaLegible(f: string) {
+  const m = f.match(/^0?(\d{1,2}) de (\p{L}+),? (\d{4})$/u);
+  return m ? `${m[1]} de ${m[2].toLowerCase()} de ${m[3]}` : f;
+}
+
 export default function App() {
   const articles = SORTED_ARTICLES;
+  const navegoDentro = useRef(false);
+  const scrollPorRuta = useRef<Record<string, number>>({});
 
   // Navigation & Hash routing state
   const [activeTab, setActiveTab] = useState<TabType>("journal");
@@ -223,7 +234,7 @@ export default function App() {
         return;
       }
 
-      if (clean === "borradores") {
+      if (clean === "borradores" && VER_BORRADORES) {
         setActiveTab("borradores");
         setSelectedArticle(null);
         setSelectedInfografia(null);
@@ -257,8 +268,29 @@ export default function App() {
     };
 
     syncFromHash();
-    window.addEventListener("hashchange", syncFromHash);
-    return () => window.removeEventListener("hashchange", syncFromHash);
+    // Recordar dónde estaba la persona en cada lista, para volver al mismo punto con "atrás".
+    let ultimoRegistro = 0;
+    const alScroll = () => {
+      const h = window.location.hash || "#/";
+      if (h.startsWith("#/articulo/") || h.startsWith("#/infografias/")) return;
+      const ahora = Date.now();
+      if (ahora - ultimoRegistro < 120) return;
+      ultimoRegistro = ahora;
+      scrollPorRuta.current[h] = window.scrollY;
+    };
+    const alCambiar = () => {
+      navegoDentro.current = true;
+      syncFromHash();
+      const ahora = window.location.hash || "#/";
+      const y = scrollPorRuta.current[ahora];
+      if (y && !ahora.startsWith("#/articulo/")) window.setTimeout(() => window.scrollTo({ top: y }), 80);
+    };
+    window.addEventListener("hashchange", alCambiar);
+    window.addEventListener("scroll", alScroll, { passive: true });
+    return () => {
+      window.removeEventListener("hashchange", alCambiar);
+      window.removeEventListener("scroll", alScroll);
+    };
   }, [articles]);
 
   const navigateToTab = (tab: TabType) => {
@@ -288,7 +320,12 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
+  // Volver: si la persona llegó navegando dentro de la app, vuelve a donde estaba (tema, lista, búsqueda).
   const closeArticle = () => {
+    if (navegoDentro.current && window.history.length > 1) {
+      window.history.back();
+      return;
+    }
     setSelectedArticle(null);
     window.location.hash = "#/";
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -300,12 +337,62 @@ export default function App() {
   };
 
   const closeInfografiaModal = () => {
+    if (navegoDentro.current && window.history.length > 1) {
+      window.history.back();
+      return;
+    }
     setSelectedInfografia(null);
     window.location.hash = "#/infografias";
   };
 
+  // Ventana de infografía: Escape cierra y el foco entra a la ventana.
+  const cerrarInfografiaRef = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    if (!selectedInfografia) return;
+    const t = window.setTimeout(() => cerrarInfografiaRef.current?.focus(), 50);
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") closeInfografiaModal();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => {
+      window.clearTimeout(t);
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [selectedInfografia]);
+
+  // Título de la pestaña y descripción según la página (se ven en el navegador, el historial y al guardar).
+  useEffect(() => {
+    const base = "MyoKine";
+    const tema = grupo && grupo !== "todos" ? TEMAS_JOURNAL.find((t) => t.id === grupo)?.nombre : null;
+    const titulo = selectedArticle
+      ? `${selectedArticle.title} · ${base}`
+      : selectedInfografia
+        ? `${selectedInfografia.title} · Infografía ${base}`
+        : activeTab === "infografias"
+          ? `Infografías para pacientes · ${base}`
+          : activeTab === "pizarra"
+            ? `Pizarra de consulta · ${base}`
+            : activeTab === "sobre-mi"
+              ? `Sobre mí · ${base}`
+              : tema
+                ? `${tema} · ${base}`
+                : grupo === "todos"
+                  ? `Todos los artículos · ${base}`
+                  : `${base} — Dolor, fuerza y deporte explicados con evidencia`;
+    document.title = titulo;
+    const desc = selectedArticle?.summary || selectedInfografia?.description;
+    const meta = document.querySelector('meta[name="description"]');
+    if (meta) {
+      if (!meta.getAttribute("data-original")) meta.setAttribute("data-original", meta.getAttribute("content") || "");
+      meta.setAttribute("content", desc || meta.getAttribute("data-original") || "");
+    }
+  }, [selectedArticle, selectedInfografia, activeTab, grupo]);
+
+  // Links para compartir: rutas sin "#" (Instagram y WhatsApp las respetan) que muestran su propia vista previa.
   const getShareUrl = (hashPath: string) => {
-    return `${window.location.origin}${window.location.pathname}${hashPath}`;
+    if (hashPath.startsWith("#/articulo/")) return `${SITE_URL}/articulo/${hashPath.slice("#/articulo/".length)}`;
+    if (hashPath.startsWith("#/infografias/")) return `${SITE_URL}/i/${hashPath.slice("#/infografias/".length)}`;
+    return `${SITE_URL}/${hashPath}`;
   };
 
   const copyShareLink = (hashPath: string, keyId: string, e?: MouseEvent) => {
@@ -798,6 +885,7 @@ Lee el artículo completo en MyoKine (@myokinecl)
   };
 
   return (
+    <MotionConfig reducedMotion="user">
     <div className="min-h-screen bg-white text-[#1D2433] font-sans flex flex-col">
       <AvisoActualizacion />
       {/* Compact Header (Max 64px height on mobile) */}
@@ -850,7 +938,7 @@ Lee el artículo completo en MyoKine (@myokinecl)
               onClick={() => navigateToTab("biblioteca")}
               aria-label="Biblioteca guardada"
               title="Biblioteca"
-              className={`p-2 rounded-lg transition-colors cursor-pointer ${
+              className={`w-11 h-11 inline-flex items-center justify-center rounded-lg transition-colors cursor-pointer ${
                 activeTab === "biblioteca"
                   ? "text-[#0F5C4D] bg-[#0F5C4D]/10"
                   : "text-[#1D2433]/70 hover:text-[#0F5C4D] hover:bg-[#1D2433]/5"
@@ -867,7 +955,8 @@ Lee el artículo completo en MyoKine (@myokinecl)
               type="button"
               onClick={() => setMobileMenuOpen((prev) => !prev)}
               aria-label={mobileMenuOpen ? "Cerrar menú" : "Abrir menú"}
-              className="md:hidden p-2 rounded-lg text-[#1D2433]/80 hover:bg-[#1D2433]/5 transition-colors cursor-pointer"
+              aria-expanded={mobileMenuOpen}
+              className="md:hidden w-11 h-11 inline-flex items-center justify-center rounded-lg text-[#1D2433]/80 hover:bg-[#1D2433]/5 transition-colors cursor-pointer"
             >
               {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
@@ -891,7 +980,7 @@ Lee el artículo completo en MyoKine (@myokinecl)
                   key={item.id}
                   type="button"
                   onClick={() => navigateToTab(item.id)}
-                  className={`text-sm font-semibold py-1.5 px-2 rounded transition-colors whitespace-nowrap ${
+                  className={`text-[15px] font-semibold min-h-[44px] px-2 rounded transition-colors whitespace-nowrap ${
                     isActive
                       ? "text-[#0F5C4D] bg-[#0F5C4D]/10"
                       : "text-[#1D2433]/70 hover:text-[#1D2433]"
@@ -910,17 +999,17 @@ Lee el artículo completo en MyoKine (@myokinecl)
         {/* ARTICLE DETAIL VIEW */}
         {selectedArticle && (
           <article
-            className="max-w-3xl mx-auto bg-white border border-[#1D2433]/10 rounded-2xl p-6 sm:p-12 lg:p-14 shadow-sm"
+            className="max-w-3xl mx-auto bg-white sm:border sm:border-[#1D2433]/10 sm:rounded-2xl px-1 sm:p-12 lg:p-14 sm:shadow-sm"
             id="article-view-workspace"
           >
             {/* Back button */}
             <button
               type="button"
               onClick={closeArticle}
-              className="group mb-8 inline-flex items-center gap-2 text-sm font-bold text-[#1D2433]/55 hover:text-[#0F5C4D] transition-colors py-1 cursor-pointer"
+              className="group mb-8 inline-flex items-center gap-2 text-sm font-bold text-[#5A6170] hover:text-[#0F5C4D] transition-colors py-1 cursor-pointer"
             >
               <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
-              <span>Volver al Journal</span>
+              <span>Volver</span>
             </button>
 
             {selectedArticle.borrador && (
@@ -940,8 +1029,8 @@ Lee el artículo completo en MyoKine (@myokinecl)
             <div className="flex flex-wrap items-center gap-2.5 text-sm font-semibold text-[#0F5C4D] mb-4">
               <span>{selectedArticle.categoryLabel}</span>
               <span className="text-[#1D2433]/30">·</span>
-              <span className="font-mono text-[#1D2433]/55 tabular-nums">
-                {selectedArticle.date}
+              <span className="text-[#5A6170] font-medium">
+                {fechaLegible(selectedArticle.date)}
               </span>
             </div>
 
@@ -961,11 +1050,11 @@ Lee el artículo completo en MyoKine (@myokinecl)
             </div>
 
             {/* Byline & Actions */}
-            <div className="flex flex-wrap items-center justify-between gap-4 py-4 border-y border-[#1D2433]/10 text-sm text-[#1D2433]/60 font-semibold mb-10">
+            <div className="flex flex-wrap items-center justify-between gap-4 py-4 border-y border-[#1D2433]/10 text-sm text-[#5A6170] font-semibold mb-10">
               <div className="flex items-center gap-3">
                 <span>Por Lukas · MyoKine</span>
                 <span>·</span>
-                <span className="font-mono tabular-nums">
+                <span className="tabular-nums">
                   {selectedArticle.readingTime} min
                 </span>
               </div>
@@ -1093,7 +1182,7 @@ Lee el artículo completo en MyoKine (@myokinecl)
                         className="text-left rounded-xl overflow-hidden border border-[#1D2433]/10 bg-white hover:border-[#0F5C4D] transition-colors cursor-pointer"
                       >
                         <div className="aspect-[3/4] bg-[#F6F7F8] overflow-hidden">
-                          <img src={inf.image} alt={inf.title} loading="lazy" className="w-full h-full object-cover object-top" />
+                          <img src={miniatura(inf)} alt={inf.title} loading="lazy" decoding="async" width={480} height={640} className="w-full h-full object-cover object-top" />
                         </div>
                         <div className="p-3 text-sm sm:text-sm font-display font-semibold text-[#1D2433] leading-snug">
                           {inf.title}
@@ -1115,7 +1204,7 @@ Lee el artículo completo en MyoKine (@myokinecl)
                 <span className="text-[#0F5C4D] text-sm font-bold mb-2 block">
                   Referencias científicas
                 </span>
-                <p className="text-sm font-serif italic text-[#1D2433]/55 mb-4">
+                <p className="text-sm font-serif italic text-[#5A6170] mb-4">
                   Todo lo mencionado en este artículo está respaldado por las siguientes publicaciones originales.
                 </p>
                 <div className="space-y-3">
@@ -1377,7 +1466,7 @@ Lee el artículo completo en MyoKine (@myokinecl)
                   <h1 className="font-display text-[30px] sm:text-4xl font-bold tracking-[-0.02em] text-[#1D2433]">
                     {grupo === "todos" ? "Todos los artículos" : TEMAS_JOURNAL.find((t) => t.id === grupo)?.nombre}
                   </h1>
-                  <p className="text-sm text-[#1D2433]/55 mt-1 tabular-nums">
+                  <p className="text-sm text-[#5A6170] mt-1 tabular-nums">
                     {filteredCatalogArticles.length}{" "}
                     {filteredCatalogArticles.length === 1 ? "publicación" : "publicaciones"}
                     {audienceFilter === "paciente" && " · Para pacientes"}
@@ -1517,8 +1606,12 @@ Lee el artículo completo en MyoKine (@myokinecl)
                         className="aspect-[3/4] bg-[#F6F7F8] overflow-hidden cursor-pointer border-b border-[#1D2433]/8"
                       >
                         <img
-                          src={item.image}
+                          src={miniatura(item)}
                           alt={item.title}
+                          loading="lazy"
+                          decoding="async"
+                          width={480}
+                          height={640}
                           className="w-full h-full object-cover object-top hover:scale-[1.02] transition-transform duration-300"
                         />
                       </div>
@@ -1584,7 +1677,11 @@ Lee el artículo completo en MyoKine (@myokinecl)
         )}
 
         {/* VIEW 3: ACADEMIA (Fixed 6-question Quiz only) */}
-        {activeTab === "pizarra" && !selectedArticle && <Pizarra />}
+        {activeTab === "pizarra" && !selectedArticle && (
+          <Suspense fallback={<p className="py-24 text-center text-[#5A6170]">Abriendo la Pizarra…</p>}>
+            <Pizarra />
+          </Suspense>
+        )}
 
         {activeTab === "borradores" && !selectedArticle && (
           <section className="max-w-3xl mx-auto">
@@ -1623,13 +1720,13 @@ Lee el artículo completo en MyoKine (@myokinecl)
                 <h1 className="font-display text-xl font-bold text-[#1D2433]">
                   Academia MyoKine
                 </h1>
-                <p className="text-sm text-[#1D2433]/55 font-semibold">
+                <p className="text-sm text-[#5A6170] font-semibold">
                   Quiz clínico · 6 preguntas
                 </p>
               </div>
 
               <div className="flex-1 min-w-[140px] sm:max-w-xs px-2">
-                <div className="flex justify-between items-center text-sm text-[#1D2433]/55 font-bold mb-1">
+                <div className="flex justify-between items-center text-sm text-[#5A6170] font-bold mb-1">
                   <span>Progreso</span>
                   <span className="font-mono tabular-nums">
                     {currentTriviaIndex + 1} / {triviaQuestions.length}
@@ -1678,7 +1775,7 @@ Lee el artículo completo en MyoKine (@myokinecl)
                 <button
                   type="button"
                   onClick={() => setTriviaAudioEnabled(!triviaAudioEnabled)}
-                  className="p-2 rounded-lg border border-[#1D2433]/10 text-[#1D2433]/60 hover:text-[#1D2433] transition-colors cursor-pointer"
+                  className="p-2 rounded-lg border border-[#1D2433]/10 text-[#5A6170] hover:text-[#1D2433] transition-colors cursor-pointer"
                   title={triviaAudioEnabled ? "Silenciar sonido" : "Activar sonido"}
                 >
                   {triviaAudioEnabled ? (
@@ -1797,7 +1894,7 @@ Lee el artículo completo en MyoKine (@myokinecl)
                           <span className="font-bold text-[#0F5C4D]">
                             {q.pilarLabel}
                           </span>
-                          <span className="font-mono text-[#1D2433]/45 tabular-nums">
+                          <span className="font-mono text-[#5A6170] tabular-nums">
                             {currentTriviaIndex + 1} de {triviaQuestions.length}
                           </span>
                         </div>
@@ -1905,7 +2002,7 @@ Lee el artículo completo en MyoKine (@myokinecl)
                                   ? "Correcto."
                                   : `Incorrecto. La respuesta correcta es ${q.correctKey}.`}
                               </h3>
-                              <p className="text-sm text-[#1D2433]/60">
+                              <p className="text-sm text-[#5A6170]">
                                 {q.evidenceLevel}
                               </p>
                             </div>
@@ -1955,7 +2052,7 @@ Lee el artículo completo en MyoKine (@myokinecl)
         {/* VIEW 4: SOBRE MÍ */}
         {activeTab === "sobre-mi" && !selectedArticle && (
           <div
-            className="max-w-3xl mx-auto bg-white border border-[#1D2433]/10 rounded-2xl p-6 sm:p-12 lg:p-14 space-y-10"
+            className="max-w-3xl mx-auto bg-white sm:border sm:border-[#1D2433]/10 sm:rounded-2xl px-1 sm:p-12 lg:p-14 space-y-10"
             id="about-workspace"
           >
             <div className="space-y-2 border-b border-[#1D2433]/10 pb-6">
@@ -1993,7 +2090,7 @@ Lee el artículo completo en MyoKine (@myokinecl)
                       className="w-full h-auto rounded-lg max-h-[460px] object-contain mx-auto"
                     />
                   </div>
-                  <p className="text-sm text-[#1D2433]/60 font-serif italic text-center">
+                  <p className="text-sm text-[#5A6170] font-serif italic text-center">
                     <strong>Figura 1.</strong> “Exercise is the real polypill” (Fiuza-Luces, C. et al., 2013).
                   </p>
                 </div>
@@ -2038,7 +2135,7 @@ Lee el artículo completo en MyoKine (@myokinecl)
                   Artículos guardados en este dispositivo para consultarlos cuando quieras.
                 </p>
               </div>
-              <span className="text-sm text-[#1D2433]/55 tabular-nums">
+              <span className="text-sm text-[#5A6170] tabular-nums">
                 {bookmarkedArticles.length}{" "}
                 {bookmarkedArticles.length === 1 ? "artículo" : "artículos"}
               </span>
@@ -2050,7 +2147,7 @@ Lee el artículo completo en MyoKine (@myokinecl)
                 <h2 className="font-display text-lg text-[#1D2433]/85">
                   Aún no tienes artículos guardados
                 </h2>
-                <p className="text-sm text-[#1D2433]/60">
+                <p className="text-sm text-[#5A6170]">
                   Usa el ícono de marcador en cualquier publicación del Journal para guardarla aquí.
                 </p>
                 <button
@@ -2086,20 +2183,24 @@ Lee el artículo completo en MyoKine (@myokinecl)
               exit={{ scale: 0.96, opacity: 0 }}
               className="bg-white border border-[#1D2433]/15 rounded-2xl max-w-xl w-full p-5 sm:p-6 space-y-4 my-8 shadow-xl"
               onClick={(e) => e.stopPropagation()}
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="infografia-titulo"
             >
               <div className="flex items-start justify-between gap-4">
                 <div>
                   <span className="text-sm font-semibold text-[#0F5C4D] block">
                     {selectedInfografia.topic}
                   </span>
-                  <h2 className="font-display text-xl font-semibold text-[#1D2433] mt-0.5">
+                  <h2 id="infografia-titulo" className="font-display text-xl font-semibold text-[#1D2433] mt-0.5">
                     {selectedInfografia.title}
                   </h2>
                 </div>
                 <button
                   type="button"
+                  ref={cerrarInfografiaRef}
                   onClick={closeInfografiaModal}
-                  className="p-1.5 rounded-lg hover:bg-[#1D2433]/5 text-[#1D2433]/60 hover:text-[#1D2433] cursor-pointer"
+                  className="w-11 h-11 -mr-2 -mt-1 shrink-0 inline-flex items-center justify-center rounded-lg hover:bg-[#1D2433]/5 text-[#5A6170] hover:text-[#1D2433] cursor-pointer"
                   aria-label="Cerrar vista previa"
                 >
                   <X className="w-5 h-5" />
@@ -2115,7 +2216,7 @@ Lee el artículo completo en MyoKine (@myokinecl)
 
               <div className="rounded-xl overflow-hidden border border-[#1D2433]/10 bg-[#F6F7F8]">
                 <img
-                  src={selectedInfografia.image}
+                  src={imagenWeb(selectedInfografia)}
                   alt={selectedInfografia.title}
                   className="w-full h-auto mx-auto"
                 />
@@ -2347,35 +2448,35 @@ Lee el artículo completo en MyoKine (@myokinecl)
 
       {/* Editorial Footer */}
       <footer className="border-t border-[#1D2433]/10 bg-white/70 py-8 select-none">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 flex flex-col md:flex-row justify-between items-center gap-4 text-sm font-semibold text-[#1D2433]/55">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 flex flex-col md:flex-row justify-between items-center gap-4 text-sm font-semibold text-[#5A6170]">
           <span>MyoKine · Dolor, fuerza y deporte basados en evidencia</span>
 
-          <div className="flex flex-wrap justify-center gap-6">
+          <div className="flex flex-wrap justify-center gap-x-5 gap-y-1">
             <button
               type="button"
               onClick={() => navigateToTab("journal")}
-              className="hover:text-[#0F5C4D] transition-colors cursor-pointer"
+              className="min-h-[44px] px-1 hover:text-[#0F5C4D] transition-colors cursor-pointer"
             >
               Journal
             </button>
             <button
               type="button"
               onClick={() => navigateToTab("infografias")}
-              className="hover:text-[#0F5C4D] transition-colors cursor-pointer"
+              className="min-h-[44px] px-1 hover:text-[#0F5C4D] transition-colors cursor-pointer"
             >
               Infografías
             </button>
             <button
               type="button"
               onClick={() => navigateToTab("pizarra")}
-              className="hover:text-[#0F5C4D] transition-colors cursor-pointer"
+              className="min-h-[44px] px-1 hover:text-[#0F5C4D] transition-colors cursor-pointer"
             >
               Pizarra
             </button>
             <button
               type="button"
               onClick={() => navigateToTab("sobre-mi")}
-              className="hover:text-[#0F5C4D] transition-colors cursor-pointer"
+              className="min-h-[44px] px-1 hover:text-[#0F5C4D] transition-colors cursor-pointer"
             >
               Sobre mí
             </button>
@@ -2385,5 +2486,6 @@ Lee el artículo completo en MyoKine (@myokinecl)
         </div>
       </footer>
     </div>
+    </MotionConfig>
   );
 }

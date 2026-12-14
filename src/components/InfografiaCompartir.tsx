@@ -93,7 +93,7 @@ export function InfografiaCompartir({ item }: { item: Infografia }) {
           <ImageIcon className="w-4 h-4" /> {estado === "img" ? "Preparando…" : "Enviar como imagen"}
         </button>
       </div>
-      <p className="text-[13px] leading-relaxed text-[#1D2433]/60">
+      <p className="text-[13px] leading-relaxed text-[#5A6170]">
         El PDF llega con la calidad original. La imagen se envía en dos partes para que WhatsApp no la achique ni la vuelva borrosa.
       </p>
       <div className="flex flex-wrap gap-2.5">

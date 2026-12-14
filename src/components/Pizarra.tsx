@@ -17,6 +17,7 @@ import {
   type Stroke,
 } from "./pizarra/modelo";
 import { Elemento } from "./pizarra/elementos";
+import { PanelNotas, itemsConNotas } from "./pizarra/PanelNotas";
 import { Editor } from "./pizarra/editores";
 
 type Modo = "mover" | "dibujar" | "borrar";
@@ -136,6 +137,7 @@ export function Pizarra() {
   const [confirmarNueva, setConfirmarNueva] = useState(false);
   const [exportando, setExportando] = useState(false);
   const [presentando, setPresentando] = useState(false);
+  const [panelNotas, setPanelNotas] = useState(false);
 
   const svgEl = useRef<SVGSVGElement | null>(null);
   const exportRefs = useRef<(SVGSVGElement | null)[]>([]);
@@ -377,6 +379,8 @@ export function Pizarra() {
     setSel(null);
     setModo("mover");
     setPresentando(true);
+    // Una entrada en el historial: el botón "atrás" cierra la presentación en vez de salir de la Pizarra.
+    window.history.pushState({ pizarraPres: true }, "");
     try {
       document.documentElement.requestFullscreen?.().catch(() => {});
     } catch {
@@ -384,7 +388,8 @@ export function Pizarra() {
     }
   };
 
-  const salirPresentacion = () => {
+  const cerrarPresentacion = () => {
+    setPanelNotas(false);
     setPresentando(false);
     setModo("mover");
     try {
@@ -393,6 +398,19 @@ export function Pizarra() {
       /* nada */
     }
   };
+  const salirPresentacion = () => {
+    if (window.history.state?.pizarraPres) window.history.back();
+    else cerrarPresentacion();
+  };
+
+  useEffect(() => {
+    if (!presentando) return;
+    const onPop = () => cerrarPresentacion();
+    window.addEventListener("popstate", onPop);
+    return () => window.removeEventListener("popstate", onPop);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [presentando]);
+
 
   // Si se sale de pantalla completa con la tecla del sistema, cerrar también la presentación
   useEffect(() => {
@@ -662,7 +680,12 @@ export function Pizarra() {
                 <button type="button" onClick={deshacer} disabled={!hist.current.length} aria-label="Deshacer" className="px-2.5 py-1 rounded-[8px] text-[15px] font-semibold text-[#1D2433] disabled:opacity-40 cursor-pointer">↶</button>
               </div>
             )}
-            <button type="button" onClick={salirPresentacion} className="ml-auto px-4 py-2 rounded-[10px] text-[15px] font-semibold text-[#0F5C4D] underline underline-offset-4 cursor-pointer">
+            {itemsConNotas(hoja).length > 0 && (
+              <button type="button" onClick={() => { setModo("mover"); setPanelNotas((v) => !v); }} className={`ml-auto min-h-[44px] px-4 rounded-[10px] text-[15px] font-semibold cursor-pointer ${panelNotas ? "bg-[#1D2433] text-white" : "bg-[#F5E663] text-[#1D2433]"}`}>
+                Poner notas
+              </button>
+            )}
+            <button type="button" onClick={salirPresentacion} className={`${itemsConNotas(hoja).length > 0 ? "" : "ml-auto "}min-h-[44px] px-4 rounded-[10px] text-[15px] font-semibold text-[#0F5C4D] underline underline-offset-4 cursor-pointer`}>
               Salir
             </button>
           </div>
@@ -704,6 +727,15 @@ export function Pizarra() {
               </button>
             )}
           </div>
+          {panelNotas && itemsConNotas(hoja).length > 0 && (
+            <div key={idx} className="contents">
+              <PanelNotas
+                hoja={hoja}
+                onCambio={(id, d) => setHoja((h) => ({ ...h, items: h.items.map((x) => (x.id === id ? { ...x, d: { ...x.d, ...d } } : x)) }))}
+                onCerrar={() => setPanelNotas(false)}
+              />
+            </div>
+          )}
           {aviso && <p className="absolute bottom-20 left-1/2 -translate-x-1/2 rounded-[10px] bg-[#1D2433] text-white px-4 py-2 text-[15px]">{aviso}</p>}
         </div>
       )}

@@ -613,7 +613,7 @@ El BDNF se une a receptores **TrkB**, estimulando la plasticidad sináptica (LTP
 ---
 
 ### 5. Envejecimiento, Telómeros y Medicina de Precisión
-* **Mantenimiento Telomérico:** Aunque el ejercicio no alarga los telómeros directamente, frena drásticamente su desgaste prematuro al silenciar el estrés oxidativo tisular y mantener la expresión de ARN telomérico (TERRA) vía la cascada AMPK/PGC-1α/NRF1.
+* **Mantenimiento Telomérico:** Aunque el ejercicio no alarga los telómeros directamente, ayuda a frenar su acortamiento acelerado al silenciar el estrés oxidativo tisular y mantener la expresión de ARN telomérico (TERRA) vía la cascada AMPK/PGC-1α/NRF1.
 * **Fármacos "Miméticos del Ejercicio" (Exercise Pills):** Moléculas experimentales como activadores de AMPK (AICAR) o agonistas de PPARδ (GW501516) han intentado replicar los efectos del ejercicio; sin embargo, no logran reproducir la intrincada sincronización multiorgánica ni el perfil de seguridad del movimiento real, demostrando que **el ejercicio es una sinfonía biológica irreemplazable por un único fármaco**.
 
 ### Conclusión
@@ -1895,7 +1895,7 @@ Gran parte del modelo se apoya en estudios animales y en estudios transversales 
     slug: 'revision-dolor-lumbar-jama-2026',
     title: 'Dolor Lumbar Inespecífico: Revisión de la evidencia en JAMA',
     subtitle: 'Análisis de la evidencia sobre el dolor lumbar inespecífico: indicaciones de imágenes diagnósticas e intervenciones de primera línea.',
-    categoryType: 'tematica',
+    categoryType: 'paciente',
     categoryValue: 'evidencia-dolor',
     categoryLabel: '¿Qué dice la evidencia sobre mi dolor?',
     audience: 'ambos',
@@ -2079,7 +2079,7 @@ Todo lo mencionado acá está respaldado por los papers que se dejan a continuac
     slug: 'analgesia-ejercicio-meta-metaanalisis-2026',
     title: 'Ejercicio y dolor: Evidencia del metanálisis paraguas de 2026',
     subtitle: 'Análisis del estudio publicado en PAIN Reports sobre la efectividad del ejercicio en la reducción del dolor clínico.',
-    categoryType: 'tematica',
+    categoryType: 'paciente',
     categoryValue: 'evidencia-dolor',
     categoryLabel: '¿Qué dice la evidencia sobre mi dolor?',
     audience: 'ambos',

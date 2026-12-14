@@ -2,7 +2,8 @@ import { useMemo, useState } from "react";
 import { Search, X } from "lucide-react";
 import type { Article } from "../data";
 import type { Infografia } from "../data/infografias";
-import { TEMAS } from "./pizarra/modelo";
+import { TEMAS } from "./pizarra/temas";
+import { whatsappContactUrl } from "./Contacto";
 
 /** Quita tildes y pasa a minúsculas para comparar. */
 const norm = (s: string) =>
@@ -30,10 +31,45 @@ const SINONIMOS: Record<string, string[]> = {
   rodilla: ["menisco", "cartilago", "artrosis"],
   hombro: ["manguito", "supraespinoso"],
   explicar: ["educacion", "explicarle", "paciente", "conversar"],
-  dolor: ["alarma"],
+  tendinitis: ["tendinopatia", "tendon"],
+  tendinosis: ["tendinopatia", "tendon"],
+  ciatica: ["lumbar", "nervio", "irradiado", "pierna"],
+  ciatico: ["lumbar", "nervio", "irradiado", "pierna"],
+  kinesiofobia: ["miedo", "evitar", "moverme"],
+  catastrofizacion: ["miedo", "catastrofizacion"],
+  cuello: ["cervical"],
+  cervical: ["cuello"],
+  esguince: ["tobillo", "ligamento"],
+  tobillo: ["esguince", "aquiles", "dorsiflexion"],
+  fascitis: ["plantar", "talon"],
+  plantar: ["fascitis", "talon"],
+  talon: ["plantar", "aquiles"],
+  proteina: ["nutricion", "musculo", "creatina"],
+  comer: ["nutricion", "alimentacion", "proteina"],
+  escaleras: ["patelofemoral", "rodilla"],
+  correr: ["running", "carrera", "trotar"],
+  trotar: ["correr", "running", "carrera"],
+  nervio: ["neuropatico", "nervioso"],
+  pinzado: ["nervio", "neuropatico"],
+  cadera: ["gluteo", "trocanter", "pelvis"],
+  operacion: ["cirugia", "operar"],
+  operar: ["cirugia"],
+  cirugia: ["operar", "operacion"],
+  ansiedad: ["estres", "preocupacion", "mente"],
+  confianza: ["autoeficacia", "capaz"],
+  capaz: ["autoeficacia", "confianza"],
+  aceptar: ["aceptacion"],
+  atencion: ["consulta", "calidad"],
+  consulta: ["atencion", "calidad"],
+  kinesiologo: ["consulta", "atencion"],
 };
 
-const STOP = new Set(["el", "la", "los", "las", "de", "del", "y", "a", "en", "me", "mi", "que", "por", "con", "un", "una", "es", "se", "al", "lo", "como", "para", "si", "no", "puedo", "tengo", "duele", "hay", "le", "su", "mis", "o"]);
+const STOP = new Set(["el", "la", "los", "las", "de", "del", "y", "a", "en", "me", "mi", "que", "por", "con", "un", "una", "es", "se", "al", "lo", "como", "para", "si", "no", "puedo", "tengo", "duele", "duelen", "hay", "mucho", "muy", "cuando", "porque", "esta", "estoy", "le", "su", "mis", "o"]);
+
+/** Palabras que aparecen en casi todo: suman poco y no bastan solas para mostrar un resultado. */
+const DEBILES = new Set(["dolor", "dolore"]);
+
+const NO_RECORTAR = new Set(["plantar", "fascitis", "talon", "cuello", "cervical", "ciatica", "ciatico", "esguince"]);
 
 /** Raíz simple: "moverme" encuentra "moverte", "explico" encuentra "explicar". */
 const raiz = (w: string) => (w.length > 5 ? w.slice(0, w.length - 2) : w);
@@ -41,18 +77,22 @@ const raiz = (w: string) => (w.length > 5 ? w.slice(0, w.length - 2) : w);
 const terminos = (q: string) => {
   const palabras = norm(q).split(/\s+/).filter((w) => w.length > 2 && !STOP.has(w));
   const extra = palabras.flatMap((w) => SINONIMOS[w] || []);
-  const base = palabras.map(raiz);
-  return { base, todos: Array.from(new Set([...base, ...extra.map(raiz)])) };
+  // Las palabras del vocabulario clínico se buscan tal cual: recortarlas confunde ("plantar" con "plantea").
+  const base = palabras.map((w) => (NO_RECORTAR.has(w) ? w : raiz(w)));
+  return { base, todos: Array.from(new Set([...base, ...extra])) };
 };
 
 const puntaje = (campos: [string, number][], t: { base: string[]; todos: string[] }) => {
   let p = 0;
   for (const w of t.todos) {
-    const peso = t.base.includes(w) ? 1 : 0.5;
+    const peso = DEBILES.has(w) ? 0.15 : t.base.includes(w) ? 1 : 0.5;
     for (const [texto, f] of campos) if (texto.includes(w)) p += f * peso;
   }
   return p;
 };
+
+/** ¿Algún término aparece en el título o el resumen? Si solo está en el cuerpo, el resultado no es pertinente. */
+const tocaLoPrincipal = (textos: string[], t: { todos: string[] }) => t.todos.some((w) => !DEBILES.has(w) && textos.some((x) => x.includes(w)));
 
 export const PREGUNTAS = [
   "Mi resonancia dice hernia",
@@ -98,11 +138,11 @@ export function Buscador({
     const r: Resultado[] = [];
     for (const x of indice.arts) {
       const p = puntaje([[x.t, 6], [x.s, 3], [x.c, 0.4]], t);
-      if (p >= 3) r.push({ tipo: "articulo", a: x.a, p });
+      if (p >= 3 && tocaLoPrincipal([x.t, x.s], t)) r.push({ tipo: "articulo", a: x.a, p });
     }
     for (const x of indice.infs) {
       const p = puntaje([[x.t, 6], [x.s, 3]], t);
-      if (p >= 3) r.push({ tipo: "infografia", i: x.i, p: p * 0.9 });
+      if (p >= 3 && tocaLoPrincipal([x.t, x.s], t)) r.push({ tipo: "infografia", i: x.i, p: p * 0.9 });
     }
     for (const x of indice.temas) {
       const p = puntaje([[x.x, 3]], t);
@@ -110,6 +150,8 @@ export function Buscador({
     }
     return r.sort((a, b) => b.p - a.p).slice(0, 7);
   }, [q, indice]);
+
+  const abrir = (r: Resultado) => (r.tipo === "articulo" ? onArticulo(r.a) : r.tipo === "infografia" ? onInfografia(r.i) : onPizarra());
 
   const etiqueta = (r: Resultado) => (r.tipo === "articulo" ? `Artículo · ${r.a.readingTime} min` : r.tipo === "infografia" ? "Infografía para enviar" : "Herramienta de la Pizarra");
 
@@ -127,6 +169,15 @@ export function Buscador({
           enterKeyHint="search"
           value={q}
           onChange={(e) => setQ(e.target.value)}
+          onKeyDown={(e) => {
+            if (e.key === "Enter" && resultados[0]) {
+              e.preventDefault();
+              abrir(resultados[0]);
+            } else if (e.key === "Escape") {
+              setQ("");
+            }
+          }}
+          aria-describedby="buscador-ayuda"
           placeholder="Escribe una duda, un síntoma o un tema"
           autoComplete="off"
           className="w-full rounded-[14px] border-[1.5px] border-[#1D2433] bg-white pl-12 pr-12 py-4 text-[17px] text-[#1D2433] placeholder:text-[#5A6170] focus:outline-none focus:ring-4 focus:ring-[#F5E663]"
@@ -138,8 +189,9 @@ export function Buscador({
         )}
       </div>
 
+      <p id="buscador-ayuda" className="sr-only">Escribe y presiona Enter para abrir el primer resultado. Escape borra la búsqueda.</p>
       {!q && (
-        <div className="flex gap-2 mt-4 overflow-x-auto pb-1 -mx-4 px-4 sm:mx-0 sm:px-0 sm:flex-wrap sm:overflow-visible">
+        <div className="flex gap-2 mt-4 overflow-x-auto pb-1 -mx-4 px-4 sm:mx-0 sm:px-0 sm:flex-wrap sm:overflow-visible [mask-image:linear-gradient(to_right,black_82%,transparent)] sm:[mask-image:none]">
           {PREGUNTAS.map((p) => (
             <button key={p} type="button" onClick={() => setQ(p)} className="shrink-0 px-3.5 py-2 rounded-[10px] bg-[#F6F7F8] border border-[#E3E5E8] text-[15px] text-[#1D2433] hover:bg-[#F5E663] hover:border-[#F5E663] transition-colors cursor-pointer">
               {p}
@@ -156,7 +208,7 @@ export function Buscador({
                 <li key={k}>
                   <button
                     type="button"
-                    onClick={() => (r.tipo === "articulo" ? onArticulo(r.a) : r.tipo === "infografia" ? onInfografia(r.i) : onPizarra())}
+                    onClick={() => abrir(r)}
                     className="w-full text-left py-4 flex flex-col gap-1 cursor-pointer group"
                   >
                     <span className="text-[13px] font-semibold text-[#0F5C4D]">{etiqueta(r)}</span>
@@ -171,9 +223,19 @@ export function Buscador({
               ))}
             </ul>
           ) : (
-            <p className="font-serif text-[17px] text-[#5A6170]">
-              No encontré nada con esas palabras. Prueba con otra, como "espalda", "tendón" o "sueño", o escríbeme por WhatsApp.
-            </p>
+            <div className="rounded-[14px] bg-[#F6F7F8] p-5">
+              <p className="font-serif text-[17px] text-[#1D2433] leading-relaxed">
+                Todavía no tengo algo escrito sobre <strong>{q.trim()}</strong>. Me ayuda saber qué buscas: escríbeme y lo considero para los próximos temas.
+              </p>
+              <a
+                href={whatsappContactUrl(`Hola Lukas, busqué "${q.trim()}" en MyoKine y no encontré nada. `)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-4 inline-flex items-center min-h-[44px] px-4 rounded-[10px] bg-[#0F5C4D] text-white font-semibold hover:bg-[#0B4A3E] transition-colors"
+              >
+                Escribir por WhatsApp
+              </a>
+            </div>
           )}
         </div>
       )}
