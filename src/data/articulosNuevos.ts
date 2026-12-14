@@ -1866,5 +1866,113 @@ Me quedo con que a veces la pregunta más útil no es "¿cómo hago para que no 
         title: 'Acceptance and commitment therapy and mindfulness for chronic pain: model, process, and progress'
       }
     ]
+  },
+  {
+    id: '79',
+    slug: 'como-saber-si-recibes-una-buena-atencion',
+    title: '¿Cómo saber si estás recibiendo una buena atención de salud?',
+    subtitle: 'Seis señales que sirven para cualquier profesional de la salud, y lo que dicen los estudios sobre por qué la relación con quien te atiende también cambia tus resultados.',
+    categoryType: 'paciente',
+    categoryValue: 'preguntas-kinesiologo',
+    categoryLabel: 'Preguntas para tu kinesiólogo',
+    audience: 'ambos',
+    date: '13 de Diciembre, 2026',
+    author: 'Lukas · MyoKine',
+    readingTime: 7,
+    summary: 'Una buena atención se nota en cómo te escuchan, te examinan, te explican y deciden contigo, más que en la cantidad de técnicas. Sirve para elegir a quién consultar y, si eres profesional, para saber qué reforzar.',
+    pullQuote: 'Una buena consulta no se mide por cuántas cosas te hicieron, sino por lo que te llevas: entender qué tienes, qué hacer y cómo saber si vas bien.',
+    paraHoy: {
+      decir: 'Antes de decidir nada, cuéntame qué te pasa, qué te preocupa y qué te gustaría poder hacer.',
+      hacer: 'Terminar cada consulta con tres cosas claras: qué tiene la persona, qué va a hacer ella y cómo vamos a saber si avanza.',
+      evitar: 'Llenar la sesión de técnicas sin explicar para qué sirven ni cómo se va a medir el avance.',
+    },
+    content: `Cuando vamos a un profesional de la salud, casi nunca sabemos cómo evaluar si nos atendieron bien. Solemos fijarnos en si fue amable, en si la consulta fue larga o en cuántas cosas nos hicieron. Pero hay señales más útiles, y sirven igual para una consulta de kinesiología, de medicina, de nutrición o de psicología.
+
+Las escribí pensando en dos personas: quien busca ayuda y quiere saber si va por buen camino, y el profesional que quiere saber qué reforzar en su consulta.
+
+### Las seis señales
+
+[[figura:buena-atencion-senales]]
+
+**1. Te escucha antes de decidir.** Te pregunta por tu historia, qué te preocupa y qué quieres volver a hacer. Las guías clínicas de mejor calidad para dolor musculoesquelético ponen esto primero: una atención centrada en la persona (Lin y colaboradores, 2020).
+
+**2. Te examina y descarta lo grave.** Antes de ponerle nombre a lo que te pasa, revisa que no haya algo que necesite otro manejo. Esas mismas guías recomiendan buscar señales de alarma y hacer un examen físico.
+
+**3. Te explica con palabras que entiendes.** Qué tienes, qué no tienes y qué se espera. Puedes preguntar sin sentirte apurado. La educación es otra de las recomendaciones que se repiten en las guías.
+
+**4. Decide contigo.** Te muestra las opciones, lo que se sabe y lo que no, y toma en cuenta lo que tú prefieres.
+
+**5. Te deja algo que tú puedes hacer.** Un ejercicio, un cambio, una estrategia. Las guías recomiendan que la actividad física y el ejercicio sean parte del tratamiento, y que las terapias pasivas, como la terapia manual, sean un complemento y no el centro.
+
+**6. Mide tu avance y ajusta.** Hay una forma clara de saber si vas mejorando y, si no es así, se cambia el plan o te derivan. Las guías también recomiendan monitorear el progreso y usar los exámenes de imagen solo cuando cambian una decisión.
+
+Escribí más sobre estas recomendaciones en [Qué deberías encontrar en una buena atención por dolor](#/articulo/once-recomendaciones-buena-atencion-dolor-lin-2020).
+
+### La relación con quien te atiende también cuenta
+
+Esto no es solo una cuestión de buen trato. Hay estudios que lo relacionan con los resultados:
+
+- En **182 personas con dolor lumbar crónico**, una mejor alianza con su kinesiólogo, medida en la segunda sesión, predijo mejores resultados en función, dolor, discapacidad y percepción de mejoría (Ferreira y colaboradores, 2013).
+- Una revisión de **13 ensayos clínicos** encontró que mejorar la relación entre el profesional y el paciente tuvo un efecto **pequeño, pero real**, sobre resultados de salud como el dolor o la presión arterial (Kelley y colaboradores, 2014).
+- Una revisión de **15 estudios** sobre satisfacción con la kinesiología encontró que lo que más pesaba eran el trato del profesional y cómo se organizaba la atención. Y algo inesperado: la satisfacción casi no se relacionaba con el resultado del tratamiento (Hush y colaboradores, 2011).
+
+Este último punto me parece importante. **Sentirse bien atendido no es lo mismo que recibir una buena atención.** Por eso las seis señales combinan las dos cosas: cómo te tratan y qué tan bien se hace el trabajo clínico.
+
+Y la confianza que se construye en esa relación se conecta con otras cosas que ya vimos: [lo que esperas](#/articulo/expectativas-lo-que-esperas-tambien-cuenta) y [qué tan capaz te sientes](#/articulo/autoeficacia-sentirse-capaz-dolor).
+
+### Señales para hacer preguntas
+
+No significa que la atención sea mala, pero sí que vale la pena preguntar:
+
+- Te prometen resultados rápidos y seguros.
+- Te piden exámenes o tratamientos sin explicarte para qué.
+- Solo te hacen cosas, y nunca te enseñan algo que tú puedas hacer.
+- No hay forma de saber si estás avanzando.
+
+Una buena pregunta para cerrar cualquier consulta: **"¿Cómo vamos a saber si esto está funcionando?"**
+
+**Si eres paciente:** puedes usar estas señales con cualquier profesional. Preguntar no es desconfiar; es parte de cuidarte.
+
+**Si eres clínico:** revisa tu última semana de consultas con estas seis señales. ¿Cuál se te pierde primero cuando la agenda está apretada?
+
+### Lo que me llevo
+
+Me quedo con que una buena consulta no se mide por cuántas cosas te hicieron, sino por lo que te llevas: entender qué tienes, qué hacer y cómo saber si vas bien.
+
+### Límites
+
+- Las recomendaciones de las guías vienen de dolor musculoesquelético; las seis señales las adapté para que sirvan en otras áreas, pero esa adaptación es mía.
+- La relación entre la alianza y los resultados viene de estudios que muestran asociación (Ferreira) o efectos pequeños (Kelley); no reemplaza hacer bien el trabajo clínico.
+- La revisión de satisfacción incluyó estudios de países con sistemas de salud distintos al chileno.`,
+    references: [
+      {
+        author: 'Lin I, Wiles L, Waller R, et al.',
+        year: '2020',
+        journal: 'British Journal of Sports Medicine, 54(2):79-86',
+        doi: '10.1136/bjsports-2018-099878',
+        title: 'What does best practice care for musculoskeletal pain look like? Eleven consistent recommendations from high-quality clinical practice guidelines: systematic review'
+      },
+      {
+        author: 'Ferreira PH, Ferreira ML, Maher CG, Refshauge KM, Latimer J, Adams RD.',
+        year: '2013',
+        journal: 'Physical Therapy, 93(4):470-478',
+        doi: '10.2522/ptj.20120137',
+        title: 'The therapeutic alliance between clinicians and patients predicts outcome in chronic low back pain'
+      },
+      {
+        author: 'Kelley JM, Kraft-Todd G, Schapira L, Kossowsky J, Riess H.',
+        year: '2014',
+        journal: 'PLoS One, 9(4):e94207',
+        doi: '10.1371/journal.pone.0094207',
+        title: 'The influence of the patient-clinician relationship on healthcare outcomes: a systematic review and meta-analysis of randomized controlled trials'
+      },
+      {
+        author: 'Hush JM, Cameron K, Mackey M.',
+        year: '2011',
+        journal: 'Physical Therapy, 91(1):25-36',
+        doi: '10.2522/ptj.20100061',
+        title: 'Patient satisfaction with musculoskeletal physical therapy care: a systematic review'
+      }
+    ]
   }
 ];

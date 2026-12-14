@@ -872,6 +872,35 @@ const LISTA: Figura[] = [
       },
     ],
   },
+  {
+    id: "buena-atencion-senales",
+    tipo: "lista",
+    titulo: "¿Estás recibiendo una buena atención?",
+    bajada: "Sirve para kinesiología, medicina, nutrición, psicología o cualquier área de la salud.",
+    fuente: "Basado en Lin 2020, Hush 2011, Ferreira 2013 y Kelley 2014",
+    columnas: [
+      {
+        titulo: "Señales de una buena atención",
+        puntos: [
+          "Te escucha antes de decidir",
+          "Te examina y descarta lo grave",
+          "Te explica con palabras que entiendes",
+          "Decide contigo y te deja algo que hacer",
+          "Mide tu avance y ajusta el plan",
+        ],
+      },
+      {
+        titulo: "Señales para hacer preguntas",
+        tono: "gris",
+        puntos: [
+          "Te promete resultados rápidos y seguros",
+          "Pide exámenes o tratamientos sin explicar para qué",
+          "Solo te hace cosas, nunca te enseña a hacer",
+          "No hay forma de saber si estás avanzando",
+        ],
+      },
+    ],
+  },
 ];
 
 export const FIGURAS: Record<string, Figura> = Object.fromEntries(LISTA.map((f) => [f.id, f]));

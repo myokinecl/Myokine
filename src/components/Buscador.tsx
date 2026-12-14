@@ -62,6 +62,9 @@ const SINONIMOS: Record<string, string[]> = {
   atencion: ["consulta", "calidad"],
   consulta: ["atencion", "calidad"],
   kinesiologo: ["consulta", "atencion"],
+  atendiendo: ["atencion", "consulta"],
+  atienden: ["atencion", "consulta"],
+  profesional: ["atencion", "consulta"],
 };
 
 const STOP = new Set(["el", "la", "los", "las", "de", "del", "y", "a", "en", "me", "mi", "que", "por", "con", "un", "una", "es", "se", "al", "lo", "como", "para", "si", "no", "puedo", "tengo", "duele", "duelen", "hay", "mucho", "muy", "cuando", "porque", "esta", "estoy", "le", "su", "mis", "o"]);
@@ -101,6 +104,7 @@ export const PREGUNTAS = [
   "Duermo mal y me duele más",
   "Me da miedo moverme",
   "¿Cómo le explico el dolor a un paciente?",
+  "¿Cómo sé si me están atendiendo bien?",
 ];
 
 type Resultado =

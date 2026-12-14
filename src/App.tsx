@@ -1350,6 +1350,52 @@ Lee el artículo completo en MyoKine (@myokinecl)
               )}
             </section>
 
+            {/* EMPIEZA AQUÍ: transversal a cualquier atención de salud */}
+            {(() => {
+              const guia = SORTED_ARTICLES.find((a) => a.slug === "como-saber-si-recibes-una-buena-atencion");
+              const lamina = INFOGRAFIAS.find((i) => i.slug === "buena-atencion");
+              if (!guia) return null;
+              const senales = [
+                "Te escucha antes de decidir",
+                "Te examina y descarta lo grave",
+                "Te explica con palabras que entiendes",
+                "Decide contigo",
+                "Te deja algo que tú puedes hacer",
+                "Mide tu avance y ajusta",
+              ];
+              return (
+                <section aria-labelledby="empieza-titulo" className="rounded-[20px] bg-[#F6F7F8] px-5 py-7 sm:px-10 sm:py-10 grid gap-8 lg:grid-cols-[1.1fr_1fr] lg:items-center">
+                  <div>
+                    <p className="text-[15px] font-semibold text-[#0F5C4D] mb-3">Antes de cualquier consulta</p>
+                    <h2 id="empieza-titulo" className="font-display text-[28px] sm:text-[34px] font-bold leading-[1.1] tracking-[-0.02em] text-[#1D2433]">
+                      ¿Cómo saber si estás recibiendo una buena atención?
+                    </h2>
+                    <p className="font-serif text-[18px] leading-relaxed text-[#1D2433] mt-4">
+                      Seis señales que sirven con cualquier profesional de la salud. Y, si eres profesional, lo que vale la pena reforzar en tu consulta.
+                    </p>
+                    <div className="flex flex-wrap gap-3 mt-6">
+                      <button type="button" onClick={() => openArticle(guia)} className="min-h-[48px] px-5 rounded-[12px] bg-[#0F5C4D] text-white text-[16px] font-semibold hover:bg-[#0B4A3E] transition-colors cursor-pointer">
+                        Leer las seis señales
+                      </button>
+                      {lamina && (
+                        <button type="button" onClick={() => openInfografiaModal(lamina)} className="min-h-[48px] px-5 rounded-[12px] border-[1.5px] border-[#1D2433] text-[#1D2433] text-[16px] font-semibold hover:bg-white transition-colors cursor-pointer">
+                          Ver la infografía
+                        </button>
+                      )}
+                    </div>
+                  </div>
+                  <ol className="grid gap-2.5">
+                    {senales.map((t, i) => (
+                      <li key={t} className="flex items-center gap-4 rounded-[12px] bg-white px-4 py-3">
+                        <span className="w-8 h-8 shrink-0 rounded-full bg-[#F5E663] font-display font-bold text-[#1D2433] inline-flex items-center justify-center">{i + 1}</span>
+                        <span className="font-display text-[17px] font-semibold text-[#1D2433]">{t}</span>
+                      </li>
+                    ))}
+                  </ol>
+                </section>
+              );
+            })()}
+
             {/* 2. ESTA SEMANA */}
             <section>
               <div className="flex items-baseline justify-between border-b-[1.5px] border-[#1D2433] pb-3.5">
