@@ -29,17 +29,16 @@ import { calcularNuevos } from "./lib/nuevos";
 import { STATIC_ARTICLES, CATEGORIES, Article, BORRADORES } from "./data";
 import { INFOGRAFIAS, Infografia } from "./data/infografias";
 import { InfografiaCompartir, descargarPdfInfografia, linkInfografia } from "./components/InfografiaCompartir";
-import { CLINICAL_QUESTIONS, ClinicalQuestion } from "./questions";
 import { AnimatePresence, MotionConfig, motion } from "motion/react";
 import { MarkdownRenderer } from "./components/MarkdownRenderer";
 import { ContactBlock, ServicesSection, WhatsAppShareButton, SITE_URL } from "./components/Contacto";
 import { ComoTrabajo } from "./components/ComoTrabajo";
 import { miniatura, imagenWeb } from "./data/infografiasImagenes";
 const Pizarra = lazy(() => import("./components/Pizarra").then((m) => ({ default: m.Pizarra })));
-import { ARTICULOS_OCULTOS } from "./data/revision";
+import { ARTICULOS_OCULTOS, REDIRECCIONES } from "./data/revision";
 import exercisePolypillImg from "./assets/images/exercise_polypill_1781741842587.jpg";
 
-type TabType = "journal" | "infografias" | "academia" | "sobre-mi" | "biblioteca" | "pizarra" | "borradores";
+type TabType = "journal" | "infografias" | "sobre-mi" | "biblioteca" | "pizarra" | "borradores";
 type AudienceFilter = "todos" | "paciente" | "clinico";
 
 const SPANISH_MONTHS: Record<string, number> = {
@@ -140,28 +139,6 @@ export default function App() {
     } catch {}
   }, [bookmarkedIds]);
 
-  // Fixed 6-question Academia state
-  const triviaQuestions: ClinicalQuestion[] = CLINICAL_QUESTIONS;
-  const [currentTriviaIndex, setCurrentTriviaIndex] = useState<number>(0);
-  const [selectedTriviaOption, setSelectedTriviaOption] = useState<string | null>(null);
-  const [triviaHearts, setTriviaHearts] = useState<number>(3);
-  const [triviaStreak, setTriviaStreak] = useState<number>(() => {
-    try {
-      const saved = localStorage.getItem("myokine_trivia_streak");
-      return saved ? parseInt(saved, 10) : 0;
-    } catch {
-      return 0;
-    }
-  });
-  const [triviaScore, setTriviaScore] = useState<number>(0);
-  const [triviaStatus, setTriviaStatus] = useState<
-    "playing" | "correct" | "incorrect" | "game_over" | "completed"
-  >("playing");
-  const [triviaMascotMessage, setTriviaMascotMessage] = useState<string>(
-    "Pon a prueba tu criterio clínico con estas 6 preguntas basadas en evidencia."
-  );
-  const [triviaAudioEnabled, setTriviaAudioEnabled] = useState<boolean>(true);
-
   // Instagram Share Modal
   const [instagramModalArticle, setInstagramModalArticle] = useState<Article | null>(null);
   const [instagramTheme, setInstagramTheme] = useState<
@@ -195,7 +172,12 @@ export default function App() {
       }
 
       if (clean.startsWith("articulo/")) {
-        const slug = decodeURIComponent(clean.slice("articulo/".length));
+        const pedido = decodeURIComponent(clean.slice("articulo/".length));
+        if (REDIRECCIONES[pedido]) {
+          window.location.replace(`#/articulo/${REDIRECCIONES[pedido]}`);
+          return;
+        }
+        const slug = pedido;
         const found =
           articles.find((a) => a.slug === slug || a.id === slug) ||
           ARTICULOS_BORRADOR.find((a) => a.slug === slug || a.id === slug);
@@ -227,12 +209,6 @@ export default function App() {
         return;
       }
 
-      if (clean === "academia") {
-        setActiveTab("academia");
-        setSelectedArticle(null);
-        setSelectedInfografia(null);
-        return;
-      }
 
       if (clean === "borradores" && VER_BORRADORES) {
         setActiveTab("borradores");
@@ -301,7 +277,6 @@ export default function App() {
     const hashMap: Record<TabType, string> = {
       journal: "#/",
       infografias: "#/infografias",
-      academia: "#/academia",
       "sobre-mi": "#/sobre-mi",
       biblioteca: "#/biblioteca",
       pizarra: "#/pizarra",
@@ -501,147 +476,6 @@ export default function App() {
     () => articles.filter((a) => bookmarkedIds.includes(a.id)),
     [articles, bookmarkedIds]
   );
-
-  // Academia sound effects
-  const playTriviaSound = (
-    type: "correct" | "incorrect" | "victory" | "defeat" | "heart"
-  ) => {
-    if (!triviaAudioEnabled) return;
-    try {
-      const AudioContext =
-        window.AudioContext || (window as unknown as { webkitAudioContext: typeof window.AudioContext }).webkitAudioContext;
-      if (!AudioContext) return;
-      const ctx = new AudioContext();
-
-      if (type === "correct") {
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.type = "sine";
-        osc.frequency.setValueAtTime(550, ctx.currentTime);
-        gain.gain.setValueAtTime(0.08, ctx.currentTime);
-        osc.start();
-        setTimeout(() => {
-          osc.frequency.setValueAtTime(700, ctx.currentTime);
-        }, 80);
-        setTimeout(() => {
-          osc.stop();
-        }, 250);
-      } else if (type === "heart") {
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.type = "triangle";
-        osc.frequency.setValueAtTime(290, ctx.currentTime);
-        osc.frequency.setValueAtTime(190, ctx.currentTime + 0.12);
-        gain.gain.setValueAtTime(0.08, ctx.currentTime);
-        osc.start();
-        setTimeout(() => {
-          osc.stop();
-        }, 250);
-      } else if (type === "victory") {
-        const notes = [261.63, 329.63, 392.0, 523.25, 659.25];
-        notes.forEach((freq, idx) => {
-          const osc = ctx.createOscillator();
-          const gain = ctx.createGain();
-          osc.connect(gain);
-          gain.connect(ctx.destination);
-          osc.type = "sine";
-          osc.frequency.setValueAtTime(freq, ctx.currentTime + idx * 0.1);
-          gain.gain.setValueAtTime(0.06, ctx.currentTime + idx * 0.1);
-          gain.gain.linearRampToValueAtTime(0.005, ctx.currentTime + idx * 0.1 + 0.25);
-          osc.start(ctx.currentTime + idx * 0.1);
-          osc.stop(ctx.currentTime + idx * 0.1 + 0.35);
-        });
-      } else if (type === "defeat") {
-        const notes = [196.0, 174.61, 146.83, 110.0];
-        notes.forEach((freq, idx) => {
-          const osc = ctx.createOscillator();
-          const gain = ctx.createGain();
-          osc.connect(gain);
-          gain.connect(ctx.destination);
-          osc.type = "sawtooth";
-          osc.frequency.setValueAtTime(freq, ctx.currentTime + idx * 0.15);
-          gain.gain.setValueAtTime(0.06, ctx.currentTime + idx * 0.15);
-          gain.gain.linearRampToValueAtTime(0.005, ctx.currentTime + idx * 0.15 + 0.3);
-          osc.start(ctx.currentTime + idx * 0.15);
-          osc.stop(ctx.currentTime + idx * 0.15 + 0.4);
-        });
-      }
-    } catch {}
-  };
-
-  const handleSelectTriviaOption = (optionKey: string) => {
-    if (triviaStatus !== "playing") return;
-    setSelectedTriviaOption(optionKey);
-  };
-
-  const handleVerifyTriviaAnswer = () => {
-    if (triviaStatus !== "playing" || !selectedTriviaOption) return;
-    const q = triviaQuestions[currentTriviaIndex];
-    if (!q) return;
-
-    if (selectedTriviaOption === q.correctKey) {
-      setTriviaScore((prev) => prev + 1);
-      setTriviaStatus("correct");
-      playTriviaSound("correct");
-      setTriviaMascotMessage(
-        "Respuesta correcta. Razonamiento clínico alineado con la evidencia."
-      );
-    } else {
-      const nextHearts = triviaHearts - 1;
-      setTriviaHearts(nextHearts);
-
-      if (nextHearts <= 0) {
-        setTriviaStatus("game_over");
-        playTriviaSound("defeat");
-        setTriviaMascotMessage(
-          "Te quedaste sin corazones. Revisa las explicaciones clínicas e inténtalo de nuevo."
-        );
-      } else {
-        setTriviaStatus("incorrect");
-        playTriviaSound("heart");
-        setTriviaMascotMessage(
-          `Respuesta incorrecta. Te quedan ${nextHearts} ${
-            nextHearts === 1 ? "corazón" : "corazones"
-          }.`
-        );
-      }
-    }
-  };
-
-  const handleNextTriviaQuestion = () => {
-    if (currentTriviaIndex + 1 >= triviaQuestions.length) {
-      setTriviaStatus("completed");
-      playTriviaSound("victory");
-      const newStreak = triviaStreak + 1;
-      setTriviaStreak(newStreak);
-      try {
-        localStorage.setItem("myokine_trivia_streak", newStreak.toString());
-      } catch {}
-      setTriviaMascotMessage(
-        "Completaste las 6 preguntas del desafío de Academia MyoKine."
-      );
-    } else {
-      setCurrentTriviaIndex((prev) => prev + 1);
-      setSelectedTriviaOption(null);
-      setTriviaStatus("playing");
-      setTriviaMascotMessage("Siguiente pregunta clínica.");
-    }
-  };
-
-  const handleResetTrivia = () => {
-    setCurrentTriviaIndex(0);
-    setSelectedTriviaOption(null);
-    setTriviaHearts(3);
-    setTriviaScore(0);
-    setTriviaStatus("playing");
-    setTriviaMascotMessage(
-      "Pon a prueba tu criterio clínico con estas 6 preguntas basadas en evidencia."
-    );
-  };
 
   // Instagram Canvas Generator
   const getInstagramCaptionText = (article: Article) => {
@@ -1753,346 +1587,6 @@ Lee el artículo completo en MyoKine (@myokinecl)
               ))}
             </ul>
           </section>
-        )}
-
-        {activeTab === "academia" && !selectedArticle && (
-          <div
-            className="max-w-3xl mx-auto space-y-8"
-            id="duolingo-academia"
-          >
-            {/* Status Bar */}
-            <div className="bg-white border border-[#1D2433]/10 rounded-2xl p-4 sm:p-6 flex flex-wrap items-center justify-between gap-4 select-none">
-              <div>
-                <h1 className="font-display text-xl font-bold text-[#1D2433]">
-                  Academia MyoKine
-                </h1>
-                <p className="text-sm text-[#5A6170] font-semibold">
-                  Quiz clínico · 6 preguntas
-                </p>
-              </div>
-
-              <div className="flex-1 min-w-[140px] sm:max-w-xs px-2">
-                <div className="flex justify-between items-center text-sm text-[#5A6170] font-bold mb-1">
-                  <span>Progreso</span>
-                  <span className="font-mono tabular-nums">
-                    {currentTriviaIndex + 1} / {triviaQuestions.length}
-                  </span>
-                </div>
-                <div className="w-full h-2.5 bg-[#1D2433]/8 rounded-full overflow-hidden">
-                  <div
-                    className="h-full bg-[#0F5C4D] rounded-full transition-all duration-300"
-                    style={{
-                      width: `${
-                        ((currentTriviaIndex +
-                          (triviaStatus === "correct" ||
-                          triviaStatus === "incorrect"
-                            ? 1
-                            : 0)) /
-                          triviaQuestions.length) *
-                        100
-                      }%`,
-                    }}
-                  />
-                </div>
-              </div>
-
-              <div className="flex items-center gap-4">
-                <div
-                  className="flex items-center gap-1.5 text-amber-700 font-bold text-sm"
-                  title="Racha completada"
-                >
-                  <Flame className="w-4 h-4 fill-amber-500 text-amber-600" />
-                  <span className="font-mono tabular-nums">{triviaStreak}</span>
-                </div>
-
-                <div className="flex items-center gap-1" title="Vidas restantes">
-                  {[1, 2, 3].map((heartNum) => (
-                    <Heart
-                      key={heartNum}
-                      className={`w-4 h-4 transition-transform ${
-                        triviaHearts >= heartNum
-                          ? "text-[#0F5C4D] fill-[#0F5C4D]"
-                          : "text-[#1D2433]/15"
-                      }`}
-                    />
-                  ))}
-                </div>
-
-                <button
-                  type="button"
-                  onClick={() => setTriviaAudioEnabled(!triviaAudioEnabled)}
-                  className="p-2 rounded-lg border border-[#1D2433]/10 text-[#5A6170] hover:text-[#1D2433] transition-colors cursor-pointer"
-                  title={triviaAudioEnabled ? "Silenciar sonido" : "Activar sonido"}
-                >
-                  {triviaAudioEnabled ? (
-                    <Volume2 className="w-4 h-4" />
-                  ) : (
-                    <VolumeX className="w-4 h-4" />
-                  )}
-                </button>
-              </div>
-            </div>
-
-            <div className="bg-white/70 border border-[#1D2433]/10 rounded-xl px-5 py-3.5 text-sm font-display italic text-[#1D2433]/75">
-              {triviaMascotMessage}
-            </div>
-
-            <AnimatePresence mode="wait">
-              {triviaStatus === "game_over" && (
-                <motion.div
-                  key="game-over-screen"
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0 }}
-                  className="bg-white border border-red-300 rounded-2xl p-6 sm:p-10 text-center space-y-5"
-                >
-                  <h2 className="font-display text-2xl font-bold text-[#1D2433]">
-                    Sin corazones disponibles
-                  </h2>
-                  <p className="text-sm text-[#1D2433]/70 max-w-md mx-auto">
-                    Obtuviste {triviaScore} de {triviaQuestions.length} respuestas correctas.
-                  </p>
-                  <button
-                    type="button"
-                    onClick={handleResetTrivia}
-                    className="bg-[#1D2433] text-white font-semibold text-sm px-7 py-3 rounded-[10px] hover:bg-[#0F5C4D] transition-colors inline-flex items-center gap-2 cursor-pointer"
-                  >
-                    <RotateCcw className="w-4 h-4" />
-                    <span>Reintentar</span>
-                  </button>
-                </motion.div>
-              )}
-
-              {triviaStatus === "completed" && (
-                <motion.div
-                  key="victory-screen"
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0 }}
-                  className="bg-white border border-[#1D2433]/10 rounded-2xl p-6 sm:p-10 text-center space-y-6"
-                >
-                  <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#0F5C4D]">
-                    Desafío completado
-                  </h2>
-                  <div className="grid grid-cols-3 gap-4 max-w-md mx-auto">
-                    <div className="bg-[#F6F7F8] rounded-xl p-4">
-                      <span className="text-[13px] font-bold text-[#1D2433]/50 block">
-                        Acierto
-                      </span>
-                      <span className="font-display text-xl font-bold text-[#1D2433] tabular-nums">
-                        {Math.round((triviaScore / triviaQuestions.length) * 100)}%
-                      </span>
-                    </div>
-                    <div className="bg-[#F6F7F8] rounded-xl p-4">
-                      <span className="text-[13px] font-bold text-[#1D2433]/50 block">
-                        Puntos
-                      </span>
-                      <span className="font-display text-xl font-bold text-[#1D2433] tabular-nums">
-                        {triviaScore} / {triviaQuestions.length}
-                      </span>
-                    </div>
-                    <div className="bg-[#F6F7F8] rounded-xl p-4">
-                      <span className="text-[13px] font-bold text-[#1D2433]/50 block">
-                        Racha
-                      </span>
-                      <span className="font-display text-xl font-bold text-[#0F5C4D] tabular-nums">
-                        {triviaStreak}
-                      </span>
-                    </div>
-                  </div>
-                  <div className="flex flex-wrap justify-center gap-3">
-                    <button
-                      type="button"
-                      onClick={handleResetTrivia}
-                      className="bg-[#0F5C4D] text-white font-semibold text-sm px-7 py-3 rounded-[10px] hover:bg-[#0B4A3E] transition-colors inline-flex items-center gap-2 cursor-pointer"
-                    >
-                      <RotateCcw className="w-4 h-4" />
-                      <span>Volver a jugar</span>
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => navigateToTab("journal")}
-                      className="bg-white border border-[#1D2433]/15 text-[#1D2433] font-semibold text-sm px-7 py-3 rounded-[10px] hover:border-[#0F5C4D] transition-colors cursor-pointer"
-                    >
-                      Volver al Journal
-                    </button>
-                  </div>
-                </motion.div>
-              )}
-
-              {(triviaStatus === "playing" ||
-                triviaStatus === "correct" ||
-                triviaStatus === "incorrect") &&
-                (() => {
-                  const q = triviaQuestions[currentTriviaIndex];
-                  if (!q) return null;
-
-                  return (
-                    <motion.div
-                      key={q.id}
-                      initial={{ opacity: 0, x: 12 }}
-                      animate={{ opacity: 1, x: 0 }}
-                      exit={{ opacity: 0, x: -12 }}
-                      className="space-y-6"
-                    >
-                      <div className="bg-white border border-[#1D2433]/10 rounded-2xl p-6 sm:p-8 space-y-6">
-                        <div className="flex items-center justify-between gap-2 text-sm">
-                          <span className="font-bold text-[#0F5C4D]">
-                            {q.pilarLabel}
-                          </span>
-                          <span className="font-mono text-[#5A6170] tabular-nums">
-                            {currentTriviaIndex + 1} de {triviaQuestions.length}
-                          </span>
-                        </div>
-
-                        <h2 className="font-display text-xl sm:text-2xl text-[#1D2433] font-semibold leading-snug">
-                          {q.question}
-                        </h2>
-
-                        <div className="space-y-3">
-                          {q.options.map((opt) => {
-                            const isSelected = selectedTriviaOption === opt.key;
-                            const isAnswered =
-                              triviaStatus === "correct" ||
-                              triviaStatus === "incorrect";
-                            const isCorrectOpt = opt.key === q.correctKey;
-
-                            let optionStyle =
-                              "border-[#1D2433]/12 bg-white hover:border-[#0F5C4D]/40";
-                            let badgeStyle =
-                              "border-[#1D2433]/15 text-[#1D2433]/70 bg-[#F6F7F8]";
-
-                            if (isSelected) {
-                              optionStyle =
-                                "border-2 border-[#0F5C4D] bg-[#0F5C4D]/[0.03]";
-                              badgeStyle =
-                                "bg-[#0F5C4D] text-white border-[#0F5C4D]";
-                            }
-
-                            if (isAnswered) {
-                              if (isCorrectOpt) {
-                                optionStyle =
-                                  "border-2 border-emerald-700 bg-emerald-50/50";
-                                badgeStyle =
-                                  "bg-emerald-700 text-white border-emerald-700";
-                              } else if (isSelected) {
-                                optionStyle =
-                                  "border-2 border-red-600 bg-red-50/50";
-                                badgeStyle =
-                                  "bg-red-600 text-white border-red-600";
-                              } else {
-                                optionStyle =
-                                  "border-[#1D2433]/8 bg-white opacity-60";
-                              }
-                            }
-
-                            return (
-                              <button
-                                key={opt.key}
-                                type="button"
-                                disabled={isAnswered}
-                                onClick={() => handleSelectTriviaOption(opt.key)}
-                                className={`w-full text-left p-4 rounded-xl border flex items-start gap-3.5 transition-colors cursor-pointer ${optionStyle}`}
-                              >
-                                <span
-                                  className={`w-6 h-6 rounded-md border text-sm font-bold flex items-center justify-center shrink-0 mt-0.5 ${badgeStyle}`}
-                                >
-                                  {opt.key}
-                                </span>
-                                <p className="text-sm text-[#1D2433]/85 leading-relaxed">
-                                  {opt.text}
-                                </p>
-                              </button>
-                            );
-                          })}
-                        </div>
-
-                        {triviaStatus === "playing" && (
-                          <div className="flex justify-end pt-2 border-t border-[#1D2433]/8">
-                            <button
-                              type="button"
-                              disabled={!selectedTriviaOption}
-                              onClick={handleVerifyTriviaAnswer}
-                              className={`px-7 py-3 rounded-[10px] text-sm font-bold inline-flex items-center gap-2 transition-colors ${
-                                selectedTriviaOption
-                                  ? "bg-[#1D2433] hover:bg-[#0F5C4D] text-white cursor-pointer"
-                                  : "bg-[#1D2433]/10 text-[#1D2433]/35 cursor-not-allowed"
-                              }`}
-                            >
-                              <span>Comprobar respuesta</span>
-                            </button>
-                          </div>
-                        )}
-                      </div>
-
-                      {(triviaStatus === "correct" ||
-                        triviaStatus === "incorrect") && (
-                        <motion.div
-                          initial={{ opacity: 0, y: 12 }}
-                          animate={{ opacity: 1, y: 0 }}
-                          className={`rounded-2xl p-6 sm:p-8 border space-y-4 ${
-                            triviaStatus === "correct"
-                              ? "bg-emerald-50/60 border-emerald-700/20"
-                              : "bg-red-50/60 border-red-600/20"
-                          }`}
-                        >
-                          <div className="flex items-center gap-3">
-                            {triviaStatus === "correct" ? (
-                              <Check className="w-5 h-5 text-emerald-700 shrink-0" />
-                            ) : (
-                              <X className="w-5 h-5 text-red-600 shrink-0" />
-                            )}
-                            <div>
-                              <h3 className="font-display text-base font-bold text-[#1D2433]">
-                                {triviaStatus === "correct"
-                                  ? "Correcto."
-                                  : `Incorrecto. La respuesta correcta es ${q.correctKey}.`}
-                              </h3>
-                              <p className="text-sm text-[#5A6170]">
-                                {q.evidenceLevel}
-                              </p>
-                            </div>
-                          </div>
-
-                          <p className="text-sm text-[#1D2433]/85 leading-relaxed">
-                            {q.reasoning}
-                          </p>
-
-                          <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
-                            {(() => {
-                              const foundArt = articles.find(
-                                (a) => a.id === q.linkedArticleId
-                              );
-                              if (!foundArt) return <span />;
-                              return (
-                                <button
-                                  type="button"
-                                  onClick={() => openArticle(foundArt)}
-                                  className="text-sm font-bold text-[#0F5C4D] hover:underline flex items-center gap-1.5 cursor-pointer"
-                                >
-                                  <BookOpen className="w-4 h-4" />
-                                  <span>Leer artículo: {q.linkedArticleTitle}</span>
-                                </button>
-                              );
-                            })()}
-
-                            <button
-                              type="button"
-                              onClick={handleNextTriviaQuestion}
-                              className="px-7 py-2.5 rounded-[10px] bg-[#1D2433] hover:bg-[#0F5C4D] text-white text-sm font-bold transition-colors cursor-pointer"
-                            >
-                              {currentTriviaIndex + 1 >= triviaQuestions.length
-                                ? "Finalizar"
-                                : "Siguiente"}
-                            </button>
-                          </div>
-                        </motion.div>
-                      )}
-                    </motion.div>
-                  );
-                })()}
-            </AnimatePresence>
-          </div>
         )}
 
         {/* VIEW 4: SOBRE MÍ */}

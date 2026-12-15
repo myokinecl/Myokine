@@ -232,11 +232,6 @@ export const PARA_HOY: Record<string, NonNullable<Article["paraHoy"]>> = {
     hacer: "Tranquilizar, explicar y ajustar expectativas, con un ejercicio suficiente y sostenido que la persona pueda hacer.",
     evitar: "Explicar el dolor solo desde la columna, sin mirar sueño, ánimo, miedo y trabajo.",
   },
-  "conceptos-actuales-ejercicio-pliometrico-2015": {
-    decir: "Antes de saltar vamos a preparar el cuerpo, para que los saltos sumen y no molesten.",
-    hacer: "Revisar criterios de entrada (sin dolor ni inflamación, rango completo, equilibrio en un pie y fuerza base) antes de partir.",
-    evitar: "Empezar con saltos en tejidos que todavía no están preparados.",
-  },
   "analgesia-ejercicio-meta-metaanalisis-2026": {
     decir: "No necesitas un programa perfecto: el ejercicio que disfrutes y puedas mantener ya te puede ayudar con el dolor.",
     hacer: "Partir con una dosis que la persona sienta posible y planificar cómo mantener el hábito cuando termine el programa.",
@@ -261,11 +256,6 @@ export const PARA_HOY: Record<string, NonNullable<Article["paraHoy"]>> = {
     decir: "¿Cómo le explicarías esto a alguien de tu familia?",
     hacer: "Mezclar la educación con el movimiento en la misma sesión, usar metáforas y adaptarla a lo que la persona necesita.",
     evitar: "Dar una charla aislada y asumir que con eso basta.",
-  },
-  "guia-dolor-lumbar-inespecifico-jama-2026": {
-    decir: "La mayoría de los dolores lumbares mejoran, y lo que más ayuda está en tus manos: moverte y retomar de a poco.",
-    hacer: "Explicar bien, acompañar y preguntarse antes de cada examen o remedio si va a cambiar lo que se hace.",
-    evitar: "Pedir una resonancia de rutina o indicar reposo.",
   },
   "ejercicio-no-compensa-sedentarismo-resistencia-ejercicio": {
     decir: "Entrenar es muy valioso, y moverte durante el día también suma. Las dos cosas cuentan.",

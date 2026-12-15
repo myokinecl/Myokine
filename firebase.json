@@ -69,6 +69,18 @@
         ]
       }
     ],
-    "cleanUrls": true
+    "cleanUrls": true,
+    "redirects": [
+      {
+        "source": "/articulo/guia-dolor-lumbar-inespecifico-jama-2026",
+        "destination": "/articulo/revision-dolor-lumbar-jama-2026",
+        "type": 301
+      },
+      {
+        "source": "/articulo/conceptos-actuales-ejercicio-pliometrico-2015",
+        "destination": "/articulo/pliometria-rehabilitacion-deportiva-davies",
+        "type": 301
+      }
+    ]
   }
 }

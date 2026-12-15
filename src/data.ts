@@ -1893,11 +1893,11 @@ Gran parte del modelo se apoya en estudios animales y en estudios transversales 
   {
     id: '24',
     slug: 'revision-dolor-lumbar-jama-2026',
-    title: 'Dolor Lumbar Inespecífico: Revisión de la evidencia en JAMA',
+    title: 'Dolor lumbar inespecífico: lo que dice la revisión de JAMA 2026',
     subtitle: 'Análisis de la evidencia sobre el dolor lumbar inespecífico: indicaciones de imágenes diagnósticas e intervenciones de primera línea.',
-    categoryType: 'paciente',
-    categoryValue: 'evidencia-dolor',
-    categoryLabel: '¿Qué dice la evidencia sobre mi dolor?',
+    categoryType: 'segmento',
+    categoryValue: 'columna-lumbar',
+    categoryLabel: 'Columna lumbar',
     audience: 'ambos',
     date: '04 de Agosto, 2026',
     author: 'Aidan G. Cashin, Roger Chou, Melissa B. Weimer, James H. McAuley (Adaptado por MyoKine)',
@@ -1946,7 +1946,24 @@ La revisión también recuerda que pocas banderas rojas sirven por sí solas; la
 
 Para estimar el riesgo de que el dolor se vuelva persistente existen herramientas como el **STarT Back Tool** (5 ítems que clasifican el riesgo psicosocial en bajo, medio o alto) y el **cuestionario Örebro**. No son perfectas, pero ayudan a decidir cuánta intervención necesita cada persona. Quien tiene bajo riesgo suele necesitar poco más que buena información; quien tiene alto riesgo se beneficia de un abordaje más intensivo.
 
-**Imágenes:** no se recomiendan de rutina. Los cambios degenerativos son casi igual de frecuentes en personas con y sin dolor (77,8% frente a 74,4% en un estudio de 3.369 adultos). Se reservan para déficit neurológico grave o progresivo, sospecha de condición seria o candidatos a cirugía.
+### Imágenes: cuándo sí y cuándo no
+
+La revisión es clara: **no se recomiendan radiografías, tomografías ni resonancias de rutina** en el dolor lumbar inespecífico, sin importar cuánto tiempo lleve. No mejoran los resultados clínicos y suelen encontrar hallazgos incidentales que llevan a más exámenes e intervenciones innecesarias.
+
+Un dato del propio artículo lo ilustra bien. En un estudio poblacional de 3.369 adultos, los cambios degenerativos en la resonancia aparecieron en el 77,8% de las personas con dolor lumbar y en el 74,4% de las personas sin dolor. La diferencia es mínima. En personas sin dolor, la degeneración discal pasó del 38,1% entre los 41 y 49 años al 81,9% entre los 60 y 68.
+
+Cuando estos hallazgos se interpretan como la causa del dolor ("tienes una discopatía", "tienes un disco abombado"), la persona puede ponerse más ansiosa, recibir un diagnóstico que no corresponde y terminar en tratamientos que no le sirven.
+
+La imagen sí tiene lugar en estas situaciones:
+
+- **Déficit neurológico grave o progresivo:** pérdida de fuerza, anestesia en silla de montar, retención urinaria.
+- **Sospecha de condición seria:** antecedente de cáncer, fiebre, trauma importante, cambios nuevos en vejiga o intestino.
+- **Síndrome de cauda equina:** afecta a muy pocas personas en atención primaria (cerca del 0,1%), pero requiere resonancia inmediata y evaluación urgente.
+- **Radiculopatía o estenosis** en alguien que es candidato a cirugía o a un procedimiento.
+
+También deja claro cuándo no hace falta: si no hay criterios de alarma, si el dolor mejoró tras un mes de tratamiento o si ya existe una imagen previa y nada ha cambiado.
+
+[[figura:lumbar-cuando-imagen]]
 
 ### El tratamiento
 
@@ -1975,6 +1992,22 @@ Un dato que llama la atención: el ejercicio estructurado o supervisado **no se 
 
 Los antiinflamatorios quedan en segunda línea. El paracetamol, los corticoides, los relajantes musculares y los antiepilépticos no se recomiendan en el crónico.
 
+### Fármacos: menos de lo que parece
+
+Aquí la revisión trae varias sorpresas para quienes crecieron con la idea de "paracetamol y reposo".
+
+**Paracetamol.** Ya no se considera de primera línea. En un ensayo con 1.652 adultos con dolor lumbar agudo, el tiempo de recuperación fue prácticamente igual con paracetamol en horario fijo, paracetamol según necesidad o placebo (alrededor de 17 días en todos los grupos). Tampoco se recomienda en el dolor crónico.
+
+**Antiinflamatorios (AINE).** Son el fármaco con mejor respaldo. Frente a placebo, en menos de dos semanas, reducen el dolor en unos 11 puntos sobre 100 y la discapacidad en unos 8 puntos. Es un efecto pequeño. Aumentan los efectos adversos gastrointestinales, y hay que usarlos con cuidado en personas mayores o con problemas renales, cardiovasculares o digestivos. En el dolor crónico quedan como opción de segunda línea.
+
+**Relajantes musculares.** Pueden ayudar algo en el dolor agudo, con más efectos adversos como mareo y somnolencia. En el crónico no se recomiendan.
+
+**Benzodiacepinas, corticoides y antiepilépticos** (como pregabalina o gabapentina). No se recomiendan para el dolor lumbar inespecífico crónico: no muestran beneficio y sí aumentan los efectos adversos.
+
+**Opioides.** Las guías no coinciden del todo, y la tendencia es restringirlos. NICE solo acepta opioides débiles en el dolor agudo si un AINE no se puede usar o no funcionó; la OMS y NICE no los recomiendan para el dolor crónico, y la ACP los reserva para casos graves que no responden a nada más.
+
+**Duloxetina.** Muestra una reducción pequeña del dolor en el dolor crónico, con más efectos adversos que el placebo.
+
 ### Qué me llevo como kinesiólogo
 
 Lo primero es la importancia de las palabras. Gran parte del tratamiento de primera línea es conversación: tranquilizar, explicar, ajustar expectativas. Eso no es "solo hablar"; es intervención.
@@ -1993,84 +2026,6 @@ Es una revisión narrativa que integra guías y metaanálisis. Muchos efectos de
         journal: 'JAMA',
         doi: '10.1001/jama.2026.9631',
         title: 'Low Back Pain: A Review'
-      }
-    ]
-  },
-  {
-    id: '23',
-    slug: 'conceptos-actuales-ejercicio-pliometrico-2015',
-    title: 'Conceptos actuales de ejercicio pliométrico: Del laboratorio a la clínica',
-    subtitle: 'Las fases del ciclo estiramiento-acortamiento, sus bases neurofisiológicas y cómo progresar la carga en rehabilitación deportiva.',
-    categoryType: 'tematica',
-    categoryValue: 'ciencias-deporte',
-    categoryLabel: 'Ciencias del deporte',
-    audience: 'clinico',
-    date: '29 de Julio, 2026',
-    author: 'George Davies, Bryan L. Riemann, Robert Manske (Adaptado por MyoKine)',
-    readingTime: 10,
-    summary: '¿Cuál es la base neurofisiológica y mecánica de la pliometría? Analizamos las fases de estiramiento excéntrico, amortiguación y contracción concéntrica, junto con el algoritmo sistemático de preparación y progresión clínica.',
-    pullQuote: 'La fase de amortiguación o "tiempo de rebote" es el secreto de la pliometría: si la transición excede el delay neurofisiológico, la energía elástica se disipa como calor, anulando el reflejo miotático.',
-    content: `El ejercicio pliométrico se ha convertido en un componente integral de las fases avanzadas y finales de la rehabilitación de lesiones musculoesqueléticas deportivas. A medida que el paciente se aproxima al retorno a la actividad (RTS), la pliometría ofrece el puente indispensable entre el entrenamiento de fuerza tradicional y las demandas balísticas, rápidas y multidireccionales del deporte. 
-
-Este artículo de revisión clínica resume la base fisiológica, biomecánica y neurofisiológica de los movimientos pliométricos, junto con criterios objetivos basados en evidencia para guiar su progresión y evitar lesiones por sobreuso.
-
----
-
-### 1. Las Tres Fases del Ciclo Estiramiento-Acortamiento (SSC)
-
-La pliometría se fundamenta en el **Ciclo Estiramiento-Acortamiento (SSC)**, un fenómeno neuro-mecánico donde una contracción muscular excéntrica (alargamiento activo) es seguida inmediatamente por una contracción concéntrica (acortamiento activo). Este ciclo consta de tres fases bien diferenciadas:
-
-1. **Fase Excéntrica (Pre-estiramiento):** El grupo músculo-tendinoso experimenta un estiramiento rápido que estimula los husos musculares y almacena energía elástica potencial en las estructuras no contráctiles del músculo (Componente Elástico en Serie, **SEC**, y Componente Elástico en Paralelo, **PEC**). Tres variables determinan la magnitud de la energía acumulada: la velocidad del estiramiento, el rango o amplitud del estiramiento y la fuerza aplicada.
-2. **Fase de Amortiguación (Tiempo de Rebote):** Es el intervalo que transcurre desde la finalización de la contracción excéntrica hasta el inicio de la concéntrica. También se conoce como *retardo electromecánico*. **Esta fase es la clave del rendimiento pliométrico.** Cuanto más corta sea la fase de amortiguación, más eficiente y potente será el movimiento posterior. Si este tiempo se prolonga, la energía elástica almacenada se disipa en forma de calor y el reflejo de estiramiento (miotático) se inhibe.
-3. **Fase Concéntrica (Acortamiento):** Es la fase de liberación de la fuerza acumulada. La energía elástica almacenada en el SEC se libera de forma de rebote elástico, sumándose a la fuerza contráctil concéntrica facilitada por la descarga refleja motora del huso muscular.
-
----
-
-### 2. Bases Fisiológicas y Reclutamiento de Fibras Rápidas
-
-A nivel celular, el sistema nervioso central recluta unidades motoras siguiendo el *principio del tamaño de Henneman*, donde las fibras musculares lentas (Tipo I) se activan ante esfuerzos leves o moderados, y las rápidas (Tipo IIa y IIb) ante esfuerzos mayores o veloces. 
-
-Dado que las fibras musculares rápidas de contracción rápida son las principales responsables del desarrollo de potencia y velocidad de contracción, la pliometría resulta indispensable debido a que aprovecha tres métodos biológicos para activarlas selectivamente:
-* **Esfuerzos de intensidad máxima:** Esfuerzos voluntarios que superen el 80% de la capacidad de contracción voluntaria máxima (MVC).
-* **Movimientos de alta velocidad:** El pre-estiramiento de baja amplitud y velocidad extrema recluta preferencialmente fibras Tipo II.
-* **Reflejo miotático:** La estimulación propioceptiva del huso muscular envía señales de alta frecuencia a través de las fibras aferentes Ia hacia el cordón espinal, estimulando una contracción eferente rápida y síncrona.
-
----
-
-### 3. Criterios de Entrada: Algoritmo de Preparación Clínica
-
-Iniciar un programa pliométrico de forma prematura en tejidos descondicionados o articulaciones con déficit de control neuromuscular incrementa drásticamente el riesgo de dolor, inflamación articular y lesiones de tendón. El estudio describe una serie de requisitos clínicos cuantitativos y cualitativos indispensables (Tabla 1):
-
-| Parámetro clínico | Criterio de Selección Requerido |
-| :--- | :--- |
-| **Dolor e Inflamación** | Ausencia absoluta de dolor e inflamación en extremidades inferiores. |
-| **Rango de Movimiento (ROM)** | ROM completo en todas las articulaciones involucradas. |
-| **Estabilidad Monopodal** | Mantener apoyo en un solo pie por **30 segundos** con ojos abiertos y 30 segundos con ojos cerrados sin compensaciones. |
-| **Fuerza de Base Requerida** | Capacidad de realizar sentadilla libre con **1.5 a 2.5 veces el peso corporal**, y/o realizar sentadillas con el **60% del peso corporal 5 veces en 5 segundos**. |
-| **Control Neuromuscular** | Patrón cualitativo de movimiento óptimo en la media sentadilla monopodal (sin valgo dinámico de rodilla o pérdida de eje lumbopélvico). |
-
----
-
-### 4. Dosificación, Volumen y Progresión de la Carga
-
-La pliometría es una intervención de alta tensión mecánica que requiere periodización científica. La calidad de cada repetición debe priorizarse siempre por encima de la cantidad. Si la técnica se deteriora debido a la fatiga neuromuscular, la sesión debe darse por finalizada.
-
-* **Frecuencia:** Se recomienda un descanso entre sesiones pliométricas de alta intensidad para permitir la recuperación.
-* **Progresión de Ejercicios:**
-  - *Principiante:* Saltos bipodales pequeños, rebotes de tobillo, saltos en el lugar.
-  - *Intermedio:* Saltos a cajón bajo, desplazamientos en zigzag.
-  - *Avanzado:* Saltos profundos desde cajón, saltos monopodales.
-
-### Conclusión
-Todo lo mencionado acá está respaldado por los papers que se dejan a continuación.
-- La pliometría ofrece una herramienta progresiva para la rehabilitación avanzada en el deporte.
-- Su aplicación requiere evaluación de criterios de entrada, control de volumen e intervalos de recuperación adecuados.`,
-    references: [
-      {
-        author: 'Davies G, Riemann BL, Manske R.',
-        year: '2015',
-        journal: 'International Journal of Sports Physical Therapy, 10(6):760-786',
-        title: 'Current concepts of plyometric exercise'
       }
     ]
   },
@@ -2562,95 +2517,6 @@ Explicar el dolor es una intervención. Pero esta revisión nos recuerda que las
         journal: 'Physiotherapy Theory and Practice',
         doi: '10.1080/09593985.2016.1194646',
         title: 'The efficacy of pain neuroscience education on musculoskeletal pain: A systematic review of the literature'
-      }
-    ]
-  },
-  {
-    id: '17',
-    slug: 'guia-dolor-lumbar-inespecifico-jama-2026',
-    title: 'Manejo del dolor lumbar inespecífico: Desmontando el sobreuso de imágenes y fármacos',
-    subtitle: 'La revisión de Aidan Cashin y Roger Chou en JAMA (2026) resume lo que recomiendan las guías: educación, movimiento y menos medicalización.',
-    categoryType: 'segmento',
-    categoryValue: 'columna-lumbar',
-    categoryLabel: 'Columna lumbar',
-    audience: 'ambos',
-    date: '29 de Junio, 2026',
-    author: 'Aidan G. Cashin, Roger Chou & Col.',
-    readingTime: 7,
-    summary: '¿Tu resonancia lumbar muestra "desgaste"? Una revisión en JAMA (2026) recuerda que alrededor del 90 % de los dolores lumbares son inespecíficos, y que lo que más ayuda es mantenerse activo y evitar exámenes de rutina.',
-    pullQuote: 'El dolor lumbar inespecífico es una condición heterogénea y de excelente pronóstico en agudo si evitamos la trampa de la patologización, el reposo y la cascada inútil de fármacos e imágenes de rutina.',
-    content: `Cuando a alguien le duele la espalda, lo primero que suele pedir es un examen o un remedio. Es comprensible: queremos ver qué pasa y queremos que deje de doler. Pero en el dolor lumbar inespecífico, que es la gran mayoría de los casos, esas dos cosas ayudan bastante menos de lo que creemos.
-
-La revisión de Aidan Cashin, Roger Chou, Melissa Weimer y James McAuley publicada en *JAMA* (2026) reúne la evidencia y las guías de Estados Unidos (ACP), Reino Unido (NICE) y la Organización Mundial de la Salud. En este artículo me enfoco en dos temas donde más nos equivocamos: las imágenes y los fármacos.
-
-### Primero, de qué hablamos
-
-Alrededor del 90% de las personas que consultan por dolor lumbar tienen dolor **inespecífico**. Eso significa que no se asocia a una condición concreta como radiculopatía, estenosis, fractura, espondiloartritis axial, infección o cáncer. No es un diagnóstico de descarte vago: es la categoría más común y, en general, la de mejor pronóstico.
-
-Según su duración se clasifica en agudo (menos de 6 semanas), subagudo (6 a 12 semanas) y crónico (más de 12 semanas).
-
-### Imágenes: cuándo sí y cuándo no
-
-La revisión es clara: **no se recomiendan radiografías, tomografías ni resonancias de rutina** en el dolor lumbar inespecífico, sin importar cuánto tiempo lleve. No mejoran los resultados clínicos y suelen encontrar hallazgos incidentales que llevan a más exámenes e intervenciones innecesarias.
-
-Un dato del propio artículo lo ilustra bien. En un estudio poblacional de 3.369 adultos, los cambios degenerativos en la resonancia aparecieron en el 77,8% de las personas con dolor lumbar y en el 74,4% de las personas sin dolor. La diferencia es mínima. En personas sin dolor, la degeneración discal pasó del 38,1% entre los 41 y 49 años al 81,9% entre los 60 y 68.
-
-Cuando estos hallazgos se interpretan como la causa del dolor ("tienes una discopatía", "tienes un disco abombado"), la persona puede ponerse más ansiosa, recibir un diagnóstico que no corresponde y terminar en tratamientos que no le sirven.
-
-La imagen sí tiene lugar en estas situaciones:
-
-- **Déficit neurológico grave o progresivo:** pérdida de fuerza, anestesia en silla de montar, retención urinaria.
-- **Sospecha de condición seria:** antecedente de cáncer, fiebre, trauma importante, cambios nuevos en vejiga o intestino.
-- **Síndrome de cauda equina:** afecta a muy pocas personas en atención primaria (cerca del 0,1%), pero requiere resonancia inmediata y evaluación urgente.
-- **Radiculopatía o estenosis** en alguien que es candidato a cirugía o a un procedimiento.
-
-También deja claro cuándo no hace falta: si no hay criterios de alarma, si el dolor mejoró tras un mes de tratamiento o si ya existe una imagen previa y nada ha cambiado.
-
-[[figura:lumbar-cuando-imagen]]
-
-### Fármacos: menos de lo que parece
-
-Aquí la revisión trae varias sorpresas para quienes crecieron con la idea de "paracetamol y reposo".
-
-**Paracetamol.** Ya no se considera de primera línea. En un ensayo con 1.652 adultos con dolor lumbar agudo, el tiempo de recuperación fue prácticamente igual con paracetamol en horario fijo, paracetamol según necesidad o placebo (alrededor de 17 días en todos los grupos). Tampoco se recomienda en el dolor crónico.
-
-**Antiinflamatorios (AINE).** Son el fármaco con mejor respaldo. Frente a placebo, en menos de dos semanas, reducen el dolor en unos 11 puntos sobre 100 y la discapacidad en unos 8 puntos. Es un efecto pequeño. Aumentan los efectos adversos gastrointestinales, y hay que usarlos con cuidado en personas mayores o con problemas renales, cardiovasculares o digestivos. En el dolor crónico quedan como opción de segunda línea.
-
-**Relajantes musculares.** Pueden ayudar algo en el dolor agudo, con más efectos adversos como mareo y somnolencia. En el crónico no se recomiendan.
-
-**Benzodiacepinas, corticoides y antiepilépticos** (como pregabalina o gabapentina). No se recomiendan para el dolor lumbar inespecífico crónico: no muestran beneficio y sí aumentan los efectos adversos.
-
-**Opioides.** Las guías no coinciden del todo, y la tendencia es restringirlos. NICE solo acepta opioides débiles en el dolor agudo si un AINE no se puede usar o no funcionó; la OMS y NICE no los recomiendan para el dolor crónico, y la ACP los reserva para casos graves que no responden a nada más.
-
-**Duloxetina.** Muestra una reducción pequeña del dolor en el dolor crónico, con más efectos adversos que el placebo.
-
-### Entonces, ¿qué sí ayuda?
-
-Lo primero, para cualquier duración, es lo que la revisión llama manejo inicial:
-
-- Tranquilizar: explicar que es poco probable una enfermedad seria.
-- Conversar sobre el tiempo esperado de recuperación.
-- Mantenerse activo, seguir con las actividades habituales (incluido el trabajo) y evitar el reposo prolongado.
-- Automanejo: calor local para aliviar y dosificar la actividad, manteniéndola o aumentándola de a poco.
-
-En el dolor agudo se suman calor, manipulación, masaje o acupuntura, con beneficios pequeños y de corto plazo. En el crónico, el centro es el **ejercicio** (cualquier tipo que la persona disfrute y pueda sostener), las terapias psicológicas como la terapia cognitivo-conductual y, para casos más complejos, la rehabilitación multidisciplinaria.
-
-### Lo que esto cambia en la práctica
-
-Para el paciente, el mensaje es tranquilizador: la mayoría mejora, una imagen rara vez cambia el plan y los remedios tienen un rol acotado. Lo que más pesa está en sus manos: moverse, retomar de a poco y entender lo que pasa.
-
-Para el clínico, el desafío es otro. Pedir una resonancia o recetar algo es rápido; explicar bien y acompañar toma más tiempo. Pero es lo que la evidencia respalda. Antes de cada examen o fármaco, vale la pena preguntarse: ¿esto va a cambiar lo que hago o solo va a calmar la incertidumbre de hoy?
-
-### Un límite a considerar
-
-Es una revisión narrativa basada en guías y metaanálisis, no un estudio nuevo. Muchos efectos son pequeños y las guías no siempre coinciden. Aun así, en lo esencial (no imágenes de rutina, menos fármacos, más educación y movimiento) el acuerdo es amplio.`,
-    references: [
-      {
-        author: 'Cashin AG, Chou R, Weimer MB, McAuley JH.',
-        year: '2026',
-        journal: 'JAMA',
-        doi: '10.1001/jama.2026.9631',
-        title: 'Low Back Pain: A Review'
       }
     ]
   },
