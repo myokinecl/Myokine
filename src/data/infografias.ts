@@ -30,6 +30,15 @@ import img29 from '../assets/images/infografias/29-por-que-sigue-doliendo.jpg';
 import img30 from '../assets/images/infografias/30-sentirte-capaz.jpg';
 import img31 from '../assets/images/infografias/31-lo-que-esperas-cuenta.jpg';
 import img32 from '../assets/images/infografias/32-aceptar-no-es-resignarse.jpg';
+import img33 from '../assets/images/infografias/33-dolor-de-cuello.jpg';
+import img34 from '../assets/images/infografias/34-ciatica.jpg';
+import img35 from '../assets/images/infografias/35-esguince-de-tobillo.jpg';
+import img36 from '../assets/images/infografias/36-dolor-de-talon.jpg';
+import img37 from '../assets/images/infografias/37-moverse-para-no-caerse.jpg';
+import img38 from '../assets/images/infografias/38-codo-de-tenista.jpg';
+import img39 from '../assets/images/infografias/39-las-palabras-tambien-tratan.jpg';
+import img40 from '../assets/images/infografias/40-hipopresivos.jpg';
+import img41 from '../assets/images/infografias/41-embarazo-y-ejercicio.jpg';
 
 export interface Infografia {
   id: string;
@@ -370,5 +379,95 @@ export const INFOGRAFIAS: Infografia[] = [
     image: img32,
     description: "Dejar de poner la vida en pausa hasta que el dolor se vaya, y volver de a poco a lo que te importa.",
     downloadName: 'MyoKine-aceptar-no-es-resignarse.jpg',
+  },
+  {
+    id: 'inf-33',
+    relatedCategories: ['columna-cervical'],
+    slug: "dolor-de-cuello",
+    title: "Tu cuello es más fuerte de lo que crees",
+    topic: "Cuello",
+    image: img33,
+    description: "Lo que muestra una resonancia de cuello en personas sin dolor y por qué fortalecer ayuda más que solo estirar.",
+    downloadName: 'MyoKine-dolor-de-cuello.jpg',
+  },
+  {
+    id: 'inf-34',
+    relatedCategories: ['columna-lumbar'],
+    slug: "ciatica",
+    title: "Cuando el dolor baja por la pierna",
+    topic: "Ciática",
+    image: img34,
+    description: "La mayoría mejora en un año. Qué ayuda, qué no y cuándo consultar de urgencia.",
+    downloadName: 'MyoKine-ciatica.jpg',
+  },
+  {
+    id: 'inf-35',
+    relatedCategories: ['tobillo-pie', 'retorno-deporte'],
+    slug: "esguince-de-tobillo",
+    title: "Esguince de tobillo: qué hacer",
+    topic: "Tobillo",
+    image: img35,
+    description: "El plan por etapas según la guía: menos reposo, más ejercicio y cómo evitar que se repita.",
+    downloadName: 'MyoKine-esguince-de-tobillo.jpg',
+  },
+  {
+    id: 'inf-36',
+    relatedCategories: ['tobillo-pie'],
+    slug: "dolor-de-talon",
+    title: "Dolor de talón: cargar ayuda",
+    topic: "Pie",
+    image: img36,
+    description: "Un ejercicio de fuerza simple para la fascitis plantar, día por medio.",
+    downloadName: 'MyoKine-dolor-de-talon.jpg',
+  },
+  {
+    id: 'inf-37',
+    relatedCategories: ['etapas-vida', 'entrenamiento-fuerza'],
+    slug: "moverse-para-no-caerse",
+    title: "Moverse para no caerse",
+    topic: "Personas mayores",
+    image: img37,
+    description: "El ejercicio reduce las caídas. Qué entrenar: equilibrio, tareas de la vida diaria y fuerza.",
+    downloadName: 'MyoKine-moverse-para-no-caerse.jpg',
+  },
+  {
+    id: 'inf-38',
+    relatedCategories: ['codo-muneca'],
+    slug: "codo-de-tenista",
+    title: "Codo de tenista: decide con información",
+    topic: "Codo",
+    image: img38,
+    description: "Lo que pasa a largo plazo con la infiltración de corticoide y qué preguntar antes de decidir.",
+    downloadName: 'MyoKine-codo-de-tenista.jpg',
+  },
+  {
+    id: 'inf-39',
+    relatedCategories: ['rehabilitacion-razonamiento', 'salud-mental'],
+    slug: "las-palabras-tambien-tratan",
+    title: "Las palabras también tratan",
+    topic: "Para clínicos",
+    image: img39,
+    description: "Cómo lo que decimos en la consulta cambia el miedo, las expectativas y la confianza.",
+    downloadName: 'MyoKine-las-palabras-tambien-tratan.jpg',
+  },
+  {
+    id: 'inf-40',
+    relatedCategories: ['entrenamiento-fuerza'],
+    slug: "hipopresivos",
+    title: "Hipopresivos: lo que se sabe",
+    topic: "Hipopresivos",
+    image: img40,
+    description: "Qué muestran las revisiones sobre suelo pélvico, cintura y dolor lumbar, y qué elegir según tu objetivo.",
+    downloadName: 'MyoKine-hipopresivos.jpg',
+  },
+  {
+    id: 'inf-41',
+    relatedCategories: ['etapas-vida'],
+    slug: "embarazo-y-ejercicio",
+    title: "Moverte en el embarazo",
+    topic: "Embarazo",
+    image: img41,
+    description: "Moverse es seguro y trae beneficios: menos diabetes gestacional, menos dolor lumbar y nada de daño para el bebé.",
+    downloadName: 'MyoKine-embarazo-y-ejercicio.jpg',
   },
 ];

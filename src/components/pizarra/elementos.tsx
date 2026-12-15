@@ -1281,6 +1281,28 @@ function Valores({ it }: { it: Item }) {
   );
 }
 
+// ---------- Señales de alarma ----------
+function Alarmas({ it }: { it: Item }) {
+  const { w, h } = base(it);
+  const senales: string[] = (it.d.senales || []).slice(0, 4);
+  let y = 104;
+  const out: ReactNode[] = [];
+  senales.forEach((t, k) => {
+    const ls = lineas(t, 44).slice(0, 2);
+    out.push(<circle key={"c" + k} cx={44} cy={y + 12} r={9} fill={C.rojo} />);
+    ls.forEach((l, j) => out.push(<T key={k + "-" + j} x={66} y={y + 20 + j * 30} s={23} w={600}>{l}</T>));
+    y += 22 + ls.length * 30;
+  });
+  return (
+    <Tarjeta w={w} h={h} titulo={it.d.titulo}>
+      {out}
+      {lineas(it.d.frase || "", 56).slice(0, 2).map((l, k) => (
+        <T key={"f" + k} x={28} y={y + 34 + k * 28} s={19} c={C.ink2}>{l}</T>
+      ))}
+    </Tarjeta>
+  );
+}
+
 export function Elemento({ it }: { it: Item }) {
   switch (it.kind) {
     case "cuerpo": return <Cuerpo it={it} />;
@@ -1317,5 +1339,6 @@ export function Elemento({ it }: { it: Item }) {
     case "seguimiento": return <Seguimiento it={it} />;
     case "expectativas": return <Expectativas it={it} />;
     case "valores": return <Valores it={it} />;
+    case "alarmas": return <Alarmas it={it} />;
   }
 }

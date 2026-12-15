@@ -12,6 +12,14 @@ export interface Tema {
 
 export const TEMAS: Tema[] = [
   {
+    id: "lesiones-etapas",
+    miniatura: "Señales de alarma: ciática",
+    nombre: "Lesiones y etapas de la vida",
+    ayuda: "Cuello, ciática, esguince y personas mayores: plan, señales de alarma y seguimiento",
+    plantillas: ["Dolor de cuello", "Ciática", "Esguince de tobillo", "Moverse para no caerse"],
+    items: ["Señales de alarma: ciática", "Señales de alarma: cuello", "Señales de alarma: tobillo", "Personas sin dolor: cuello", "¿Cómo va tu tobillo?", "¿Qué tan seguro te sientes?"],
+  },
+  {
     id: "confianza",
     miniatura: "Lo que influye hoy en tu dolor",
     nombre: "Confianza y aceptación",

@@ -358,7 +358,7 @@ export function Editor({ it, set }: { it: Item; set: Set }) {
     case "hallazgos":
       return (
         <div className="space-y-4">
-          <Opciones label="Zona" value={d.zona} opts={Object.keys(HALLAZGOS).map((k) => [k, k === "lumbar" ? "Columna" : k === "hombro" ? "Hombro" : "Rodilla"] as [string, string])} onChange={(v) => up({ zona: v })} />
+          <Opciones label="Zona" value={d.zona} opts={Object.keys(HALLAZGOS).map((k) => [k, k === "lumbar" ? "Columna" : k === "hombro" ? "Hombro" : k === "cuello" ? "Cuello" : "Rodilla"] as [string, string])} onChange={(v) => up({ zona: v })} />
           <Texto label="Frase de abajo" area value={d.frase} onChange={(v) => up({ frase: v })} />
           <p className="text-[14px] text-[#5A6170]">Las cifras vienen de revisiones sistemáticas y no se editan. La fuente queda en el gráfico.</p>
         </div>
@@ -534,6 +534,14 @@ export function Editor({ it, set }: { it: Item; set: Set }) {
           <Lista label="Lo que ha dejado de hacer por el dolor (máx. 4)" items={d.deje} max={4} onChange={(v) => up({ deje: v })} />
           <Texto label="Un paso pequeño esta semana" area value={d.paso} onChange={(v) => up({ paso: v })} />
           <Texto label="Frase de abajo" value={d.frase} onChange={(v) => up({ frase: v })} />
+        </div>
+      );
+    case "alarmas":
+      return (
+        <div className="space-y-5">
+          <Texto label="Título" value={d.titulo} onChange={(v) => up({ titulo: v })} />
+          <Lista label="Señales (máx. 4)" items={d.senales} max={4} onChange={(v) => up({ senales: v })} />
+          <Texto label="Frase de abajo" area value={d.frase} onChange={(v) => up({ frase: v })} />
         </div>
       );
     case "plandescanso":

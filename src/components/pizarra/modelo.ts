@@ -35,7 +35,8 @@ export type Kind =
   | "rutinasueno"
   | "seguimiento"
   | "expectativas"
-  | "valores";
+  | "valores"
+  | "alarmas";
 
 export interface Item {
   id: string;
@@ -184,6 +185,13 @@ export const HALLAZGOS: Record<string, { titulo: string; edades: string[]; filas
     nota: "6.112 hombros en 30 estudios. El aumento con la edad fue parecido en personas con y sin dolor.",
     fuente: "Teunis et al. · J Shoulder Elbow Surg 2014",
   },
+  cuello: {
+    titulo: "Disco del cuello abombado en personas sin dolor",
+    edades: ["Hombres 20–29", "Mujeres 20–29", "Todas 20–70"],
+    filas: [{ n: "Disco abombado", v: [73, 78, 88] }],
+    nota: "1.211 personas sin síntomas, de 20 a 70 años, con resonancia de cuello.",
+    fuente: "Nakashima et al. · Spine 2015",
+  },
   rodilla: {
     titulo: "Cambios en la rodilla de personas sin dolor",
     edades: ["Menos de 40 años", "40 años o más"],
@@ -274,6 +282,32 @@ export const SEGUIMIENTOS: Record<string, { titulo: string; pregunta: string; fi
     frase: "La confianza crece haciendo: cada logro pequeño cuenta.",
     fuente: "Basado en Bandura, 1977, y Martinez-Calderon y colaboradores, 2018",
   },
+  equilibrio: {
+    titulo: "¿Qué tan seguro te sientes?",
+    pregunta: "Del 1 al 10, ¿qué tan seguro te sientes de hacerlo sin caerte?",
+    filas: [
+      { n: "Levantarme de la silla", q: "Sin apoyarme en los brazos" },
+      { n: "Escaleras", q: "Subir y bajar un piso" },
+      { n: "Caminar afuera", q: "En la calle o el parque" },
+      { n: "Agacharme", q: "Recoger algo del suelo" },
+    ],
+    alta: "buena",
+    frase: "Entrenar el equilibrio y la fuerza es de lo que más protege de las caídas.",
+    fuente: "Basado en Sherrington y colaboradores, 2019",
+  },
+  tobillo: {
+    titulo: "¿Cómo va tu tobillo?",
+    pregunta: "Del 1 al 10, ¿qué tan bien lo haces hoy?",
+    filas: [
+      { n: "Caminar", q: "Sin cojear" },
+      { n: "Equilibrio", q: "30 segundos en un pie" },
+      { n: "Saltar", q: "Saltos suaves en el lugar" },
+      { n: "Cambios de dirección", q: "Correr y girar" },
+    ],
+    alta: "buena",
+    frase: "Que ya no te duela no significa que esté listo: terminamos el plan.",
+    fuente: "Basado en Vuurberg y colaboradores, 2018",
+  },
   vivir: {
     titulo: "¿Cuánto estás viviendo lo que te importa?",
     pregunta: "Del 1 al 10, ¿cuánto espacio le das hoy?",
@@ -288,6 +322,25 @@ export const SEGUIMIENTOS: Record<string, { titulo: string; pregunta: string; fi
     fuente: "Basado en Hughes y colaboradores, 2017",
   },
 };
+/** Señales que justifican consultar pronto o de urgencia, por zona. */
+export const ALARMAS: Record<string, { titulo: string; senales: string[]; frase: string }> = {
+  ciatica: {
+    titulo: "Consulta de urgencia si aparece",
+    senales: ["Pérdida de fuerza en la pierna que va en aumento", "Adormecimiento en la zona entre las piernas", "Cambios nuevos para orinar o controlar el intestino"],
+    frase: "Son poco frecuentes, pero no se esperan.",
+  },
+  cuello: {
+    titulo: "Consulta pronto si aparece",
+    senales: ["Pérdida de fuerza en brazos o manos", "Torpeza nueva al usar las manos", "Dificultad para caminar o pérdida de equilibrio"],
+    frase: "Son poco frecuentes. Si no están, el dolor de cuello se trabaja moviéndose.",
+  },
+  tobillo: {
+    titulo: "Consulta para descartar fractura si",
+    senales: ["No puedes apoyar el pie ni dar unos pasos", "El dolor está justo sobre el hueso", "La hinchazón o el dolor aumentan día a día"],
+    frase: "Si no están, el tobillo se recupera mejor moviéndolo de a poco.",
+  },
+};
+
 export const datosSeguimiento = (preset?: string) => {
   const p = SEGUIMIENTOS[preset || "influye"] || SEGUIMIENTOS.influye;
   return {
@@ -497,6 +550,10 @@ export function datosIniciales(kind: Kind, preset?: string): any {
         yo: "Explicarte qué pasa y ajustar el plan contigo",
         frase: "Lo que esperas también cuenta. Por eso lo conversamos.",
       };
+    case "alarmas": {
+      const z = ALARMAS[preset || "ciatica"] ? preset || "ciatica" : "ciatica";
+      return { zona: z, ...ALARMAS[z], senales: [...ALARMAS[z].senales] };
+    }
     case "valores":
       return {
         titulo: "Lo que te importa",
@@ -581,6 +638,8 @@ export function base(it: Item): { w: number; h: number } {
       return { w: 720, h: 560 };
     case "seguimiento":
       return { w: 760, h: altoSeguimiento(it.d) };
+    case "alarmas":
+      return { w: 720, h: 110 + (it.d.senales || []).slice(0, 4).reduce((a: number, t: string) => a + 22 + lineas(t, 44).slice(0, 2).length * 30, 0) + 30 + lineas(it.d.frase || "", 56).slice(0, 2).length * 28 + 30 };
     case "expectativas":
       return { w: 760, h: 880 };
     case "valores":
@@ -647,6 +706,7 @@ export const CATALOGO: { grupo: string; items: Entrada[] }[] = [
       { kind: "hallazgos", preset: "lumbar", nombre: "Personas sin dolor: columna", ayuda: "Cambios en la imagen según la edad" },
       { kind: "hallazgos", preset: "hombro", nombre: "Personas sin dolor: hombro", ayuda: "Manguito rotador según la edad" },
       { kind: "hallazgos", preset: "rodilla", nombre: "Personas sin dolor: rodilla", ayuda: "Cartílago y menisco según la edad" },
+      { kind: "hallazgos", preset: "cuello", nombre: "Personas sin dolor: cuello", ayuda: "Disco abombado en la resonancia" },
       { kind: "traductor", nombre: "Traductor del informe", ayuda: "Palabras que asustan, en simple" },
     ],
   },
@@ -658,6 +718,16 @@ export const CATALOGO: { grupo: string; items: Entrada[] }[] = [
       { kind: "expectativas", nombre: "Lo que esperas", ayuda: "Qué espera, qué es más probable y quién hace qué" },
       { kind: "valores", nombre: "Lo que te importa", ayuda: "Lo que dejó de hacer y un paso pequeño" },
       { kind: "seguimiento", preset: "vivir", nombre: "¿Cuánto estás viviendo lo que te importa?", ayuda: "Nota por área de la vida, y cómo cambia" },
+    ],
+  },
+  {
+    grupo: "Lesiones y etapas de la vida",
+    items: [
+      { kind: "alarmas", preset: "ciatica", nombre: "Señales de alarma: ciática", ayuda: "Cuándo consultar de urgencia" },
+      { kind: "alarmas", preset: "cuello", nombre: "Señales de alarma: cuello", ayuda: "Cuándo consultar pronto" },
+      { kind: "alarmas", preset: "tobillo", nombre: "Señales de alarma: tobillo", ayuda: "Cuándo descartar una fractura" },
+      { kind: "seguimiento", preset: "tobillo", nombre: "¿Cómo va tu tobillo?", ayuda: "Caminar, equilibrio, saltar y girar en el tiempo" },
+      { kind: "seguimiento", preset: "equilibrio", nombre: "¿Qué tan seguro te sientes?", ayuda: "Confianza para no caerse en tareas diarias" },
     ],
   },
   {
@@ -751,6 +821,56 @@ export interface Plantilla {
 }
 
 export const PLANTILLAS: Plantilla[] = [
+  {
+    nombre: "Dolor de cuello",
+    ayuda: "Lo que muestra la imagen en personas sin dolor, el plan y las señales de alarma (2 hojas)",
+    formato: "vertical",
+    items: [
+      { kind: "titulo", x: 60, y: 46, s: 0.85, d: { texto: "Tu cuello es más fuerte de lo que crees" } },
+      { kind: "hallazgos", preset: "cuello", x: 60, y: 260, s: 1.33 },
+    ],
+    mas: [[
+      { kind: "plan", x: 60, y: 60, s: 1.5, d: { titulo: "Lo que vamos a hacer", items: ["Entender tu imagen sin asustarte", "Fortalecer cuello, espalda alta y brazos", "Seguir moviéndote cada día", "Ajustar la carga según cómo respondes"] } },
+      { kind: "alarmas", preset: "cuello", x: 60, y: 760, s: 1.33 },
+    ]],
+  },
+  {
+    nombre: "Ciática",
+    ayuda: "Cómo suele evolucionar, señales de alarma y lo que esperas (2 hojas)",
+    formato: "vertical",
+    items: [
+      { kind: "titulo", x: 60, y: 46, s: 0.85, d: { texto: "Cuando el dolor baja por la pierna" } },
+      { kind: "nota", x: 60, y: 270, s: 1.6, d: { texto: "Más de la mitad de las personas mejora en un año." } },
+      { kind: "alarmas", preset: "ciatica", x: 60, y: 560, s: 1.33 },
+    ],
+    mas: [[
+      { kind: "expectativas", x: 52, y: 60, s: 1.28 },
+    ]],
+  },
+  {
+    nombre: "Esguince de tobillo",
+    ayuda: "Plan por etapas, señales de alarma y seguimiento de la vuelta (2 hojas)",
+    formato: "vertical",
+    items: [
+      { kind: "plan", x: 60, y: 60, s: 1.5, d: { titulo: "Tu plan por etapas", items: ["Primeros días: proteger y bajar la hinchazón", "Volver a apoyar y caminar pronto", "Equilibrio, fuerza y saltos de a poco", "Volver al deporte, con tobillera si te la indican"] } },
+      { kind: "alarmas", preset: "tobillo", x: 60, y: 760, s: 1.33 },
+    ],
+    mas: [[
+      { kind: "seguimiento", preset: "tobillo", x: 52, y: 60, s: 1.28 },
+    ]],
+  },
+  {
+    nombre: "Moverse para no caerse",
+    ayuda: "Confianza en tareas diarias y qué entrenar (2 hojas)",
+    formato: "vertical",
+    items: [
+      { kind: "seguimiento", preset: "equilibrio", x: 52, y: 60, s: 1.28 },
+    ],
+    mas: [[
+      { kind: "plan", x: 60, y: 60, s: 1.5, d: { titulo: "Qué vamos a entrenar", items: ["Equilibrio, con apoyo cerca", "Levantarse y sentarse de la silla", "Subir y bajar un escalón", "Fuerza de piernas, de a poco"] } },
+      { kind: "nota", x: 60, y: 820, s: 1.3, d: { texto: "El ejercicio redujo las caídas en un 23%, y hasta un 34% combinando equilibrio y fuerza." } },
+    ]],
+  },
   {
     nombre: "Por qué sigue doliendo",
     ayuda: "Lo que influye hoy en el dolor, la alarma sensible y qué vamos a trabajar (2 hojas)",

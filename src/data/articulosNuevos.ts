@@ -2027,6 +2027,8 @@ Los autores son honestos: no hay evidencia de alta calidad todavía. Pero la dir
 3. **Fortalecer de a poco**: cuello, escápulas y brazos, con una carga que la persona tolere.
 4. **Seguir moviéndose**: el cuello necesita movimiento, no un collar.
 
+Y si quieres algo para mandarle a la persona, está la infografía [Tu cuello es más fuerte de lo que crees](#/infografias/dolor-de-cuello).
+
 **Si eres paciente:** que tu resonancia diga "abombamiento" no significa que tu cuello esté dañado. Es uno de los hallazgos más comunes que existen.
 
 **Si eres clínico:** si tu plan para el dolor de cuello crónico es solo estirar y masajear, vale la pena sumar fuerza.
@@ -2117,6 +2119,8 @@ Hay señales que no se pueden esperar: pérdida de fuerza que avanza en la piern
 
 Mantenerse activo dentro de lo que el dolor permite, entender qué está pasando y moverse de forma progresiva. Lo conté con más detalle en el artículo sobre [dolor lumbar inespecífico](#/articulo/revision-dolor-lumbar-jama-2026).
 
+Y si quieres algo para mandarle a la persona, está la infografía [Cuando el dolor baja por la pierna](#/infografias/ciatica).
+
 **Si eres paciente:** que te baje dolor por la pierna no significa que tu nervio esté dañado para siempre. La mayoría mejora.
 
 **Si eres clínico:** pregunta cuánto cree la persona que va a durar su dolor. Es un dato pronóstico, y además es algo que podemos trabajar.
@@ -2192,6 +2196,8 @@ Queda reservada para quienes no responden a un tratamiento con ejercicio complet
 
 Para prevenir un nuevo esguince, la guía recomienda considerar el **uso de tobillera**. Y el ejercicio que se hace en la recuperación es también la mejor forma de llegar preparado al regreso.
 
+Y si quieres algo para mandarle a la persona, está la infografía [Esguince de tobillo: qué hacer](#/infografias/esguince-de-tobillo).
+
 **Si eres paciente:** que ya no te duela no significa que tu tobillo esté listo. Termina el plan de ejercicios, sobre todo si vuelves a un deporte.
 
 **Si eres clínico:** el esguince merece el mismo plan de carga progresiva que cualquier otra lesión: equilibrio, fuerza, saltos y gestos del deporte.
@@ -2251,6 +2257,8 @@ Es decir: la fuerza ayudó a **mejorar más rápido**, y al final ambos grupos l
 ### Por qué esto importa
 
 Tres meses de diferencia es mucho para alguien que cojea cada mañana. Y el ejercicio es simple, barato y se hace en la casa, día por medio. Además calza con lo que sabemos de los tendones y otros tejidos: **se adaptan a la carga** (lo conté en el artículo sobre [tendinopatía rotuliana](#/articulo/tendinopatia-rotuliana-carga-progresiva-breda-2021)).
+
+Y si quieres algo para mandarle a la persona, está la infografía [Dolor de talón: cargar ayuda](#/infografias/dolor-de-talon).
 
 **Si eres paciente:** el dolor de talón suele mejorar. Moverte y cargar el pie de forma progresiva puede ayudarte más que el reposo.
 
@@ -2314,6 +2322,8 @@ Coombes y colaboradores (2013), en Australia, incluyeron a **165 personas** con 
 Dos cosas. La primera: **la mayoría de las personas mejora con el tiempo**, incluso con una infiltración de placebo. La segunda: la infiltración de corticoide puede **aliviar al principio, pero se asoció a peores resultados y más recaídas a largo plazo**.
 
 No significa que nunca se use. Significa que la persona merece conocer los dos lados antes de decidir.
+
+Y si quieres algo para mandarle a la persona, está la infografía [Codo de tenista: decide con información](#/infografias/codo-de-tenista).
 
 **Si eres paciente:** si te ofrecen una infiltración para el codo, pregunta qué pasa a los meses y al año, no solo en la primera semana.
 
@@ -2390,6 +2400,8 @@ Los efectos adversos fueron, en su mayoría, leves. Un detalle útil: con la evi
 
 Esto se conecta con lo que conté sobre [potencia y pliometría en personas mayores](#/articulo/pliometria-potencia-personas-mayores) y con [sentirse capaz](#/articulo/autoeficacia-sentirse-capaz-dolor): el miedo a caer también se trabaja entrenando.
 
+Y si quieres algo para mandarle a la persona, está la infografía [Moverse para no caerse](#/infografias/moverse-para-no-caerse).
+
 **Si eres paciente o familiar:** moverse menos no protege. Entrenar equilibrio y fuerza sí.
 
 **Si eres clínico:** si el programa de una persona mayor no incluye equilibrio desafiante, le falta la parte que más protege de las caídas.
@@ -2463,6 +2475,8 @@ Esto se conecta con varias cosas que ya vimos:
 3. **Evito las etiquetas que asustan** sin necesidad, y si tengo que usar un término técnico, lo explico.
 4. **Soy honesto sin alarmar.** No se trata de prometer lo que no sé, sino de elegir palabras que no agreguen miedo.
 5. **Pregunto qué entendió.** Lo que yo dije y lo que la persona escuchó no siempre es lo mismo.
+
+Y si quieres algo para compartir con colegas, está la infografía [Las palabras también tratan](#/infografias/las-palabras-tambien-tratan).
 
 **Si eres paciente:** si un profesional usa una palabra que te asusta, pregunta qué significa y qué tan frecuente es. Muchas veces la respuesta tranquiliza.
 
@@ -2543,6 +2557,8 @@ Los ejercicios hipopresivos combinan **posturas y una técnica de respiración**
 ### Entonces, ¿sirven o no?
 
 Lo honesto es decir que **todavía no lo sabemos bien**. No hay base sólida para recomendarlos como tratamiento. Para el suelo pélvico, el **entrenamiento específico de esos músculos** sigue siendo la primera opción. Y para el dolor lumbar, lo que mejor respaldo tiene es el **ejercicio progresivo que la persona disfrute** (lo conté en el artículo sobre [dolor lumbar](#/articulo/revision-dolor-lumbar-jama-2026)).
+
+Y si quieres algo para mandarle a la persona, está la infografía [Hipopresivos: lo que se sabe](#/infografias/hipopresivos).
 
 **Si eres paciente:** si te gustan los hipopresivos y te hacen sentir bien, no tienes por qué dejarlos. Solo ten claro que no reemplazan un entrenamiento del suelo pélvico ni un programa de ejercicio para la espalda.
 
@@ -2649,6 +2665,8 @@ Es muy frecuente: **más de dos tercios** de las embarazadas tienen dolor lumbar
 4. **Explicar que el dolor lumbar y pélvico es frecuente** y que moverse suele ayudar.
 
 **Si estás embarazada:** salvo que tu equipo de salud te haya indicado lo contrario, moverte es una de las mejores cosas que puedes hacer por ti y por tu bebé.
+
+Y si quieres algo para mandarle a la persona, está la infografía [Moverte en el embarazo](#/infografias/embarazo-y-ejercicio).
 
 **Si eres clínico:** el embarazo no es una razón para dejar de entrenar, sino para adaptar el entrenamiento.
 
