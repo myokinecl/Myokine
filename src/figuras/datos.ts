@@ -901,6 +901,173 @@ const LISTA: Figura[] = [
       },
     ],
   },
+  {
+    id: "cuello-resonancia-sin-dolor",
+    tipo: "cifras",
+    titulo: "Lo que muestra una resonancia de cuello en personas sin dolor",
+    bajada: "1.211 personas sin síntomas, de 20 a 70 años.",
+    fuente: "Nakashima y colaboradores · Spine 2015",
+    items: [
+      { valor: "88%", texto: "tenía abombamiento de algún disco del cuello" },
+      { valor: "3 de 4", texto: "personas de 20 a 29 años ya lo tenía" },
+    ],
+  },
+  {
+    id: "ciatica-trayectorias",
+    tipo: "cifras",
+    titulo: "Cómo evoluciona el dolor que baja por la pierna",
+    bajada: "609 personas que consultaron en atención primaria, seguidas durante un año.",
+    fuente: "Ogollah y colaboradores · Arthritis Care Res 2018",
+    items: [
+      { valor: "58%", texto: "dolor leve que fue mejorando" },
+      { valor: "26%", texto: "dolor moderado que se mantuvo" },
+      { valor: "13%", texto: "dolor fuerte que se mantuvo" },
+      { valor: "3%", texto: "dolor fuerte que mejoró mucho" },
+    ],
+  },
+  {
+    id: "esguince-que-hacer",
+    tipo: "lista",
+    titulo: "Esguince de tobillo: qué dice la guía",
+    bajada: "Actualización de la guía holandesa basada en evidencia.",
+    fuente: "Vuurberg y colaboradores · BJSM 2018",
+    columnas: [
+      {
+        titulo: "Lo que ayuda",
+        puntos: [
+          "Evaluarlo de nuevo a los 4 o 5 días",
+          "Venda funcional o tobillera más ejercicio",
+          "Ejercicio guiado antes que terapias pasivas",
+          "Tobillera para prevenir que se repita",
+        ],
+      },
+      {
+        titulo: "Con cuidado",
+        tono: "gris",
+        puntos: [
+          "Inmovilizar solo por poco tiempo",
+          "Antiinflamatorios: alivian, pero podrían frenar la recuperación",
+          "Cirugía solo si el ejercicio bien hecho no funcionó",
+        ],
+      },
+    ],
+  },
+  {
+    id: "fascitis-fuerza-vs-estiramiento",
+    tipo: "lista",
+    titulo: "Dolor de talón: fuerza frente a estiramiento",
+    bajada: "48 personas con fascitis plantar confirmada por ecografía; ambos grupos usaron plantillas.",
+    fuente: "Rathleff y colaboradores · Scand J Med Sci Sports 2015",
+    columnas: [
+      {
+        titulo: "Fuerza con carga alta",
+        puntos: [
+          "Elevación de talón en una pierna, con una toalla bajo los dedos",
+          "Día por medio, subiendo la carga",
+          "A los 3 meses: 29 puntos mejor en función del pie",
+        ],
+      },
+      {
+        titulo: "Estiramiento diario",
+        tono: "gris",
+        puntos: [
+          "Estiramiento específico de la fascia",
+          "Todos los días",
+          "Al año, los dos grupos quedaron parecidos",
+        ],
+      },
+    ],
+  },
+  {
+    id: "caidas-ejercicio",
+    tipo: "cifras",
+    titulo: "Ejercicio y caídas en personas mayores",
+    bajada: "108 ensayos con más de 23 mil personas de 60 años o más.",
+    fuente: "Sherrington y colaboradores · Cochrane 2019",
+    items: [
+      { valor: "1 de 3", texto: "personas mayores de 65 que viven en su casa se cae cada año" },
+      { valor: "-23%", texto: "caídas con cualquier tipo de ejercicio" },
+      { valor: "-34%", texto: "caídas al combinar equilibrio, ejercicios funcionales y fuerza" },
+    ],
+  },
+  {
+    id: "epicondilalgia-infiltracion",
+    tipo: "barras",
+    titulo: "Codo de tenista: infiltración de corticoide frente a placebo",
+    bajada: "165 personas con más de 6 semanas de dolor. Resultados al año.",
+    fuente: "Coombes y colaboradores · JAMA 2013",
+    series: ["Corticoide", "Placebo"],
+    unidad: "%",
+    max: 100,
+    items: [
+      { label: "Recuperadas o mucho mejor", valores: [83, 96] },
+      { label: "El dolor volvió", valores: [54, 12] },
+    ],
+  },
+  {
+    id: "lenguaje-frases",
+    tipo: "lista",
+    titulo: "Las palabras se quedan",
+    bajada: "Lo que dice un profesional puede seguir influyendo años después.",
+    fuente: "Basado en Darlow 2013 y Stewart y Loftus 2018",
+    columnas: [
+      {
+        titulo: "Frases que suelen asustar",
+        tono: "gris",
+        puntos: [
+          "\"Tienes la columna de una persona de 80\"",
+          "\"Ese disco está gastado\"",
+          "\"Cuídate, no hagas fuerza\"",
+        ],
+      },
+      {
+        titulo: "Frases que dan confianza",
+        puntos: [
+          "\"Lo que ves es normal para tu edad\"",
+          "\"Tu espalda es fuerte y se adapta\"",
+          "\"Vamos a volver a cargarla de a poco\"",
+        ],
+      },
+    ],
+  },
+  {
+    id: "hipopresivos-evidencia",
+    tipo: "lista",
+    titulo: "Hipopresivos: lo que se dice y lo que muestran los estudios",
+    bajada: "Cinco revisiones sistemáticas entre 2018 y 2025.",
+    fuente: "Ruiz de Viñaspre 2018 · Jacomo 2020 · Katz 2024 · Martins Rodrigues 2024 · Hernandez-Lucas 2025",
+    columnas: [
+      {
+        titulo: "Lo que se dice",
+        tono: "gris",
+        puntos: [
+          "Que reducen la cintura y aplanan el abdomen",
+          "Que fortalecen el suelo pélvico",
+          "Que sirven para el dolor lumbar",
+        ],
+      },
+      {
+        titulo: "Lo que muestran los estudios",
+        puntos: [
+          "Pocos estudios, con alto riesgo de sesgo",
+          "Para el suelo pélvico, rinden menos que el entrenamiento específico",
+          "No hay base sólida para recomendarlos todavía",
+        ],
+      },
+    ],
+  },
+  {
+    id: "embarazo-ejercicio-cifras",
+    tipo: "cifras",
+    titulo: "Moverse durante el embarazo",
+    bajada: "Revisiones con más de 100 estudios cada una.",
+    fuente: "Davenport y colaboradores · BJSM 2018",
+    items: [
+      { valor: "38%", texto: "menos probabilidad de diabetes gestacional con ejercicio" },
+      { valor: "140 min", texto: "de caminata rápida a la semana, o algo equivalente, para al menos un 25% menos de riesgo" },
+      { valor: "39%", texto: "menos probabilidad de un bebé de más de 4 kilos, sin más partos prematuros ni bajo peso" },
+    ],
+  },
 ];
 
 export const FIGURAS: Record<string, Figura> = Object.fromEntries(LISTA.map((f) => [f.id, f]));

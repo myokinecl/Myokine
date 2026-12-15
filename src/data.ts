@@ -48,7 +48,8 @@ export const CATEGORIES = {
     { value: 'sueno', label: 'Sueño y recuperación', desc: 'Cómo dormir influye en el dolor, la recuperación y el rendimiento.' },
     { value: 'salud-mental', label: 'Mente, estrés y dolor', desc: 'Estrés, descanso, miedo y pensamientos, y cómo se viven en el cuerpo. Psicología aplicada a la kinesiología.' },
     { value: 'ciencias-deporte', label: 'Ciencias del deporte', desc: 'Monitoreo de carga interna y externa, fisiología del rendimiento.' },
-    { value: 'fisiologia-clinica', label: 'Fisiología clínica del ejercicio', desc: 'Fitness cardiorrespiratorio, pasos diarios y ejercicio en enfermedades crónicas.' }
+    { value: 'fisiologia-clinica', label: 'Fisiología clínica del ejercicio', desc: 'Fitness cardiorrespiratorio, pasos diarios y ejercicio en enfermedades crónicas.' },
+    { value: 'etapas-vida', label: 'Etapas de la vida', desc: 'Embarazo, personas mayores y cómo adaptar el ejercicio en cada etapa.' }
   ],
   paciente: [
     { value: 'evidencia-dolor', label: '¿Qué dice la evidencia sobre mi dolor?', desc: 'Hallazgos explicados en simple, para que entiendas tu proceso.' },

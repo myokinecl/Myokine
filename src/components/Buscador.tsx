@@ -65,14 +65,36 @@ const SINONIMOS: Record<string, string[]> = {
   atendiendo: ["atencion", "consulta"],
   atienden: ["atencion", "consulta"],
   profesional: ["atencion", "consulta"],
+  hipopresivo: ["hipopresivos", "suelo", "pelvico", "abdomen"],
+  hipopresivos: ["hipopresivo", "suelo", "pelvico", "abdomen"],
+  abdomen: ["hipopresivos", "abdominal", "core"],
+  guata: ["abdomen", "hipopresivos"],
+  embarazo: ["embarazada", "gestacional", "prenatal"],
+  embarazada: ["embarazo", "gestacional", "prenatal"],
+  mayor: ["mayores", "caidas", "equilibrio"],
+  mayores: ["caidas", "equilibrio"],
+  abuelo: ["mayores", "caidas"],
+  abuela: ["mayores", "caidas"],
+  caida: ["caidas", "equilibrio", "mayores"],
+  caidas: ["equilibrio", "mayores"],
+  codo: ["epicondilalgia", "tenista"],
+  tenista: ["codo", "epicondilalgia"],
+  epicondilitis: ["epicondilalgia", "codo", "tenista"],
+  infiltracion: ["corticoide", "infiltracion"],
+  palabras: ["lenguaje", "confianza"],
+  lenguaje: ["palabras", "confianza"],
+  pierna: ["ciatica", "irradiado"],
+  doble: ["esguince"],
+  torci: ["esguince"],
+  torcido: ["esguince"],
 };
 
-const STOP = new Set(["el", "la", "los", "las", "de", "del", "y", "a", "en", "me", "mi", "que", "por", "con", "un", "una", "es", "se", "al", "lo", "como", "para", "si", "no", "puedo", "tengo", "duele", "duelen", "hay", "mucho", "muy", "cuando", "porque", "esta", "estoy", "le", "su", "mis", "o"]);
+const STOP = new Set(["el", "la", "los", "las", "de", "del", "y", "a", "en", "me", "mi", "que", "por", "con", "un", "una", "es", "se", "al", "lo", "como", "para", "si", "no", "puedo", "tengo", "duele", "duelen", "hacer", "puedo", "hay", "mucho", "muy", "cuando", "porque", "esta", "estoy", "le", "su", "mis", "o"]);
 
 /** Palabras que aparecen en casi todo: suman poco y no bastan solas para mostrar un resultado. */
 const DEBILES = new Set(["dolor", "dolore"]);
 
-const NO_RECORTAR = new Set(["plantar", "fascitis", "talon", "cuello", "cervical", "ciatica", "ciatico", "esguince"]);
+const NO_RECORTAR = new Set(["codo", "tenista", "embarazo", "mayores", "plantar", "fascitis", "talon", "cuello", "cervical", "ciatica", "ciatico", "esguince"]);
 
 /** Raíz simple: "moverme" encuentra "moverte", "explico" encuentra "explicar". */
 const raiz = (w: string) => (w.length > 5 ? w.slice(0, w.length - 2) : w);

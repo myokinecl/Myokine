@@ -1974,5 +1974,729 @@ Me quedo con que una buena consulta no se mide por cuántas cosas te hicieron, s
         title: 'Patient satisfaction with musculoskeletal physical therapy care: a systematic review'
       }
     ]
+  },
+  {
+    id: '80',
+    slug: 'dolor-de-cuello-que-ayuda',
+    title: 'Dolor de cuello: lo que muestra la imagen y lo que de verdad ayuda',
+    subtitle: 'Casi 9 de cada 10 personas sin dolor tienen algún disco del cuello abombado. Qué significa eso y qué ejercicios tienen mejor respaldo cuando el dolor se alarga.',
+    categoryType: 'tematica',
+    categoryValue: 'columna-cervical',
+    categoryLabel: 'Columna cervical',
+    audience: 'ambos',
+    date: '14 de Diciembre, 2026',
+    author: 'Lukas · MyoKine',
+    readingTime: 6,
+    summary: 'Los cambios en los discos del cuello son muy frecuentes en personas sin dolor, incluso a los 20 años. Cuando el dolor de cuello se alarga, el ejercicio de fuerza para cuello, escápulas y brazos es lo que tiene mejor respaldo; estirar solo, no tanto.',
+    pullQuote: 'Un disco abombado en la resonancia es lo más común del mundo. Lo que cambia tu dolor es lo que haces con tu cuello, no la foto.',
+    paraHoy: {
+      decir: 'Lo que salió en tu resonancia también aparece en la mayoría de las personas sin dolor. Vamos a fortalecer tu cuello y tu espalda alta para que tolere más.',
+      hacer: 'Incluir ejercicios de fuerza para cuello, escápulas y brazos, y no quedarse solo en estirar.',
+      evitar: 'Explicar el dolor de cuello con el abombamiento de un disco, o pedir reposo con collar.',
+    },
+    content: `El dolor de cuello es una de las consultas más frecuentes. Muchas veces llega acompañado de una resonancia con palabras como "protrusión" o "abombamiento discal", y la persona sale convencida de que su cuello está dañado.
+
+### Lo que muestra la imagen en personas sin dolor
+
+Un estudio japonés (Nakashima y colaboradores, 2015) hizo resonancia de cuello a **1.211 personas sin ningún síntoma**, de 20 a 70 años. El **87,6% tenía algún disco abombado**. Y no era cosa de la edad: entre los 20 y los 29 años ya lo tenía el 73,3% de los hombres y el 78% de las mujeres.
+
+Hallazgos más importantes, como que el disco presione la médula, fueron poco frecuentes (5,3%) y aumentaban después de los 50 años.
+
+[[figura:cuello-resonancia-sin-dolor]]
+
+Esto no quiere decir que la imagen nunca sirva. Si hay pérdida de fuerza que avanza, torpeza en las manos, problemas para caminar u otras señales de alarma, hay que estudiar más. Pero un abombamiento por sí solo, en alguien con dolor de cuello, dice poco.
+
+Lo conté también para la [espalda baja](#/articulo/paradoja-imagenologia-lumbar) y para el [hombro y la rodilla](#/articulo/hombro-rodilla-imagen-personas-sin-dolor): pasa lo mismo.
+
+### Qué ayuda cuando el dolor se alarga
+
+Una revisión Cochrane (Gross y colaboradores, 2015) reunió **27 ensayos** sobre ejercicio en dolor de cuello. Lo que encontró:
+
+- En el **dolor de cuello crónico**, los ejercicios de **fuerza para cuello, escápulas y brazos** mejoraron el dolor de forma moderada a grande al terminar el tratamiento y en el corto plazo (evidencia de calidad moderada).
+- Combinar **fuerza y estiramiento** también mejoró el dolor y la función.
+- **Estirar solo**, hacer ejercicios de respiración o acondicionamiento general **podrían no cambiar** el dolor ni la función (evidencia de baja calidad).
+- En la **cefalea que viene del cuello**, los ejercicios de fuerza y resistencia de cuello y escápulas también ayudaron.
+- En el **dolor de cuello agudo**, no encontraron estudios suficientes.
+
+Los autores son honestos: no hay evidencia de alta calidad todavía. Pero la dirección es clara: **fortalecer funciona mejor que solo estirar**.
+
+### Cómo lo bajo a la consulta
+
+1. **Explicar la imagen** en contexto, sin alarmar.
+2. **Descartar señales de alarma**: pérdida de fuerza que avanza, alteraciones al caminar, síntomas que no calzan.
+3. **Fortalecer de a poco**: cuello, escápulas y brazos, con una carga que la persona tolere.
+4. **Seguir moviéndose**: el cuello necesita movimiento, no un collar.
+
+**Si eres paciente:** que tu resonancia diga "abombamiento" no significa que tu cuello esté dañado. Es uno de los hallazgos más comunes que existen.
+
+**Si eres clínico:** si tu plan para el dolor de cuello crónico es solo estirar y masajear, vale la pena sumar fuerza.
+
+### Lo que me llevo
+
+Me quedo con que el cuello es mucho más fuerte de lo que la gente cree, y que una imagen mal explicada puede asustar más que el dolor mismo.
+
+### Límites
+
+- El estudio de resonancias se hizo en población japonesa; las cifras pueden variar en otros grupos.
+- La revisión Cochrane no encontró evidencia de alta calidad y los ensayos usaron ejercicios y dosis muy distintos.
+- La guía clínica de la APTA (Blanpied y colaboradores, 2017) entrega recomendaciones más detalladas que no resumí aquí.`,
+    references: [
+      {
+        author: 'Nakashima H, Yukawa Y, Suda K, Yamagata M, Ueta T, Kato F.',
+        year: '2015',
+        journal: 'Spine, 40(6):392-398',
+        doi: '10.1097/BRS.0000000000000775',
+        title: 'Abnormal findings on magnetic resonance images of the cervical spines in 1211 asymptomatic subjects'
+      },
+      {
+        author: 'Gross A, Kay TM, Paquin JP, et al.',
+        year: '2015',
+        journal: 'Cochrane Database of Systematic Reviews, 1:CD004250',
+        doi: '10.1002/14651858.CD004250.pub5',
+        title: 'Exercises for mechanical neck disorders'
+      },
+      {
+        author: 'Blanpied PR, Gross AR, Elliott JM, et al.',
+        year: '2017',
+        journal: 'Journal of Orthopaedic & Sports Physical Therapy, 47(7):A1-A83',
+        doi: '10.2519/jospt.2017.0302',
+        title: 'Neck Pain: Revision 2017'
+      }
+    ]
+  },
+  {
+    id: '81',
+    slug: 'ciatica-dolor-que-baja-por-la-pierna',
+    title: 'Ciática: qué pasa con el dolor que baja por la pierna',
+    subtitle: 'Un estudio siguió durante un año a 609 personas con dolor de espalda y pierna. Cómo suele evolucionar, y por qué lo que crees sobre tu recuperación pesa tanto.',
+    categoryType: 'tematica',
+    categoryValue: 'columna-lumbar',
+    categoryLabel: 'Columna lumbar',
+    audience: 'ambos',
+    date: '14 de Diciembre, 2026',
+    author: 'Lukas · MyoKine',
+    readingTime: 6,
+    summary: 'Más de la mitad de las personas con dolor de espalda y pierna mejora en un año. Pensar que el problema va a durar mucho fue uno de los factores que más se asoció a no mejorar.',
+    pullQuote: 'Lo que crees sobre cuánto va a durar tu dolor también forma parte del pronóstico.',
+    paraHoy: {
+      decir: 'La mayoría de las personas con este dolor mejora con el tiempo. Vamos a acompañar ese proceso y a revisar juntos cualquier señal que haya que mirar más de cerca.',
+      hacer: 'Preguntar cuánto cree la persona que va a durar su dolor, y conversar las señales de alarma que justifican consultar de urgencia.',
+      evitar: 'Hablar de "nervio pinzado" o "aplastado" como algo que no tiene vuelta.',
+    },
+    content: `"Me baja el dolor por la pierna" es una frase que asusta. Muchas personas lo asocian a una hernia, a un nervio "pinzado" y, de ahí, a una cirugía. Pero lo que sabemos sobre cómo evoluciona es bastante más tranquilizador.
+
+### Qué es la ciática
+
+Se le dice ciática al dolor que va desde la espalda baja hacia la pierna, muchas veces por debajo de la rodilla, porque hay una raíz nerviosa irritada. No todo dolor de espalda que se extiende a la pierna es ciática, pero se parecen y se manejan de forma parecida al inicio.
+
+### Cómo evoluciona
+
+El estudio ATLAS, en el Reino Unido, siguió durante un año a **609 personas** que consultaron a su médico de cabecera por dolor de espalda y pierna (Konstantinou y colaboradores, 2018). A los 12 meses, **el 55% había mejorado** de forma importante, tanto en el grupo total como en quienes tenían ciática.
+
+Otro análisis del mismo grupo (Ogollah y colaboradores, 2018) mostró que no todas las personas siguen el mismo camino:
+
+[[figura:ciatica-trayectorias]]
+
+La mayoría (58%) tenía un dolor leve que fue mejorando. Un grupo menor se mantuvo con dolor moderado o fuerte, y un 3% partió con dolor fuerte y mejoró mucho.
+
+### Lo que se asoció a no mejorar
+
+En el estudio ATLAS, tres factores se relacionaron con peor evolución:
+
+- **Llevar más tiempo con dolor en la pierna.**
+- **Atribuir muchos otros síntomas al dolor.**
+- **Creer que el problema va a durar mucho.** Este fue de los más fuertes.
+
+Ese último punto me parece clave. Lo que la persona cree sobre su recuperación no es un detalle: se asocia a cómo le va. Y esa creencia muchas veces se forma con lo que escucha en la consulta (lo conté en [Las palabras también tratan](#/articulo/lenguaje-confianza-en-la-consulta)).
+
+### Cuándo consultar de urgencia
+
+Hay señales que no se pueden esperar: pérdida de fuerza que avanza en la pierna, adormecimiento en la zona genital o entre las piernas, o cambios nuevos para orinar o controlar el intestino. Ante eso, hay que consultar de inmediato.
+
+### Qué ayuda
+
+Mantenerse activo dentro de lo que el dolor permite, entender qué está pasando y moverse de forma progresiva. Lo conté con más detalle en el artículo sobre [dolor lumbar inespecífico](#/articulo/revision-dolor-lumbar-jama-2026).
+
+**Si eres paciente:** que te baje dolor por la pierna no significa que tu nervio esté dañado para siempre. La mayoría mejora.
+
+**Si eres clínico:** pregunta cuánto cree la persona que va a durar su dolor. Es un dato pronóstico, y además es algo que podemos trabajar.
+
+### Lo que me llevo
+
+Me quedo con que el pronóstico no está solo en la columna: también está en lo que la persona espera y en cómo se lo explicamos.
+
+### Límites
+
+- El estudio ATLAS es de atención primaria en el Reino Unido; en personas derivadas a especialistas el panorama puede ser distinto.
+- "Mejorar" se definió como reducir al menos un 30% la discapacidad; algunas personas mejoraron, pero siguieron con síntomas.
+- Son estudios de pronóstico: muestran asociaciones, no causas.`,
+    references: [
+      {
+        author: 'Konstantinou K, Dunn KM, Ogollah R, et al.',
+        year: '2018',
+        journal: 'The Spine Journal, 18(6):1030-1040',
+        doi: '10.1016/j.spinee.2017.10.071',
+        title: 'Prognosis of sciatica and back-related leg pain in primary care: the ATLAS cohort'
+      },
+      {
+        author: 'Ogollah RO, Konstantinou K, Stynes S, Dunn KM.',
+        year: '2018',
+        journal: 'Arthritis Care & Research, 70(12):1840-1848',
+        doi: '10.1002/acr.23556',
+        title: 'Determining one-year trajectories of low-back-related leg pain in primary care patients: growth mixture modeling of a prospective cohort study'
+      }
+    ]
+  },
+  {
+    id: '82',
+    slug: 'esguince-de-tobillo-que-hacer',
+    title: 'Esguince de tobillo: qué hacer y qué no, según la guía',
+    subtitle: 'El esguince es una de las lesiones más frecuentes y una de las que más se repite. Lo que recomienda la guía clínica sobre evaluarlo, tratarlo y evitar que vuelva.',
+    categoryType: 'tematica',
+    categoryValue: 'tobillo-pie',
+    categoryLabel: 'Tobillo y pie',
+    audience: 'ambos',
+    date: '14 de Diciembre, 2026',
+    author: 'Lukas · MyoKine',
+    readingTime: 5,
+    summary: 'Inmovilizar poco tiempo, proteger con venda o tobillera y, sobre todo, hacer ejercicio guiado. Los antiinflamatorios con cuidado, y la cirugía solo si el ejercicio bien hecho no funcionó.',
+    pullQuote: 'Un esguince no se "cura" con reposo. Se recupera con ejercicio, y así también se evita que se repita.',
+    paraHoy: {
+      decir: 'Lo más importante para que tu tobillo quede bien y no se vuelva a doblar es el ejercicio, no el reposo.',
+      hacer: 'Reevaluar el tobillo a los 4 o 5 días y armar un plan de ejercicio progresivo con equilibrio, fuerza y vuelta al deporte.',
+      evitar: 'Dejar el tobillo inmovilizado por semanas o darlo por recuperado cuando deja de doler.',
+    },
+    content: `"Es solo un esguince" es una frase que se escucha mucho. El problema es que, mal manejado, un esguince puede repetirse una y otra vez. Una actualización de la guía clínica holandesa (Vuurberg y colaboradores, 2018) resume qué sí y qué no.
+
+[[figura:esguince-que-hacer]]
+
+### Evaluar en el momento justo
+
+La guía dice que la gravedad del daño en los ligamentos se evalúa mejor con un **examen físico a los 4 o 5 días** de la lesión. En las primeras horas, el dolor y la hinchazón hacen que el examen sea menos confiable.
+
+### Tratar: menos reposo, más ejercicio
+
+- **Inmovilizar por poco tiempo** puede ayudar a bajar el dolor y la hinchazón.
+- Después, lo que más beneficia es **usar venda funcional o tobillera combinada con un programa de ejercicio**.
+- La guía prefiere el **ejercicio supervisado** por sobre las terapias pasivas, porque ayuda a recuperar la estabilidad del tobillo.
+
+### Los antiinflamatorios, con cuidado
+
+Pueden usarse para bajar el dolor y la hinchazón, pero la guía advierte que no están libres de complicaciones y que **podrían frenar el proceso natural de recuperación**.
+
+### La cirugía, al final
+
+Queda reservada para quienes no responden a un tratamiento con ejercicio completo y bien hecho.
+
+### Evitar que se repita
+
+Para prevenir un nuevo esguince, la guía recomienda considerar el **uso de tobillera**. Y el ejercicio que se hace en la recuperación es también la mejor forma de llegar preparado al regreso.
+
+**Si eres paciente:** que ya no te duela no significa que tu tobillo esté listo. Termina el plan de ejercicios, sobre todo si vuelves a un deporte.
+
+**Si eres clínico:** el esguince merece el mismo plan de carga progresiva que cualquier otra lesión: equilibrio, fuerza, saltos y gestos del deporte.
+
+### Lo que me llevo
+
+Me quedo con que el esguince es una lesión "común" que se trata mal justamente por eso. Tomárselo en serio es lo que evita que se repita.
+
+### Límites
+
+- La guía es holandesa y algunas recomendaciones dependen del sistema de salud.
+- Lo que resumo viene del resumen de la guía; el texto completo trae más detalle sobre pruebas, tiempos y tipos de ejercicio.`,
+    references: [
+      {
+        author: 'Vuurberg G, Hoorntje A, Wink LM, et al.',
+        year: '2018',
+        journal: 'British Journal of Sports Medicine, 52(15):956',
+        doi: '10.1136/bjsports-2017-098106',
+        title: 'Diagnosis, treatment and prevention of ankle sprains: update of an evidence-based clinical guideline'
+      }
+    ]
+  },
+  {
+    id: '83',
+    slug: 'fascitis-plantar-dolor-de-talon-fuerza',
+    title: 'Fascitis plantar: por qué la fuerza puede ayudar más que estirar',
+    subtitle: 'Un ensayo comparó estirar todos los días con un ejercicio de fuerza con carga alta día por medio. Qué encontró y cómo usarlo en la consulta.',
+    categoryType: 'tematica',
+    categoryValue: 'tobillo-pie',
+    categoryLabel: 'Tobillo y pie',
+    audience: 'ambos',
+    date: '14 de Diciembre, 2026',
+    author: 'Lukas · MyoKine',
+    readingTime: 5,
+    summary: 'Un ejercicio simple de fuerza, la elevación de talón en una pierna con una toalla bajo los dedos, mejoró la función del pie más rápido que estirar. Al año, ambos grupos quedaron parecidos.',
+    pullQuote: 'La fascia también se adapta a la carga. A veces lo que necesita no es estirarla, sino cargarla bien.',
+    paraHoy: {
+      decir: 'Este dolor suele mejorar. Un ejercicio de fuerza simple, hecho día por medio, puede ayudarte a mejorar más rápido.',
+      hacer: 'Enseñar la elevación de talón en una pierna con una toalla bajo los dedos e ir subiendo la carga.',
+      evitar: 'Quedarse solo con estiramientos y reposo cuando el dolor de talón no mejora.',
+    },
+    content: `El dolor en la planta del pie, cerca del talón, sobre todo en los primeros pasos de la mañana, es muy frecuente. La recomendación clásica ha sido estirar. Pero hay evidencia de que cargar puede servir más.
+
+### El estudio
+
+Rathleff y colaboradores (2015) reclutaron a **48 personas con fascitis plantar confirmada por ecografía**. Todas usaron plantillas. Un grupo hizo **estiramiento específico de la fascia todos los días**. El otro hizo un **ejercicio de fuerza con carga alta día por medio**: elevación de talón en una pierna, con una toalla enrollada bajo los dedos, subiendo la carga de forma progresiva.
+
+[[figura:fascitis-fuerza-vs-estiramiento]]
+
+### Qué encontraron
+
+- A los **3 meses**, el grupo de fuerza tenía una función del pie **29 puntos mejor** que el grupo de estiramiento, en un cuestionario de función del pie.
+- Al mes, a los 6 meses y al año, **no hubo diferencias** entre los grupos.
+
+Es decir: la fuerza ayudó a **mejorar más rápido**, y al final ambos grupos llegaron a un punto parecido.
+
+### Por qué esto importa
+
+Tres meses de diferencia es mucho para alguien que cojea cada mañana. Y el ejercicio es simple, barato y se hace en la casa, día por medio. Además calza con lo que sabemos de los tendones y otros tejidos: **se adaptan a la carga** (lo conté en el artículo sobre [tendinopatía rotuliana](#/articulo/tendinopatia-rotuliana-carga-progresiva-breda-2021)).
+
+**Si eres paciente:** el dolor de talón suele mejorar. Moverte y cargar el pie de forma progresiva puede ayudarte más que el reposo.
+
+**Si eres clínico:** si tu plan es solo estirar, considera sumar fuerza con carga alta. Ajusta la dificultad para que el dolor durante el ejercicio sea tolerable.
+
+### Lo que me llevo
+
+Me quedo con que no hace falta elegir entre estirar o cargar para siempre. Pero si la persona quiere mejorar antes, la fuerza tiene a su favor este ensayo.
+
+### Límites
+
+- Es un ensayo con solo 48 personas.
+- Ambos grupos usaron plantillas, así que no sabemos qué pasa con la fuerza sola.
+- Al año no hubo diferencias: la ventaja fue en la velocidad de mejoría.`,
+    references: [
+      {
+        author: 'Rathleff MS, Mølgaard CM, Fredberg U, et al.',
+        year: '2015',
+        journal: 'Scandinavian Journal of Medicine & Science in Sports, 25(3):e292-e300',
+        doi: '10.1111/sms.12313',
+        title: 'High-load strength training improves outcome in patients with plantar fasciitis: a randomized controlled trial with 12-month follow-up'
+      }
+    ]
+  },
+  {
+    id: '84',
+    slug: 'epicondilalgia-codo-de-tenista',
+    title: 'Codo de tenista: lo que muestra un ensayo sobre la infiltración',
+    subtitle: 'La infiltración de corticoide alivia rápido, pero un ensayo en JAMA mostró que al año a las personas les iba peor y el dolor volvía más. Qué significa para decidir.',
+    categoryType: 'tematica',
+    categoryValue: 'codo-muneca',
+    categoryLabel: 'Codo y muñeca',
+    audience: 'ambos',
+    date: '14 de Diciembre, 2026',
+    author: 'Lukas · MyoKine',
+    readingTime: 5,
+    summary: 'En 165 personas con codo de tenista, quienes recibieron infiltración de corticoide estaban peor al año que con placebo, y el dolor les volvió mucho más. La mayoría mejora con el tiempo.',
+    pullQuote: 'Lo que alivia rápido no siempre es lo que ayuda a largo plazo.',
+    paraHoy: {
+      decir: 'El codo de tenista suele mejorar con el tiempo. Hay opciones que alivian rápido, pero conviene saber qué pasa con ellas a largo plazo antes de decidir.',
+      hacer: 'Contar los resultados a corto y largo plazo de la infiltración cuando la persona la está considerando, y ajustar la carga de las actividades que provocan el dolor.',
+      evitar: 'Presentar la infiltración como una solución sin mencionar lo que pasa después.',
+    },
+    content: `El dolor en la parte externa del codo, el famoso "codo de tenista", aparece en muchas personas que no juegan tenis: basta con usar mucho la mano y la muñeca. Una opción común es la infiltración de corticoide. Alivia, pero un ensayo cambió la forma en que la miramos.
+
+### El estudio
+
+Coombes y colaboradores (2013), en Australia, incluyeron a **165 personas** con dolor en un codo por más de 6 semanas. Las dividieron en cuatro grupos: infiltración de corticoide, infiltración de placebo, y cada una con o sin kinesiología.
+
+### Qué encontraron
+
+[[figura:epicondilalgia-infiltracion]]
+
+- **Al año**, quienes recibieron corticoide estaban **recuperados o mucho mejor en un 83%**, frente a un **96% con placebo**.
+- **El dolor volvió en el 54%** de quienes recibieron corticoide, frente al **12% con placebo**.
+- A las 26 semanas la diferencia también fue a favor del placebo (55% frente a 85%).
+- La kinesiología **no cambió los resultados al año**. A las 4 semanas, en quienes recibieron placebo, sumar kinesiología ayudó a más personas a sentirse mucho mejor (39% frente a 10%).
+
+### Qué significa
+
+Dos cosas. La primera: **la mayoría de las personas mejora con el tiempo**, incluso con una infiltración de placebo. La segunda: la infiltración de corticoide puede **aliviar al principio, pero se asoció a peores resultados y más recaídas a largo plazo**.
+
+No significa que nunca se use. Significa que la persona merece conocer los dos lados antes de decidir.
+
+**Si eres paciente:** si te ofrecen una infiltración para el codo, pregunta qué pasa a los meses y al año, no solo en la primera semana.
+
+**Si eres clínico:** el codo de tenista es una buena oportunidad para decidir con la persona, mostrando el corto y el largo plazo. Y para ajustar la carga de lo que le provoca dolor.
+
+### Lo que me llevo
+
+Me quedo con que lo que alivia rápido no siempre es lo que más ayuda. Y que el tiempo, bien acompañado, hace mucho.
+
+### Límites
+
+- Es un solo ensayo, en Australia, con 165 personas.
+- La kinesiología del estudio fue un programa específico; otros enfoques podrían dar resultados distintos.
+- El seguimiento fue de un año.`,
+    references: [
+      {
+        author: 'Coombes BK, Bisset L, Brooks P, Khan A, Vicenzino B.',
+        year: '2013',
+        journal: 'JAMA, 309(5):461-469',
+        doi: '10.1001/jama.2013.129',
+        title: 'Effect of corticosteroid injection, physiotherapy, or both on clinical outcomes in patients with unilateral lateral epicondylalgia: a randomized controlled trial'
+      }
+    ]
+  },
+  {
+    id: '85',
+    slug: 'personas-mayores-ejercicio-caidas',
+    title: 'Personas mayores: el ejercicio que reduce las caídas',
+    subtitle: 'Una de cada tres personas mayores de 65 se cae cada año. Una revisión Cochrane con más de 23 mil personas muestra qué tipo de ejercicio las reduce.',
+    categoryType: 'tematica',
+    categoryValue: 'etapas-vida',
+    categoryLabel: 'Etapas de la vida',
+    audience: 'ambos',
+    date: '14 de Diciembre, 2026',
+    author: 'Lukas · MyoKine',
+    readingTime: 6,
+    summary: 'El ejercicio reduce las caídas en personas mayores en un 23%. Los programas que combinan equilibrio, ejercicios funcionales y fuerza llegan a un 34%. Nunca es tarde para empezar.',
+    pullQuote: 'Cuidar a una persona mayor no es pedirle que se mueva menos. Es entrenarla para que se mueva con más seguridad.',
+    paraHoy: {
+      decir: 'El ejercicio es una de las mejores formas de evitar caídas. Vamos a entrenar tu equilibrio y tu fuerza para que te sientas más seguro.',
+      hacer: 'Incluir ejercicios de equilibrio y funcionales (pararse de la silla, subir un escalón, girar) junto con fuerza, y progresarlos.',
+      evitar: 'Recomendar "cuidarse y moverse menos" por miedo a una caída.',
+    },
+    content: `Cuando una persona mayor se cae, lo más frecuente es que la familia le pida que se mueva menos. Es comprensible, pero va en contra de lo que más la protege.
+
+### Lo que dice la evidencia
+
+Una revisión Cochrane (Sherrington y colaboradores, 2019) reunió **108 ensayos con 23.407 personas de 60 años o más** que vivían en sus casas, en 25 países. La edad promedio fue 76 años.
+
+Parte recordando algo importante: **al menos una de cada tres personas mayores de 65 que viven en su casa se cae cada año**.
+
+[[figura:caidas-ejercicio]]
+
+Lo que encontró, con evidencia de alta certeza:
+
+- **Cualquier ejercicio** redujo la cantidad de caídas en un **23%**. Eso equivale a unas **195 caídas menos por cada 1.000 personas en un año**.
+- También redujo en un **15%** el número de personas que se caían.
+- Los ejercicios de **equilibrio y funcionales** (pararse, caminar, girar, subir escalones) redujeron las caídas en un **24%**.
+
+Y con menos certeza:
+
+- Los programas que **combinan varios tipos**, sobre todo equilibrio y funcionales más fuerza, probablemente las reducen en un **34%**.
+- El **Tai Chi** podría reducirlas en un 19%.
+- El ejercicio también podría reducir las fracturas por caídas.
+
+Los efectos adversos fueron, en su mayoría, leves. Un detalle útil: con la evidencia disponible, **no está claro** que la fuerza sola, el baile o caminar reduzcan las caídas. Lo que marca la diferencia es incluir **equilibrio y tareas funcionales**.
+
+### Cómo lo llevo a la consulta
+
+1. **Equilibrio en serio**: ejercicios que desafíen, con seguridad, como pararse en un pie, cambiar de dirección o reducir el apoyo.
+2. **Tareas de la vida diaria**: levantarse de la silla, subir escalones, agacharse.
+3. **Fuerza progresiva**, sobre todo de piernas.
+4. **Constancia**: es un hábito, no un tratamiento de pocas semanas.
+
+Esto se conecta con lo que conté sobre [potencia y pliometría en personas mayores](#/articulo/pliometria-potencia-personas-mayores) y con [sentirse capaz](#/articulo/autoeficacia-sentirse-capaz-dolor): el miedo a caer también se trabaja entrenando.
+
+**Si eres paciente o familiar:** moverse menos no protege. Entrenar equilibrio y fuerza sí.
+
+**Si eres clínico:** si el programa de una persona mayor no incluye equilibrio desafiante, le falta la parte que más protege de las caídas.
+
+### Lo que me llevo
+
+Me quedo con que la mejor forma de cuidar a una persona mayor no es inmovilizarla, sino entrenarla.
+
+### Límites
+
+- La mayoría de los ensayos tenía riesgo de sesgo poco claro o alto en algún aspecto.
+- El efecto sobre fracturas y hospitalizaciones es menos seguro que sobre las caídas.
+- Los resultados son para personas que viven en su casa, no para quienes viven en residencias.`,
+    references: [
+      {
+        author: 'Sherrington C, Fairhall NJ, Wallbank GK, et al.',
+        year: '2019',
+        journal: 'Cochrane Database of Systematic Reviews, 1:CD012424',
+        doi: '10.1002/14651858.CD012424.pub2',
+        title: 'Exercise for preventing falls in older people living in the community'
+      }
+    ]
+  },
+  {
+    id: '86',
+    slug: 'lenguaje-confianza-en-la-consulta',
+    title: 'Las palabras también tratan: confianza y lenguaje en la consulta',
+    subtitle: 'Lo que decimos en una consulta puede quedarse años en la cabeza de una persona. Por qué el lenguaje cambia las expectativas, el miedo y la forma de moverse.',
+    categoryType: 'tematica',
+    categoryValue: 'rehabilitacion-razonamiento',
+    categoryLabel: 'Razonamiento clínico',
+    audience: 'ambos',
+    date: '14 de Diciembre, 2026',
+    author: 'Lukas · MyoKine',
+    readingTime: 6,
+    summary: 'Las personas con dolor recuerdan por años lo que les dijo un profesional. Esas palabras pueden generar miedo y vigilancia, o confianza para volver a moverse. El lenguaje es parte del tratamiento.',
+    pullQuote: 'No hay palabras neutras en una consulta. Cada frase empuja hacia el miedo o hacia la confianza.',
+    paraHoy: {
+      decir: 'Tu cuerpo es fuerte y se adapta. Lo que sientes es real, y hay mucho que podemos hacer.',
+      hacer: 'Revisar las palabras que usas para explicar imágenes y diagnósticos, y reemplazar las que asustan por otras igual de honestas.',
+      evitar: 'Frases como "tienes la columna de alguien de 80" o etiquetas que asustan sin explicar.',
+    },
+    content: `Muchas personas que llegan con dolor recuerdan, palabra por palabra, algo que les dijo un profesional hace años. "Tienes la columna torcida." "No levantes peso nunca más." Y siguen viviendo con esas frases.
+
+### Lo que encontraron al preguntarles
+
+Darlow y colaboradores (2013), en Nueva Zelanda, entrevistaron a **23 personas con dolor lumbar**: 12 con dolor reciente y 11 con dolor de más de 3 meses. Querían entender de dónde venían sus creencias sobre la espalda.
+
+Encontraron que, aunque buscaban información en internet, en la familia y en los amigos, **los profesionales de la salud eran la influencia más fuerte**. Lo que les decían cambiaba cómo entendían su dolor y qué esperaban del futuro. Y esos mensajes **podían seguir influyendo por años**.
+
+Muchos mensajes se entendían como "hay que proteger la espalda". Eso traía más vigilancia, preocupación, culpa cuando no se seguían las indicaciones y frustración cuando protegerse no funcionaba. Pero también vieron lo contrario: cuando el profesional **tranquilizaba**, aumentaba la confianza, y los **buenos consejos** ayudaban a volver a moverse.
+
+### Las palabras sanan y dañan
+
+Stewart y Loftus (2018) lo plantean en un artículo de opinión en JOSPT: las palabras que usamos en rehabilitación tienen un impacto real en el resultado, y muchas veces no nos damos cuenta.
+
+[[figura:lenguaje-frases]]
+
+### Lenguaje, expectativas y confianza
+
+Esto se conecta con varias cosas que ya vimos:
+
+- **Las expectativas cuentan.** Lo que una persona espera se asocia a cómo le va ([Lo que esperas también cuenta](#/articulo/expectativas-lo-que-esperas-tambien-cuenta)). En la ciática, creer que el problema va a durar mucho fue de los factores más asociados a no mejorar ([Ciática](#/articulo/ciatica-dolor-que-baja-por-la-pierna)).
+- **La relación cuenta.** Una mejor alianza con el profesional se asoció a mejores resultados ([¿Cómo saber si recibes una buena atención?](#/articulo/como-saber-si-recibes-una-buena-atencion)).
+- **La confianza se construye.** Sentirse capaz se asocia a una mejor evolución ([Sentirte capaz](#/articulo/autoeficacia-sentirse-capaz-dolor)).
+
+### Cómo lo cuido en la práctica
+
+1. **Explico la imagen en contexto.** "Esto aparece en la mayoría de las personas de tu edad sin dolor."
+2. **Hablo de capacidad, no de fragilidad.** "Tu espalda es fuerte y se adapta."
+3. **Evito las etiquetas que asustan** sin necesidad, y si tengo que usar un término técnico, lo explico.
+4. **Soy honesto sin alarmar.** No se trata de prometer lo que no sé, sino de elegir palabras que no agreguen miedo.
+5. **Pregunto qué entendió.** Lo que yo dije y lo que la persona escuchó no siempre es lo mismo.
+
+**Si eres paciente:** si un profesional usa una palabra que te asusta, pregunta qué significa y qué tan frecuente es. Muchas veces la respuesta tranquiliza.
+
+**Si eres clínico:** revisa las frases que más repites en la consulta. Algunas pueden estar haciendo más daño del que crees.
+
+### Lo que me llevo
+
+Me quedo con que la confianza que transmitimos no es un adorno de la consulta. Es parte del tratamiento.
+
+### Límites
+
+- El estudio de Darlow es cualitativo, con 23 personas en Nueva Zelanda: muestra cómo se forman las creencias, no mide cuánto cambian los resultados.
+- El artículo de Stewart y Loftus es de opinión, no un estudio con datos.
+- Las frases de la figura son ejemplos míos, basados en lo que describen estos trabajos.`,
+    references: [
+      {
+        author: 'Darlow B, Dowell A, Baxter GD, Mathieson F, Perry M, Dean S.',
+        year: '2013',
+        journal: 'Annals of Family Medicine, 11(6):527-534',
+        doi: '10.1370/afm.1518',
+        title: 'The enduring impact of what clinicians say to people with low back pain'
+      },
+      {
+        author: 'Stewart M, Loftus S.',
+        year: '2018',
+        journal: 'Journal of Orthopaedic & Sports Physical Therapy, 48(7):519-522',
+        doi: '10.2519/jospt.2018.0610',
+        title: 'Sticks and stones: the impact of language in musculoskeletal rehabilitation'
+      },
+      {
+        author: 'Konstantinou K, Dunn KM, Ogollah R, et al.',
+        year: '2018',
+        journal: 'The Spine Journal, 18(6):1030-1040',
+        doi: '10.1016/j.spinee.2017.10.071',
+        title: 'Prognosis of sciatica and back-related leg pain in primary care: the ATLAS cohort'
+      }
+    ]
+  },
+  {
+    id: '87',
+    slug: 'hipopresivos-que-son-y-que-dice-la-evidencia',
+    title: 'Hipopresivos: qué son y qué dice la evidencia',
+    subtitle: 'Se promocionan para reducir la cintura, fortalecer el suelo pélvico y aliviar el dolor lumbar. Revisé cinco revisiones sistemáticas para ver qué se sabe de verdad.',
+    categoryType: 'tematica',
+    categoryValue: 'entrenamiento-fuerza',
+    categoryLabel: 'Fuerza como intervención',
+    audience: 'ambos',
+    date: '14 de Diciembre, 2026',
+    author: 'Lukas · MyoKine',
+    readingTime: 6,
+    summary: 'Los hipopresivos son ejercicios de postura y respiración con el abdomen hacia adentro. Los estudios son pocos y de baja calidad. Para el suelo pélvico rinden menos que el entrenamiento específico, y no hay base sólida para recomendarlos para el abdomen o el dolor lumbar.',
+    pullQuote: 'Que un ejercicio sea popular no significa que esté probado. En los hipopresivos, la evidencia todavía no acompaña la promesa.',
+    paraHoy: {
+      decir: 'Si te gustan y te hacen sentir bien, puedes seguir. Pero si quieres fortalecer el suelo pélvico o mejorar tu dolor lumbar, hay opciones con mejor respaldo.',
+      hacer: 'Para el suelo pélvico, ofrecer entrenamiento específico de esos músculos; para el dolor lumbar, ejercicio progresivo que la persona disfrute.',
+      evitar: 'Prometer una cintura más chica o un abdomen más fuerte con hipopresivos.',
+    },
+    content: `Cada vez más personas me preguntan por los hipopresivos. Se dice que sirven para "meter el abdomen", reducir la cintura, fortalecer el suelo pélvico y aliviar el dolor lumbar. Antes de responder, revisé qué dice la evidencia.
+
+### Qué son
+
+Los ejercicios hipopresivos combinan **posturas y una técnica de respiración**: se bota el aire y, sin volver a tomarlo, se "abre" la caja torácica, de modo que el abdomen se va hacia adentro. Se plantea que eso activa la musculatura profunda del abdomen y del suelo pélvico.
+
+### Lo que dicen las revisiones
+
+[[figura:hipopresivos-evidencia]]
+
+**Suelo pélvico.** Es donde más se han estudiado.
+
+- Ruiz de Viñaspre (2018) revisó **4 ensayos** y concluyó que los hipopresivos son **menos efectivos que el entrenamiento específico del suelo pélvico** para activarlo y aumentar su fuerza. No respaldó recomendarlos para fortalecerlo, ni después del parto ni fuera de ese período.
+- Jacomo y colaboradores (2020), con **7 estudios**, concluyeron que los hipopresivos, el Pilates y el método Paula **por sí solos no aumentan la fuerza del suelo pélvico**.
+- Katz y Barbosa (2024) encontraron que pueden mejorar algo la fuerza y los síntomas, pero **en menor o igual medida** que el entrenamiento específico, y que **sumarlos a ese entrenamiento no agregó beneficio**.
+
+**Abdomen y cintura.** Una revisión en mujeres sanas (Martins Rodrigues y colaboradores, 2024) encontró solo **5 estudios**. Vieron una baja en el contorno de cintura, pero los autores concluyeron que **no se pueden recomendar** por los serios problemas de método de esos estudios.
+
+**Dolor lumbar y musculatura profunda.** La revisión más reciente (Hernandez-Lucas y colaboradores, 2025) reunió **13 ensayos** y vio posibles efectos en el suelo pélvico, el transverso del abdomen, la zona lumbar y el diafragma. Pero **12 de los 13 tenían alto riesgo de sesgo**, así que hacen falta mejores estudios para confirmarlo.
+
+### Entonces, ¿sirven o no?
+
+Lo honesto es decir que **todavía no lo sabemos bien**. No hay base sólida para recomendarlos como tratamiento. Para el suelo pélvico, el **entrenamiento específico de esos músculos** sigue siendo la primera opción. Y para el dolor lumbar, lo que mejor respaldo tiene es el **ejercicio progresivo que la persona disfrute** (lo conté en el artículo sobre [dolor lumbar](#/articulo/revision-dolor-lumbar-jama-2026)).
+
+**Si eres paciente:** si te gustan los hipopresivos y te hacen sentir bien, no tienes por qué dejarlos. Solo ten claro que no reemplazan un entrenamiento del suelo pélvico ni un programa de ejercicio para la espalda.
+
+**Si eres clínico:** si alguien llega haciendo hipopresivos, vale la pena preguntar qué busca con ellos, y ofrecer la opción con mejor respaldo para ese objetivo.
+
+### Lo que me llevo
+
+Me quedo con que la popularidad de un método no reemplaza a la evidencia. Y que decir "todavía no sabemos" también es una respuesta honesta.
+
+### Límites
+
+- Casi todos los estudios son en mujeres, con muestras pequeñas y métodos distintos.
+- No encontré estudios de buena calidad que comparen hipopresivos con otros ejercicios para el dolor lumbar.
+- Lo que resumo viene de los resúmenes de las revisiones.`,
+    references: [
+      {
+        author: 'Ruiz de Viñaspre Hernández R.',
+        year: '2018',
+        journal: 'Actas Urológicas Españolas, 42(9):557-566',
+        doi: '10.1016/j.acuro.2017.10.004',
+        title: 'Efficacy of hypopressive abdominal gymnastics in rehabilitating the pelvic floor of women: a systematic review'
+      },
+      {
+        author: 'Jacomo RH, Nascimento TR, Lucena da Siva M, et al.',
+        year: '2020',
+        journal: 'Journal of Bodywork and Movement Therapies, 24(4):568-574',
+        doi: '10.1016/j.jbmt.2020.08.005',
+        title: 'Exercise regimens other than pelvic floor muscle training cannot increase pelvic muscle strength: a systematic review'
+      },
+      {
+        author: 'Katz CMS, Barbosa CP.',
+        year: '2024',
+        journal: 'Journal of Bodywork and Movement Therapies, 37:38-45',
+        doi: '10.1016/j.jbmt.2023.03.003',
+        title: 'Effects of hypopressive exercises on pelvic floor and abdominal muscles in adult women: a systematic review of randomized clinical trials'
+      },
+      {
+        author: 'Martins Rodrigues I, de Castro Lopes AL, Piaia Silvatti A, Jacon Sarro K.',
+        year: '2024',
+        journal: 'Journal of Bodywork and Movement Therapies, 38:143-149',
+        doi: '10.1016/j.jbmt.2024.01.012',
+        title: 'Current evidence for hypopressive exercises in healthy women: a systematic review'
+      },
+      {
+        author: 'Hernandez-Lucas P, Escobio-Prieto I, Moro López-Menchero P.',
+        year: '2025',
+        journal: 'Healthcare, 13(12):1443',
+        doi: '10.3390/healthcare13121443',
+        title: 'Effects of hypopressive techniques on the CORE complex: a systematic review'
+      }
+    ]
+  },
+  {
+    id: '88',
+    slug: 'embarazo-ejercicio-y-dolor',
+    title: 'Embarazo: moverse es seguro y trae beneficios',
+    subtitle: 'Qué dicen las revisiones sobre el ejercicio durante el embarazo: menos diabetes gestacional y preeclampsia, menos dolor lumbar y pélvico, y ningún daño para el bebé.',
+    categoryType: 'tematica',
+    categoryValue: 'etapas-vida',
+    categoryLabel: 'Etapas de la vida',
+    audience: 'ambos',
+    date: '14 de Diciembre, 2026',
+    author: 'Lukas · MyoKine',
+    readingTime: 6,
+    summary: 'En embarazos sin contraindicaciones, el ejercicio redujo la probabilidad de diabetes gestacional, hipertensión y preeclampsia, y ayudó con el dolor lumbar y pélvico. No se asoció a más partos prematuros ni a bebés de bajo peso.',
+    pullQuote: 'Durante el embarazo, moverse no es un riesgo que hay que tolerar. Es parte del cuidado.',
+    paraHoy: {
+      decir: 'Si tu embarazo no tiene una indicación médica de reposo, moverte es seguro y te ayuda a ti y a tu bebé.',
+      hacer: 'Proponer actividad moderada regular (caminar rápido, bicicleta estática, agua o fuerza) y adaptarla según cómo se sienta la persona.',
+      evitar: 'Recomendar reposo "por si acaso" o asustar con el ejercicio sin una razón médica.',
+    },
+    content: `Durante mucho tiempo, a las embarazadas se les recomendó "cuidarse" moviéndose menos. Hoy la evidencia apunta en la dirección contraria.
+
+### Qué dice la evidencia
+
+En 2018 se publicó la guía canadiense de actividad física durante el embarazo (Mottola y colaboradores), acompañada de varias revisiones. La guía concluyó que los **beneficios del ejercicio son moderados y no se identificaron daños**. Y en 2020, la Organización Mundial de la Salud incluyó por primera vez recomendaciones específicas para el embarazo y el posparto (Bull y colaboradores).
+
+[[figura:embarazo-ejercicio-cifras]]
+
+**Para la mamá.** Una revisión con **106 estudios y más de 270 mil personas** (Davenport y colaboradores, 2018) encontró que el ejercicio redujo la probabilidad de:
+
+- **Diabetes gestacional**, alrededor de un 38% menos.
+- **Hipertensión del embarazo**, alrededor de un 39% menos.
+- **Preeclampsia**, alrededor de un 41% menos.
+
+Para lograr al menos un 25% menos de riesgo, se necesitaron unos **600 MET-minutos de ejercicio moderado a la semana**, lo que equivale, por ejemplo, a **140 minutos de caminata rápida**, aquagym, bicicleta estática o ejercicios de fuerza.
+
+**Para el bebé.** Otra revisión con **135 estudios** (Davenport y colaboradores, 2018) mostró que el ejercicio redujo en un 39% la probabilidad de tener un bebé de más de 4 kilos, **sin aumentar** la probabilidad de parto prematuro, bajo peso o restricción del crecimiento. Los autores concluyen que el ejercicio prenatal es **seguro y beneficioso para el feto**.
+
+### El dolor lumbar y pélvico en el embarazo
+
+Es muy frecuente: **más de dos tercios** de las embarazadas tienen dolor lumbar y casi una de cada cinco, dolor pélvico (Liddle y Pennick, 2015). En esa revisión Cochrane, con **34 ensayos**:
+
+- El **ejercicio** redujo el dolor lumbar (evidencia de baja calidad).
+- Un programa de **8 a 12 semanas** redujo el número de mujeres con dolor lumbar y pélvico (evidencia moderada).
+- El ejercicio también redujo las **licencias médicas** por este dolor.
+- Los efectos adversos fueron menores y pasajeros.
+
+### Cómo lo llevo a la consulta
+
+1. **Confirmar que no haya una indicación médica de reposo** o una complicación que requiera ajustes.
+2. **Elegir algo que la persona disfrute y pueda sostener**: caminar, agua, bicicleta estática, fuerza.
+3. **Ajustar según cómo se siente**, semana a semana.
+4. **Explicar que el dolor lumbar y pélvico es frecuente** y que moverse suele ayudar.
+
+**Si estás embarazada:** salvo que tu equipo de salud te haya indicado lo contrario, moverte es una de las mejores cosas que puedes hacer por ti y por tu bebé.
+
+**Si eres clínico:** el embarazo no es una razón para dejar de entrenar, sino para adaptar el entrenamiento.
+
+### Lo que me llevo
+
+Me quedo con que durante el embarazo el ejercicio no es un riesgo que hay que tolerar, sino parte del cuidado.
+
+### Límites
+
+- Las revisiones incluyeron embarazos sin contraindicaciones para el ejercicio. Ante cualquier complicación, la indicación la da el equipo que controla el embarazo.
+- Parte de la evidencia sobre dolor lumbar y pélvico es de baja calidad.
+- Las recomendaciones específicas de la guía canadiense (cuánto, cómo y cuándo detenerse) están en el texto completo y no las detallé aquí.`,
+    references: [
+      {
+        author: 'Mottola MF, Davenport MH, Ruchat SM, et al.',
+        year: '2018',
+        journal: 'British Journal of Sports Medicine, 52(21):1339-1346',
+        doi: '10.1136/bjsports-2018-100056',
+        title: '2019 Canadian guideline for physical activity throughout pregnancy'
+      },
+      {
+        author: 'Davenport MH, Ruchat SM, Poitras VJ, et al.',
+        year: '2018',
+        journal: 'British Journal of Sports Medicine, 52(21):1367-1375',
+        doi: '10.1136/bjsports-2018-099355',
+        title: 'Prenatal exercise for the prevention of gestational diabetes mellitus and hypertensive disorders of pregnancy: a systematic review and meta-analysis'
+      },
+      {
+        author: 'Davenport MH, Meah VL, Ruchat SM, et al.',
+        year: '2018',
+        journal: 'British Journal of Sports Medicine, 52(21):1386-1396',
+        doi: '10.1136/bjsports-2018-099836',
+        title: 'Impact of prenatal exercise on neonatal and childhood outcomes: a systematic review and meta-analysis'
+      },
+      {
+        author: 'Liddle SD, Pennick V.',
+        year: '2015',
+        journal: 'Cochrane Database of Systematic Reviews, 9:CD001139',
+        doi: '10.1002/14651858.CD001139.pub4',
+        title: 'Interventions for preventing and treating low-back and pelvic pain during pregnancy'
+      },
+      {
+        author: 'Bull FC, Al-Ansari SS, Biddle S, et al.',
+        year: '2020',
+        journal: 'British Journal of Sports Medicine, 54(24):1451-1462',
+        doi: '10.1136/bjsports-2020-102955',
+        title: 'World Health Organization 2020 guidelines on physical activity and sedentary behaviour'
+      }
+    ]
   }
 ];
