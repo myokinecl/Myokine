@@ -991,40 +991,60 @@ Lee el artículo completo en MyoKine (@myokinecl)
               <MarkdownRenderer content={selectedArticle.content} />
             </div>
 
-            {/* Para tu paciente: infografías relacionadas */}
+            {/* Para tu paciente: primero la infografía del tema, después las relacionadas */}
             {(() => {
-              const related = INFOGRAFIAS.filter((i) =>
-                i.relatedCategories.includes(selectedArticle.categoryValue)
-              ).slice(0, 3);
-              if (related.length === 0) return null;
+              const enTexto = Array.from(selectedArticle.content.matchAll(/#\/infografias\/([a-z0-9-]+)/g)).map((m) => m[1]);
+              const propias = enTexto.map((sl) => INFOGRAFIAS.find((i) => i.slug === sl)).filter((i): i is (typeof INFOGRAFIAS)[number] => !!i);
+              const porTema = INFOGRAFIAS.filter((i) => i.relatedCategories.includes(selectedArticle.categoryValue) && !propias.some((p) => p.id === i.id));
+              const lista = [...new Map([...propias, ...porTema].map((i) => [i.id, i])).values()].slice(0, 4);
+              if (lista.length === 0) return null;
+              const [principal, ...otras] = lista;
+              const abrir = (slug: string) => {
+                window.location.hash = `#/infografias/${slug}`;
+              };
               return (
                 <div className="mt-14 pt-10 border-t border-[#1D2433]/10" id="article-infografias">
-                  <span className="text-[#0F5C4D] text-sm font-bold mb-2 block">
-                    Para tu paciente
-                  </span>
-                  <p className="text-sm text-[#1D2433]/65 mb-5">
-                    Infografías relacionadas, listas para descargar o enviar.
-                  </p>
-                  <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
-                    {related.map((inf) => (
-                      <button
-                        key={inf.id}
-                        type="button"
-                        onClick={() => {
-                          window.location.hash = `#/infografias/${inf.slug}`;
-                        }}
-                        className="text-left rounded-xl overflow-hidden border border-[#1D2433]/10 bg-white hover:border-[#0F5C4D] transition-colors cursor-pointer"
-                      >
-                        <div className="aspect-[3/4] bg-[#F6F7F8] overflow-hidden">
-                          <img src={miniatura(inf)} alt={inf.title} loading="lazy" decoding="async" width={480} height={640} className="w-full h-full object-cover object-top" />
-                        </div>
-                        <div className="p-3 text-sm sm:text-sm font-display font-semibold text-[#1D2433] leading-snug">
-                          {inf.title}
-                          {nuevos.has(`i:${inf.slug}`) && <span className="ml-2 inline-block align-middle rounded-full bg-[#F5E663] text-[#1D2433] text-[12px] font-semibold px-2 py-0.5 tracking-normal no-underline">Nuevo</span>}
-                        </div>
-                      </button>
-                    ))}
-                  </div>
+                  <span className="text-[#0F5C4D] text-sm font-bold mb-2 block">Para tu paciente</span>
+                  <p className="text-[15px] text-[#1D2433]/65 mb-6">Infografías listas para ver, descargar o enviar por WhatsApp.</p>
+                  <button
+                    type="button"
+                    onClick={() => abrir(principal.slug)}
+                    className="group w-full text-left grid sm:grid-cols-[minmax(0,15rem)_1fr] gap-0 rounded-2xl overflow-hidden border border-[#1D2433]/10 bg-white hover:border-[#0F5C4D] transition-colors cursor-pointer"
+                  >
+                    <div className="aspect-[4/5] sm:aspect-auto sm:h-full bg-[#F6F7F8] overflow-hidden">
+                      <img
+                        src={imagenWeb(principal)}
+                        srcSet={`${miniatura(principal)} 480w, ${imagenWeb(principal)} 1238w`}
+                        sizes="(min-width: 640px) 240px, 100vw"
+                        alt={principal.title}
+                        loading="lazy"
+                        decoding="async"
+                        width={1238}
+                        height={1548}
+                        className="w-full h-full object-cover object-top"
+                      />
+                    </div>
+                    <div className="p-5 sm:p-7 flex flex-col justify-center gap-3">
+                      <span className="font-display text-[22px] sm:text-[24px] font-semibold text-[#1D2433] leading-tight">
+                        {principal.title}
+                        {nuevos.has(`i:${principal.slug}`) && <span className="ml-2 inline-block align-middle rounded-full bg-[#F5E663] text-[#1D2433] text-[12px] font-semibold px-2 py-0.5">Nuevo</span>}
+                      </span>
+                      {principal.description && <span className="text-[16px] text-[#5A6170] leading-relaxed line-clamp-3">{principal.description}</span>}
+                      <span className="mt-1 inline-flex w-fit items-center rounded-xl bg-[#0F5C4D] group-hover:bg-[#0B4A3E] text-white text-[15px] font-semibold px-4 py-2.5">Ver la infografía</span>
+                    </div>
+                  </button>
+                  {otras.length > 0 && (
+                    <ul className="mt-4 divide-y divide-[#1D2433]/8 border-y border-[#1D2433]/8">
+                      {otras.map((inf) => (
+                        <li key={inf.id}>
+                          <button type="button" onClick={() => abrir(inf.slug)} className="w-full flex items-center gap-4 py-3 text-left cursor-pointer group">
+                            <img src={miniatura(inf)} alt="" loading="lazy" decoding="async" width={480} height={600} className="w-14 h-[70px] rounded-md object-cover object-top border border-[#1D2433]/10 shrink-0" />
+                            <span className="font-display text-[17px] font-semibold text-[#1D2433] leading-snug group-hover:text-[#0F5C4D]">{inf.title}</span>
+                          </button>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
                 </div>
               );
             })()}
@@ -1487,6 +1507,8 @@ Lee el artículo completo en MyoKine (@myokinecl)
                       >
                         <img
                           src={miniatura(item)}
+                          srcSet={`${miniatura(item)} 480w, ${imagenWeb(item)} 1238w`}
+                          sizes="(min-width: 1024px) 380px, (min-width: 768px) 50vw, 100vw"
                           alt={item.title}
                           loading="lazy"
                           decoding="async"

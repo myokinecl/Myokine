@@ -3,19 +3,27 @@ import f500 from "@fontsource/bricolage-grotesque/files/bricolage-grotesque-lati
 import f600 from "@fontsource/bricolage-grotesque/files/bricolage-grotesque-latin-600-normal.woff2?url";
 import f700 from "@fontsource/bricolage-grotesque/files/bricolage-grotesque-latin-700-normal.woff2?url";
 import f800 from "@fontsource/bricolage-grotesque/files/bricolage-grotesque-latin-800-normal.woff2?url";
+import l500 from "@fontsource/literata/files/literata-latin-500-normal.woff2?url";
 
 let fontCss: string | null = null;
 export async function cssFuentes() {
   if (fontCss !== null) return fontCss;
   try {
-    const pares: [string, number][] = [[f400, 400], [f500, 500], [f600, 600], [f700, 700], [f800, 800]];
+    const pares: [string, number, string][] = [
+      [f400, 400, "Bricolage Grotesque"],
+      [f500, 500, "Bricolage Grotesque"],
+      [f600, 600, "Bricolage Grotesque"],
+      [f700, 700, "Bricolage Grotesque"],
+      [f800, 800, "Bricolage Grotesque"],
+      [l500, 500, "Literata"],
+    ];
     const partes = await Promise.all(
-      pares.map(async ([url, w]) => {
+      pares.map(async ([url, w, familia]) => {
         const buf = await (await fetch(url)).arrayBuffer();
         let bin = "";
         const bytes = new Uint8Array(buf);
         for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
-        return `@font-face{font-family:'Bricolage Grotesque';src:url(data:font/woff2;base64,${btoa(bin)}) format('woff2');font-weight:${w}}`;
+        return `@font-face{font-family:'${familia}';src:url(data:font/woff2;base64,${btoa(bin)}) format('woff2');font-weight:${w}}`;
       })
     );
     fontCss = partes.join("");

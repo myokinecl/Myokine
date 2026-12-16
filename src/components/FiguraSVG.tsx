@@ -11,6 +11,27 @@ const C = {
   marca: "#F5E663",
 };
 const FONT = "'Bricolage Grotesque', system-ui, sans-serif";
+const FONT_CIFRA = "'Literata', Georgia, serif";
+
+/** Cifra lista para mostrar: signo menos tipográfico en vez de guion. */
+const cifra = (v: string) => v.replace(/^-/, "\u2212").replace(/ -(\d)/g, " \u2212$1");
+
+let lienzo: CanvasRenderingContext2D | null = null;
+/** Ancho real de una cifra con la letra de la marca (o una estimación si no se puede medir). */
+function anchoCifra(v: string, fs: number, peso = 500): number {
+  try {
+    if (typeof document !== "undefined") {
+      lienzo ??= document.createElement("canvas").getContext("2d");
+      if (lienzo) {
+        lienzo.font = `${peso} ${fs}px ${FONT_CIFRA}`;
+        return lienzo.measureText(v).width * 0.99;
+      }
+    }
+  } catch {
+    /* sin canvas */
+  }
+  return v.length * fs * 0.58;
+}
 
 /** Corta un texto en líneas según un ancho aproximado. */
 function cortar(texto: string, ancho: number, fs: number, peso = 400): string[] {
@@ -163,33 +184,47 @@ function Cuerpo({ f, caja, fmt }: { f: Figura; caja: Caja; fmt: FormatoFigura })
           {cajas.map((c, i) => {
             const it = f.items[i];
             const pad = 40;
+            const valor = cifra(it.valor);
             if (v) {
-              const fsN = Math.min(n === 1 ? 200 : 130, c.h * 0.5);
-              const anchoN = Math.min(c.w * 0.5, it.valor.length * fsN * 0.56);
+              let fsN = Math.min(n === 1 ? 190 : 120, c.h * 0.46);
+              let anchoN = anchoCifra(valor, fsN);
+              if (anchoN > c.w * 0.5) {
+                fsN = (fsN * c.w * 0.5) / anchoN;
+                anchoN = c.w * 0.5;
+              }
               const tw = c.w - anchoN - pad * 3;
               const a = ajustar("", it.texto, tw, c.h - pad * 2, 38, 20);
-              const yN = c.y + c.h / 2 + fsN * 0.34;
+              const yN = c.y + c.h / 2 + fsN * 0.35;
               return (
                 <g key={i}>
                   <rect x={c.x} y={c.y} width={c.w} height={c.h} rx={26} fill={C.suave} />
-                  <rect x={c.x + pad - 8} y={yN - fsN * 0.38} width={anchoN + 16} height={fsN * 0.46} fill={C.marca} />
-                  <text x={c.x + pad} y={yN} fontFamily={FONT} fontWeight={800} fontSize={fsN} fill={C.tinta} letterSpacing={-fsN * 0.02} textLength={anchoN} lengthAdjust="spacingAndGlyphs">
-                    {it.valor}
+                  <rect x={c.x + pad - 6} y={yN - fsN * 0.3} width={anchoN + 12} height={fsN * 0.36} rx={4} fill={C.marca} />
+                  <text x={c.x + pad} y={yN} fontFamily={FONT_CIFRA} fontWeight={500} fontSize={fsN} fill={C.tinta} letterSpacing={-fsN * 0.015} style={{ fontVariantNumeric: "lining-nums tabular-nums" }}>
+                    {valor}
                   </text>
                   <Texto x={c.x + pad * 2 + anchoN} y={c.y + c.h / 2 - a.alto / 2 + a.fs * 0.95} lineas={a.lx} fs={a.fs} color={C.tinta2} lh={1.3} />
                 </g>
               );
             }
-            const fsN = Math.min(150, c.h * 0.42, (c.w / Math.max(3, it.valor.length)) * 1.6);
-            const anchoN = it.valor.length * fsN * 0.56;
-            const a = ajustar("", it.texto, c.w - pad * 2, c.h - fsN * 1.25 - pad * 2, 38, 20);
-            const yN = c.y + pad + fsN * 0.9;
+            // Todas las tarjetas comparten tamaño de cifra y línea de base.
+            const fsN = Math.min(
+              ...cajas.map((cc, k) => {
+                const f0 = Math.min(140, cc.h * 0.4);
+                const w0 = anchoCifra(cifra(f.items[k].valor), f0);
+                return w0 > cc.w - pad * 2 ? (f0 * (cc.w - pad * 2)) / w0 : f0;
+              }),
+            );
+            const anchoN = anchoCifra(valor, fsN);
+            const textos = cajas.map((cc, k) => ajustar("", f.items[k].texto, cc.w - pad * 2, cc.h - fsN * 1.25 - pad * 2, 38, 20));
+            const a = textos[i];
+            const bloque = fsN * 1.25 + Math.max(...textos.map((t) => t.alto));
+            const yN = c.y + Math.max(pad, (c.h - bloque) / 2) + fsN * 0.78;
             return (
               <g key={i}>
                 <rect x={c.x} y={c.y} width={c.w} height={c.h} rx={26} fill={C.suave} />
-                <rect x={c.x + pad - 8} y={yN - fsN * 0.38} width={Math.min(anchoN + 16, c.w - pad)} height={fsN * 0.46} fill={C.marca} />
-                <text x={c.x + pad} y={yN} fontFamily={FONT} fontWeight={800} fontSize={fsN} fill={C.tinta} letterSpacing={-fsN * 0.02}>
-                  {it.valor}
+                <rect x={c.x + pad - 6} y={yN - fsN * 0.3} width={anchoN + 12} height={fsN * 0.36} rx={4} fill={C.marca} />
+                <text x={c.x + pad} y={yN} fontFamily={FONT_CIFRA} fontWeight={500} fontSize={fsN} fill={C.tinta} letterSpacing={-fsN * 0.015} style={{ fontVariantNumeric: "lining-nums tabular-nums" }}>
+                  {valor}
                 </text>
                 <Texto x={c.x + pad} y={yN + fsN * 0.32 + a.fs * 1.1} lineas={a.lx} fs={a.fs} color={C.tinta2} lh={1.3} />
               </g>
@@ -452,6 +487,19 @@ function Lineas({ f, caja, v }: { f: Extract<Figura, { tipo: "lineas" }>; caja: 
 }
 
 export function FiguraSVG({ f, fmt, svgRef }: { f: Figura; fmt: FormatoFigura; svgRef?: React.Ref<SVGSVGElement> }) {
+  // Medimos las cifras con la letra real: volvemos a dibujar cuando termina de cargar.
+  const [, setFuentes] = React.useState(0);
+  React.useEffect(() => {
+    let vivo = true;
+    document.fonts
+      ?.load("500 100px 'Literata'")
+      .catch(() => null)
+      .then(() => document.fonts.ready)
+      .then(() => vivo && setFuentes((n) => n + 1));
+    return () => {
+      vivo = false;
+    };
+  }, []);
   const { w: W, h: H } = TAMANOS[fmt];
   const v = fmt === "v";
   const P = v ? 76 : 96;
