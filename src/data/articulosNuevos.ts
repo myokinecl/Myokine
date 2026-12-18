@@ -2716,5 +2716,116 @@ Me quedo con que durante el embarazo el ejercicio no es un riesgo que hay que to
         title: 'World Health Organization 2020 guidelines on physical activity and sedentary behaviour'
       }
     ]
+  },
+  {
+    id: '89',
+    slug: 'fibromialgia-que-es-y-que-ayuda',
+    title: 'Fibromialgia: qué es y qué ayuda de verdad',
+    subtitle: 'Un dolor real que no viene de un daño en los músculos, sino de un sistema nervioso más sensible. Qué dicen la guía europea y las revisiones Cochrane sobre el ejercicio.',
+    categoryType: 'tematica',
+    categoryValue: 'dolor-persistente',
+    categoryLabel: 'Dolor persistente y neurociencia',
+    audience: 'ambos',
+    date: '17 de Diciembre, 2026',
+    author: 'Lukas · MyoKine',
+    readingTime: 7,
+    summary: 'La fibromialgia es un dolor generalizado que se explica por un procesamiento del dolor más sensible, no por daño en los tejidos. En la guía europea, el ejercicio fue la única terapia con recomendación fuerte, y las revisiones Cochrane muestran mejoras en dolor, función y calidad de vida.',
+    pullQuote: 'Que no aparezca en los exámenes no significa que no exista. Significa que hay que buscarlo en otro lugar.',
+    paraHoy: {
+      decir: 'Tu dolor es real. No viene de un daño en tus músculos, sino de un sistema nervioso que está más sensible, y eso se puede trabajar.',
+      hacer: 'Partir con ejercicio de baja dosis que la persona pueda repetir, sumar fuerza de a poco y ajustar según cómo responde al día siguiente.',
+      evitar: 'Decir que "no tiene nada", recomendar reposo o empezar con una carga que la deje varios días peor.',
+    },
+    content: `Muchas personas con fibromialgia llegan a la consulta después de años de exámenes "normales" y de escuchar que no tienen nada. Pero el dolor está. Entender de dónde viene cambia lo que conviene hacer.
+
+### Qué es la fibromialgia
+
+Es un cuadro de **dolor generalizado**, que suele acompañarse de **cansancio, mal sueño y problemas de memoria o concentración**. Se estima que puede afectar a entre un **2% y un 8% de la población** (Clauw, 2014).
+
+El diagnóstico es clínico. Los criterios actuales (Wolfe y colaboradores, 2016) se basan en cuántas zonas duelen, la intensidad de los otros síntomas y que esto dure al menos tres meses. No depende de un examen de sangre ni de una imagen.
+
+### Por qué duele si no hay daño
+
+En 2021, una revisión en The Lancet (Fitzcharles y colaboradores) describió el **dolor nociplástico**: un dolor que se explica por un procesamiento del dolor **más sensible** en el sistema nervioso, y no por una inflamación, una lesión o un nervio dañado. La fibromialgia es el ejemplo más conocido.
+
+Los autores destacan algo importante para la consulta: este tipo de dolor **responde menos** a los tratamientos dirigidos a los tejidos, como antiinflamatorios, opioides, cirugías o infiltraciones. Por eso tantas personas pasan por muchos tratamientos sin mejorar.
+
+### Qué dice la evidencia sobre qué hacer
+
+En 2017 se publicaron las recomendaciones revisadas de la Liga Europea contra el Reumatismo (EULAR), basadas en **107 revisiones** (Macfarlane y colaboradores). La conclusión más clara: el **ejercicio fue la única terapia con recomendación fuerte**. Los autores proponen empezar por educación y tratamientos sin fármacos, y sumar psicología, medicamentos o rehabilitación multidisciplinaria según lo que necesite cada persona.
+
+[[figura:fibromialgia-ejercicio]]
+
+**Ejercicio aeróbico.** Una revisión Cochrane con **13 ensayos y 839 personas** (Bidonde y colaboradores, 2017) encontró que, comparado con no hacer ejercicio, el aeróbico mejoró la calidad de vida y probablemente bajó el dolor en unos **11 puntos en una escala de 0 a 100**, con mejor función física. Fue bien tolerado.
+
+**Ejercicio de fuerza.** Otra revisión Cochrane (Busch y colaboradores, 2013), con **5 estudios en mujeres**, mostró que el entrenamiento de fuerza de intensidad moderada a alta **mejoró la función, el dolor y la fuerza**, y que se pudo hacer de forma segura.
+
+### Cómo lo llevo a la consulta
+
+1. **Validar.** El dolor es real. Explicarlo como un sistema más sensible, no como un cuerpo dañado.
+2. **Empezar con poco.** Una dosis que la persona pueda repetir, aunque parezca muy fácil.
+3. **Sumar fuerza de a poco**, junto con algo aeróbico que disfrute: caminar, agua, bicicleta.
+4. **Ajustar según el día siguiente.** Un día con más dolor no significa daño: es información para ajustar la dosis.
+5. **Evitar el "todo o nada".** Mejor poco y seguido que mucho un día y nada los tres siguientes.
+
+**Si tienes fibromialgia:** moverte no te va a dañar. Empieza con algo pequeño que puedas sostener y súbelo de a poco.
+
+Y si quieres algo para mandarle a la persona, está la infografía [Fibromialgia: el dolor es real](#/infografias/fibromialgia).
+
+**Si eres clínico:** el ejercicio aquí no es un complemento. Es el tratamiento con mejor respaldo, y la dosis inicial importa más que el tipo.
+
+### Lo que me llevo
+
+Me quedo con que en fibromialgia el mayor aporte no es encontrar el tejido que duele, sino ayudar a la persona a volver a moverse sin miedo.
+
+### Límites
+
+- Los efectos de la mayoría de los tratamientos, incluido el ejercicio, son **modestos**. Ayudan, pero no son una solución rápida.
+- La evidencia de las revisiones Cochrane es de calidad baja a moderada, y la de fuerza incluyó solo mujeres.
+- Sobre fármacos, psicología y otras terapias resumí solo lo que plantea la guía europea; no revisé cada tratamiento en detalle.`,
+    references: [
+      {
+        author: 'Macfarlane GJ, Kronisch C, Dean LE, et al.',
+        year: '2017',
+        journal: 'Annals of the Rheumatic Diseases, 76(2):318-328',
+        doi: '10.1136/annrheumdis-2016-209724',
+        title: 'EULAR revised recommendations for the management of fibromyalgia'
+      },
+      {
+        author: 'Bidonde J, Busch AJ, Schachter CL, et al.',
+        year: '2017',
+        journal: 'Cochrane Database of Systematic Reviews, 6:CD012700',
+        doi: '10.1002/14651858.CD012700',
+        title: 'Aerobic exercise training for adults with fibromyalgia'
+      },
+      {
+        author: 'Busch AJ, Webber SC, Richards RS, et al.',
+        year: '2013',
+        journal: 'Cochrane Database of Systematic Reviews, 12:CD010884',
+        doi: '10.1002/14651858.CD010884',
+        title: 'Resistance exercise training for fibromyalgia'
+      },
+      {
+        author: 'Fitzcharles MA, Cohen SP, Clauw DJ, et al.',
+        year: '2021',
+        journal: 'The Lancet, 397(10289):2098-2110',
+        doi: '10.1016/S0140-6736(21)00392-5',
+        title: 'Nociplastic pain: towards an understanding of prevalent pain conditions'
+      },
+      {
+        author: 'Wolfe F, Clauw DJ, Fitzcharles MA, et al.',
+        year: '2016',
+        journal: 'Seminars in Arthritis and Rheumatism, 46(3):319-329',
+        doi: '10.1016/j.semarthrit.2016.08.012',
+        title: '2016 Revisions to the 2010/2011 fibromyalgia diagnostic criteria'
+      },
+      {
+        author: 'Clauw DJ.',
+        year: '2014',
+        journal: 'JAMA, 311(15):1547-1555',
+        doi: '10.1001/jama.2014.3266',
+        title: 'Fibromyalgia: a clinical review'
+      }
+    ]
   }
 ];

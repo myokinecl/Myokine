@@ -1204,6 +1204,36 @@ Lee el artículo completo en MyoKine (@myokinecl)
               )}
             </section>
 
+            {/* TEMAS */}
+            <section aria-labelledby="temas-titulo">
+              <div className="flex items-baseline justify-between border-b-[1.5px] border-[#1D2433] pb-3.5 mb-6">
+                <h2 id="temas-titulo" className="font-display text-[26px] sm:text-3xl font-bold tracking-[-0.02em] text-[#1D2433]">
+                  Explora por tema
+                </h2>
+              </div>
+              <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
+                {TEMAS_JOURNAL.map((t) => {
+                  const n = SORTED_ARTICLES.filter((x) => t.categorias.includes(x.categoryValue)).length;
+                  return (
+                    <a
+                      key={t.id}
+                      href={`#/temas/${t.id}`}
+                      className="bg-[#F6F7F8] hover:bg-[#ECEEF0] transition-colors rounded-[14px] px-3 py-7 sm:py-10 flex flex-col items-center justify-center gap-4 text-center no-underline"
+                    >
+                      <IconoTema icono={t.icono} />
+                      <span className="font-display text-[17px] sm:text-[20px] font-semibold leading-snug text-[#1D2433]">{t.nombre}</span>
+                      <span className="text-[14px] text-[#5A6170] tabular-nums">{n} {n === 1 ? "artículo" : "artículos"}</span>
+                    </a>
+                  );
+                })}
+              </div>
+              <div className="flex justify-center mt-8">
+                <a href="#/articulos" className="bg-[#0F5C4D] text-white rounded-[10px] px-6 py-3.5 text-[17px] font-semibold hover:bg-[#0B4A3E] transition-colors no-underline">
+                  Ver todos los artículos
+                </a>
+              </div>
+            </section>
+
             {/* EMPIEZA AQUÍ: transversal a cualquier atención de salud */}
             {(() => {
               const guia = SORTED_ARTICLES.find((a) => a.slug === "como-saber-si-recibes-una-buena-atencion");
@@ -1321,35 +1351,6 @@ Lee el artículo completo en MyoKine (@myokinecl)
             </section>
 
 
-            {/* TEMAS */}
-            <section aria-labelledby="temas-titulo">
-              <div className="flex items-baseline justify-between border-b-[1.5px] border-[#1D2433] pb-3.5 mb-6">
-                <h2 id="temas-titulo" className="font-display text-[26px] sm:text-3xl font-bold tracking-[-0.02em] text-[#1D2433]">
-                  Explora por tema
-                </h2>
-              </div>
-              <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
-                {TEMAS_JOURNAL.map((t) => {
-                  const n = SORTED_ARTICLES.filter((x) => t.categorias.includes(x.categoryValue)).length;
-                  return (
-                    <a
-                      key={t.id}
-                      href={`#/temas/${t.id}`}
-                      className="bg-[#F6F7F8] hover:bg-[#ECEEF0] transition-colors rounded-[14px] px-3 py-7 sm:py-10 flex flex-col items-center justify-center gap-4 text-center no-underline"
-                    >
-                      <IconoTema icono={t.icono} />
-                      <span className="font-display text-[17px] sm:text-[20px] font-semibold leading-snug text-[#1D2433]">{t.nombre}</span>
-                      <span className="text-[14px] text-[#5A6170] tabular-nums">{n} {n === 1 ? "artículo" : "artículos"}</span>
-                    </a>
-                  );
-                })}
-              </div>
-              <div className="flex justify-center mt-8">
-                <a href="#/articulos" className="bg-[#0F5C4D] text-white rounded-[10px] px-6 py-3.5 text-[17px] font-semibold hover:bg-[#0B4A3E] transition-colors no-underline">
-                  Ver todos los artículos
-                </a>
-              </div>
-            </section>
               </>
             )}
 

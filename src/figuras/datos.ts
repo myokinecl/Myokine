@@ -1068,6 +1068,18 @@ const LISTA: Figura[] = [
       { valor: "39%", texto: "menos probabilidad de un bebé de más de 4 kilos, sin más partos prematuros ni bajo peso" },
     ],
   },
+  {
+    id: "fibromialgia-ejercicio",
+    tipo: "cifras",
+    titulo: "Fibromialgia: lo que muestra la evidencia",
+    bajada: "Guía europea (107 revisiones) y revisiones Cochrane de ejercicio.",
+    fuente: "Macfarlane 2017 · Bidonde 2017 · Clauw 2014",
+    items: [
+      { valor: "2 a 8%", texto: "de la población podría tener fibromialgia" },
+      { valor: "Nº 1", texto: "el ejercicio, única terapia con recomendación fuerte" },
+      { valor: "-11", texto: "puntos de dolor (de 0 a 100) con ejercicio aeróbico" },
+    ],
+  },
 ];
 
 export const FIGURAS: Record<string, Figura> = Object.fromEntries(LISTA.map((f) => [f.id, f]));

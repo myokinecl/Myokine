@@ -16,6 +16,9 @@ const norm = (s: string) =>
 /** Palabras que la gente usa y cómo se llaman en los artículos. */
 const SINONIMOS: Record<string, string[]> = {
   espalda: ["lumbar", "columna", "lumbago"],
+  fibromialgia: ["fibromialgia", "nociplastico", "generalizado"],
+  fibro: ["fibromialgia"],
+  generalizado: ["fibromialgia", "nociplastico"],
   lumbago: ["lumbar", "espalda"],
   hernia: ["disco", "discal", "protrusion", "resonancia"],
   resonancia: ["imagen", "informe", "radiografia", "ecografia"],
@@ -94,7 +97,7 @@ const STOP = new Set(["el", "la", "los", "las", "de", "del", "y", "a", "en", "me
 /** Palabras que aparecen en casi todo: suman poco y no bastan solas para mostrar un resultado. */
 const DEBILES = new Set(["dolor", "dolore"]);
 
-const NO_RECORTAR = new Set(["codo", "tenista", "embarazo", "mayores", "plantar", "fascitis", "talon", "cuello", "cervical", "ciatica", "ciatico", "esguince"]);
+const NO_RECORTAR = new Set(["codo", "tenista", "embarazo", "mayores", "plantar", "fascitis", "talon", "cuello", "cervical", "ciatica", "ciatico", "esguince", "fibromialgia", "fibro"]);
 
 /** Raíz simple: "moverme" encuentra "moverte", "explico" encuentra "explicar". */
 const raiz = (w: string) => (w.length > 5 ? w.slice(0, w.length - 2) : w);

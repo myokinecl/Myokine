@@ -39,6 +39,7 @@ import img38 from '../assets/images/infografias/38-codo-de-tenista.jpg';
 import img39 from '../assets/images/infografias/39-las-palabras-tambien-tratan.jpg';
 import img40 from '../assets/images/infografias/40-hipopresivos.jpg';
 import img41 from '../assets/images/infografias/41-embarazo-y-ejercicio.jpg';
+import img42 from '../assets/images/infografias/42-fibromialgia.jpg';
 
 export interface Infografia {
   id: string;
@@ -469,5 +470,15 @@ export const INFOGRAFIAS: Infografia[] = [
     image: img41,
     description: "Moverse es seguro y trae beneficios: menos diabetes gestacional, menos dolor lumbar y nada de daño para el bebé.",
     downloadName: 'MyoKine-embarazo-y-ejercicio.jpg',
+  },
+  {
+    id: 'inf-42',
+    relatedCategories: ['dolor-persistente', 'explicar-dolor'],
+    slug: "fibromialgia",
+    title: "Fibromialgia: el dolor es real",
+    topic: "Fibromialgia",
+    image: img42,
+    description: "No hay un daño en tus músculos: tu sistema nervioso está más sensible. El ejercicio es lo que más ayuda y se empieza de a poco.",
+    downloadName: 'MyoKine-fibromialgia.jpg',
   },
 ];
