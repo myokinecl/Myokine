@@ -2827,5 +2827,117 @@ Me quedo con que en fibromialgia el mayor aporte no es encontrar el tejido que d
         title: 'Fibromyalgia: a clinical review'
       }
     ]
+  },
+  {
+    id: '90',
+    slug: 'migrana-ejercicio-y-que-ayuda',
+    title: 'Migraña: el ejercicio también previene',
+    subtitle: 'La migraña es una de las principales causas de discapacidad en el mundo. Qué muestran los ensayos sobre el ejercicio aeróbico y de fuerza para reducir las crisis, y cuándo un dolor de cabeza necesita otra mirada.',
+    categoryType: 'tematica',
+    categoryValue: 'dolor-persistente',
+    categoryLabel: 'Dolor persistente y neurociencia',
+    audience: 'ambos',
+    date: '17 de Diciembre, 2026',
+    author: 'Lukas · MyoKine',
+    readingTime: 7,
+    summary: 'En ensayos clínicos, el entrenamiento de fuerza y el ejercicio aeróbico redujeron los días de migraña al mes. En un estudio, hacer ejercicio 3 veces por semana redujo las crisis de forma similar a un fármaco preventivo.',
+    pullQuote: 'Muchas personas con migraña dejan de moverse por miedo a una crisis. La evidencia sugiere que moverse con regularidad puede ser parte de prevenirlas.',
+    paraHoy: {
+      decir: 'Moverte con regularidad puede reducir tus días con migraña. Empezamos suave y subimos de a poco.',
+      hacer: 'Descartar señales de alarma, proponer ejercicio regular (fuerza o aeróbico) con progresión gradual y registrar los días con migraña.',
+      evitar: 'Recomendar reposo o evitar el ejercicio por miedo, o pasar por alto un dolor de cabeza nuevo, súbito o distinto.',
+    },
+    content: `Muchas personas con migraña aprenden a "cuidarse" moviéndose menos, por miedo a que el esfuerzo gatille una crisis. Los ensayos clínicos muestran que el ejercicio regular puede hacer lo contrario: reducir las crisis.
+
+### Por qué importa
+
+La migraña no es "un dolor de cabeza fuerte". Según el estudio de Carga Global de Enfermedad 2019, es la **segunda causa de discapacidad en el mundo, y la primera en mujeres jóvenes** (Steiner y colaboradores, 2020). Afecta el trabajo, el estudio y la vida social, muchas veces en los años más activos.
+
+### Qué dice la evidencia sobre el ejercicio
+
+[[figura:migrana-ejercicio]]
+
+**Ejercicio frente a un fármaco preventivo.** En un ensayo sueco con **91 personas** (Varkey y colaboradores, 2011), hacer ejercicio **40 minutos, 3 veces por semana** durante 3 meses redujo las crisis de forma similar a la relajación y al topiramato, un fármaco preventivo. Los autores concluyen que el ejercicio puede ser una opción para quienes no se benefician de un medicamento diario o no quieren tomarlo.
+
+**Ejercicio aeróbico.** Una revisión con **6 estudios** (Lemmens y colaboradores, 2019) encontró, con evidencia de calidad moderada, que el ejercicio aeróbico **reduce los días con migraña**, en promedio en unos 0,6 días al mes. El efecto en la intensidad y la duración de las crisis fue menos claro.
+
+**Fuerza y aeróbico intenso.** Un metaanálisis en red con **21 ensayos y 1.195 personas** (Woldeamanuel y Oliveira, 2022) comparó distintos tipos de ejercicio. Frente a los grupos control, los días de migraña al mes bajaron:
+
+- **Unos 3,5 días** con entrenamiento de fuerza.
+- **Unos 3,1 días** con ejercicio aeróbico de alta intensidad.
+- **Unos 2,2 días** con ejercicio aeróbico moderado.
+
+### Antes de empezar: cuándo un dolor de cabeza necesita otra mirada
+
+La gran mayoría de los dolores de cabeza no se deben a algo grave. Pero hay señales que justifican una evaluación médica pronto (Do y colaboradores, 2019):
+
+- Dolor de cabeza **súbito**, muy intenso desde el inicio.
+- **Fiebre** u otros síntomas generales.
+- **Pérdida de fuerza, alteración del habla, de la visión o de la conciencia.**
+- Un dolor de cabeza **nuevo o distinto**, sobre todo si empieza después de los 65 años.
+- Dolor que **empeora progresivamente**, o que aparece después de un **golpe en la cabeza**.
+- Dolor que empeora al toser, estornudar o hacer fuerza, o que cambia con la posición.
+- Uso de **analgésicos muchos días al mes**.
+
+### Cómo lo llevo a la consulta
+
+1. **Revisar las señales de alarma** y coordinar con el médico cuando corresponda.
+2. **Elegir un ejercicio que la persona pueda sostener**: fuerza, aeróbico o ambos.
+3. **Empezar suave y subir de a poco**, con un buen calentamiento.
+4. **Registrar los días con migraña** para ver si el plan está funcionando.
+5. **Si el ejercicio intenso parece gatillar crisis**, bajar la intensidad en vez de dejarlo.
+
+**Si tienes migraña:** moverte con regularidad puede ser parte de tu tratamiento, junto con lo que te indique tu médico.
+
+Y si quieres algo para mandarle a la persona, está la infografía [Migraña: moverse también previene](#/infografias/migrana).
+
+**Si eres clínico:** en migraña, el ejercicio regular tiene evidencia como tratamiento preventivo. Vale la pena proponerlo con la misma seriedad que cualquier otro.
+
+### Lo que me llevo
+
+Me quedo con que en migraña el ejercicio no es algo que hay que evitar, sino una herramienta para prevenir las crisis.
+
+### Límites
+
+- Los estudios son pequeños y usaron protocolos muy distintos, así que no hay una "dosis ideal" definida.
+- El ensayo sueco no tuvo un grupo sin tratamiento, y la diferencia entre los grupos no fue significativa.
+- El ejercicio no reemplaza la evaluación médica ni el tratamiento farmacológico cuando está indicado.`,
+    references: [
+      {
+        author: 'Steiner TJ, Stovner LJ, Jensen R, et al.',
+        year: '2020',
+        journal: 'The Journal of Headache and Pain, 21(1):137',
+        doi: '10.1186/s10194-020-01208-0',
+        title: "Migraine remains second among the world's causes of disability, and first among young women: findings from GBD2019"
+      },
+      {
+        author: 'Varkey E, Cider A, Carlsson J, Linde M.',
+        year: '2011',
+        journal: 'Cephalalgia, 31(14):1428-1438',
+        doi: '10.1177/0333102411419681',
+        title: 'Exercise as migraine prophylaxis: a randomized study using relaxation and topiramate as controls'
+      },
+      {
+        author: 'Lemmens J, De Pauw J, Van Soom T, et al.',
+        year: '2019',
+        journal: 'The Journal of Headache and Pain, 20(1):16',
+        doi: '10.1186/s10194-019-0961-8',
+        title: 'The effect of aerobic exercise on the number of migraine days, duration and pain intensity in migraine: a systematic literature review and meta-analysis'
+      },
+      {
+        author: 'Woldeamanuel YW, Oliveira ABD.',
+        year: '2022',
+        journal: 'The Journal of Headache and Pain, 23(1):134',
+        doi: '10.1186/s10194-022-01503-y',
+        title: 'What is the efficacy of aerobic exercise versus strength training in the treatment of migraine? A systematic review and network meta-analysis of clinical trials'
+      },
+      {
+        author: 'Do TP, Remmers A, Schytz HW, et al.',
+        year: '2019',
+        journal: 'Neurology, 92(3):134-144',
+        doi: '10.1212/WNL.0000000000006697',
+        title: 'Red and orange flags for secondary headaches in clinical practice: SNNOOP10 list'
+      }
+    ]
   }
 ];

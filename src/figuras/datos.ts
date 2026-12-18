@@ -1080,6 +1080,18 @@ const LISTA: Figura[] = [
       { valor: "-11", texto: "puntos de dolor (de 0 a 100) con ejercicio aeróbico" },
     ],
   },
+  {
+    id: "migrana-ejercicio",
+    tipo: "cifras",
+    titulo: "Migraña y ejercicio",
+    bajada: "Lo que muestran los ensayos y la carga global de la migraña.",
+    fuente: "Steiner 2020 · Woldeamanuel 2022 · Varkey 2011",
+    items: [
+      { valor: "2ª", texto: "causa de discapacidad en el mundo, y 1ª en mujeres jóvenes" },
+      { valor: "-3,5", texto: "días de migraña al mes con fuerza, frente a control (21 ensayos)" },
+      { valor: "3 x 40", texto: "minutos a la semana: tantas crisis menos como con un fármaco preventivo" },
+    ],
+  },
 ];
 
 export const FIGURAS: Record<string, Figura> = Object.fromEntries(LISTA.map((f) => [f.id, f]));

@@ -18,6 +18,10 @@ const SINONIMOS: Record<string, string[]> = {
   espalda: ["lumbar", "columna", "lumbago"],
   fibromialgia: ["fibromialgia", "nociplastico", "generalizado"],
   fibro: ["fibromialgia"],
+  migrana: ["migrana", "cabeza", "jaqueca", "cefalea"],
+  jaqueca: ["migrana", "cabeza"],
+  cefalea: ["cabeza", "migrana"],
+  cabeza: ["migrana", "cefalea"],
   generalizado: ["fibromialgia", "nociplastico"],
   lumbago: ["lumbar", "espalda"],
   hernia: ["disco", "discal", "protrusion", "resonancia"],
@@ -97,7 +101,7 @@ const STOP = new Set(["el", "la", "los", "las", "de", "del", "y", "a", "en", "me
 /** Palabras que aparecen en casi todo: suman poco y no bastan solas para mostrar un resultado. */
 const DEBILES = new Set(["dolor", "dolore"]);
 
-const NO_RECORTAR = new Set(["codo", "tenista", "embarazo", "mayores", "plantar", "fascitis", "talon", "cuello", "cervical", "ciatica", "ciatico", "esguince", "fibromialgia", "fibro"]);
+const NO_RECORTAR = new Set(["codo", "tenista", "embarazo", "mayores", "plantar", "fascitis", "talon", "cuello", "cervical", "ciatica", "ciatico", "esguince", "fibromialgia", "fibro", "migrana", "jaqueca", "cefalea"]);
 
 /** Raíz simple: "moverme" encuentra "moverte", "explico" encuentra "explicar". */
 const raiz = (w: string) => (w.length > 5 ? w.slice(0, w.length - 2) : w);

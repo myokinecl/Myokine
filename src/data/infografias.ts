@@ -40,6 +40,7 @@ import img39 from '../assets/images/infografias/39-las-palabras-tambien-tratan.j
 import img40 from '../assets/images/infografias/40-hipopresivos.jpg';
 import img41 from '../assets/images/infografias/41-embarazo-y-ejercicio.jpg';
 import img42 from '../assets/images/infografias/42-fibromialgia.jpg';
+import img43 from '../assets/images/infografias/43-migrana.jpg';
 
 export interface Infografia {
   id: string;
@@ -480,5 +481,15 @@ export const INFOGRAFIAS: Infografia[] = [
     image: img42,
     description: "No hay un daño en tus músculos: tu sistema nervioso está más sensible. El ejercicio es lo que más ayuda y se empieza de a poco.",
     downloadName: 'MyoKine-fibromialgia.jpg',
+  },
+  {
+    id: 'inf-43',
+    relatedCategories: ['dolor-persistente'],
+    slug: "migrana",
+    title: "Migraña: moverse también previene",
+    topic: "Migraña",
+    image: img43,
+    description: "El ejercicio regular, de fuerza o aeróbico, puede reducir los días con migraña. Y las señales para consultar pronto.",
+    downloadName: 'MyoKine-migrana.jpg',
   },
 ];
