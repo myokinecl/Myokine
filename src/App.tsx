@@ -28,6 +28,7 @@ import { AvisoActualizacion } from "./components/AvisoActualizacion";
 import { calcularNuevos } from "./lib/nuevos";
 import { STATIC_ARTICLES, CATEGORIES, Article, BORRADORES } from "./data";
 import { INFOGRAFIAS, Infografia } from "./data/infografias";
+import KitEspalda, { RECURSOS_KIT } from "./components/KitEspalda";
 import { InfografiaCompartir, descargarPdfInfografia, linkInfografia } from "./components/InfografiaCompartir";
 import { AnimatePresence, MotionConfig, motion } from "motion/react";
 import { MarkdownRenderer } from "./components/MarkdownRenderer";
@@ -38,7 +39,7 @@ const Pizarra = lazy(() => import("./components/Pizarra").then((m) => ({ default
 import { ARTICULOS_OCULTOS, REDIRECCIONES } from "./data/revision";
 import exercisePolypillImg from "./assets/images/exercise_polypill_1781741842587.jpg";
 
-type TabType = "journal" | "infografias" | "sobre-mi" | "biblioteca" | "pizarra" | "borradores";
+type TabType = "journal" | "infografias" | "sobre-mi" | "biblioteca" | "pizarra" | "borradores" | "kit";
 type AudienceFilter = "todos" | "paciente" | "clinico";
 
 const SPANISH_MONTHS: Record<string, number> = {
@@ -111,6 +112,7 @@ export default function App() {
   // Filters on Journal
   const [audienceFilter, setAudienceFilter] = useState<AudienceFilter>("todos");
   const [selectedTopic, setSelectedTopic] = useState<string | null>(null);
+  const [kitSlug, setKitSlug] = useState<string | null>(null);
   /** null = portada; "todos" = todos los artículos; otro = id de un tema. */
   const [grupo, setGrupo] = useState<string | null>(null);
   const catalogSectionRef = useRef<HTMLDivElement | null>(null);
@@ -188,6 +190,15 @@ export default function App() {
           window.scrollTo({ top: 0, behavior: "smooth" });
           return;
         }
+      }
+
+      if (clean === "kit/espalda" || clean.startsWith("kit/espalda/")) {
+        setActiveTab("kit");
+        setSelectedArticle(null);
+        setSelectedInfografia(null);
+        setKitSlug(clean.startsWith("kit/espalda/") ? decodeURIComponent(clean.slice("kit/espalda/".length)) : null);
+        window.scrollTo({ top: 0 });
+        return;
       }
 
       if (clean === "infografias") {
@@ -281,6 +292,7 @@ export default function App() {
       biblioteca: "#/biblioteca",
       pizarra: "#/pizarra",
       borradores: "#/borradores",
+      kit: "#/kit/espalda",
     };
     window.location.hash = hashMap[tab];
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -345,7 +357,9 @@ export default function App() {
         ? `${selectedInfografia.title} · Infografía ${base}`
         : activeTab === "infografias"
           ? `Infografías para pacientes · ${base}`
-          : activeTab === "pizarra"
+          : activeTab === "kit"
+            ? `${RECURSOS_KIT.find((r) => r.slug === kitSlug)?.titulo ?? "Kit de espalda"} · ${base}`
+            : activeTab === "pizarra"
             ? `Pizarra de consulta · ${base}`
             : activeTab === "sobre-mi"
               ? `Sobre mí · ${base}`
@@ -361,12 +375,14 @@ export default function App() {
       if (!meta.getAttribute("data-original")) meta.setAttribute("data-original", meta.getAttribute("content") || "");
       meta.setAttribute("content", desc || meta.getAttribute("data-original") || "");
     }
-  }, [selectedArticle, selectedInfografia, activeTab, grupo]);
+  }, [selectedArticle, selectedInfografia, activeTab, grupo, kitSlug]);
 
   // Links para compartir: rutas sin "#" (Instagram y WhatsApp las respetan) que muestran su propia vista previa.
   const getShareUrl = (hashPath: string) => {
     if (hashPath.startsWith("#/articulo/")) return `${SITE_URL}/articulo/${hashPath.slice("#/articulo/".length)}`;
     if (hashPath.startsWith("#/infografias/")) return `${SITE_URL}/i/${hashPath.slice("#/infografias/".length)}`;
+    if (hashPath.startsWith("#/kit/espalda/")) return `${SITE_URL}/k/${hashPath.slice("#/kit/espalda/".length)}`;
+    if (hashPath === "#/kit/espalda") return `${SITE_URL}/k/espalda`;
     return `${SITE_URL}/${hashPath}`;
   };
 
@@ -1301,6 +1317,23 @@ Lee el artículo completo en MyoKine (@myokinecl)
             <section className="grid grid-cols-1 md:grid-cols-2 gap-5 md:gap-7">
               {[
                 {
+                  tab: "kit" as TabType,
+                  ancho: true,
+                  title: "Kit de espalda",
+                  text: "Recursos cortos para dolor lumbar persistente, en orden, para mandar uno por vez.",
+                  cta: "Ver el kit",
+                  img: (
+                    <svg viewBox="0 0 80 100" className="w-[70%] h-[80%]" aria-hidden="true">
+                      <rect x="10" y="14" width="44" height="56" rx="4" fill="#F6F7F8" />
+                      <rect x="18" y="22" width="44" height="56" rx="4" fill="#fff" stroke="#E3E5E8" />
+                      <rect x="26" y="30" width="44" height="56" rx="4" fill="#fff" stroke="#1D2433" strokeWidth="1.4" />
+                      <rect x="32" y="40" width="30" height="6" rx="2" fill="#F5E663" />
+                      <rect x="32" y="52" width="32" height="3" fill="#5A6170" opacity=".5" />
+                      <rect x="32" y="59" width="26" height="3" fill="#5A6170" opacity=".5" />
+                    </svg>
+                  ),
+                },
+                {
                   tab: "pizarra" as TabType,
                   title: "Pizarra de consulta",
                   text: "Explica con dibujos y gráficos listos: carga, etapas de una lesión, dolor, entrenamiento y nutrición.",
@@ -1336,7 +1369,7 @@ Lee el artículo completo en MyoKine (@myokinecl)
                   key={t.tab}
                   type="button"
                   onClick={() => navigateToTab(t.tab)}
-                  className="text-left bg-[#F6F7F8] rounded-[18px] p-5 sm:p-7 flex gap-5 sm:gap-6 items-center cursor-pointer group"
+                  className={`text-left bg-[#F6F7F8] rounded-[18px] p-5 sm:p-7 flex gap-5 sm:gap-6 items-center cursor-pointer group ${"ancho" in t && t.ancho ? "md:col-span-2" : ""}`}
                 >
                   <div className="shrink-0 w-24 h-28 sm:w-[150px] sm:h-[170px] bg-white rounded-xl border border-[#E3E5E8] flex items-center justify-center">
                     {t.img}
@@ -1463,6 +1496,8 @@ Lee el artículo completo en MyoKine (@myokinecl)
         )}
 
         {/* VIEW 2: INFOGRAFÍAS */}
+        {activeTab === "kit" && !selectedArticle && <KitEspalda slug={kitSlug} />}
+
         {activeTab === "infografias" && !selectedArticle && (
           <div className="space-y-10" id="infografias-workspace">
             <div className="border-b border-[#1D2433]/10 pb-6 space-y-2">
@@ -1473,6 +1508,18 @@ Lee el artículo completo en MyoKine (@myokinecl)
                 Material visual descargable para explicar conceptos de dolor, carga y movimiento sin catastrofismo.
               </p>
             </div>
+
+            <button
+              type="button"
+              onClick={() => navigateToTab("kit")}
+              className="w-full text-left rounded-2xl bg-[#F6F7F8] px-5 py-4 sm:px-6 flex items-center justify-between gap-4 cursor-pointer group"
+            >
+              <span>
+                <span className="block font-display text-[18px] font-bold text-[#1D2433]">Nuevo: Kit de espalda</span>
+                <span className="block text-[15px] text-[#5A6170] mt-0.5">7 recursos cortos para dolor lumbar persistente, en orden, para mandar uno por vez.</span>
+              </span>
+              <span className="shrink-0 font-semibold text-[15px] text-[#0F5C4D] group-hover:underline">Ver el kit</span>
+            </button>
 
             {/* Topic Filter */}
             <div className="flex items-center gap-2 overflow-x-auto pb-1">

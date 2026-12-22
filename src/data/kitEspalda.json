@@ -1,0 +1,314 @@
+{
+  "titulo": "Kit de espalda",
+  "bajada": "Recursos cortos para personas con dolor lumbar persistente o que vuelve. Cada uno se lee en menos de un minuto y se puede mandar por WhatsApp.",
+  "recursos": [
+    {
+      "slug": "sensible-no-fragil",
+      "orden": 1,
+      "grupo": "kit",
+      "titulo": "Espalda sensible, no frágil",
+      "resumen": "Por qué el dolor no es lo mismo que daño, y qué significa eso para moverte.",
+      "laminas": [
+        {
+          "tipo": "portada",
+          "titulo": "Tu espalda es sensible, no frágil.",
+          "marca": "sensible, no frágil.",
+          "texto": "Que duela no siempre significa que algo se dañó. Esto cambia cómo puedes moverte."
+        },
+        {
+          "titulo": "El dolor es una alarma",
+          "marca": "alarma",
+          "texto": "Tu cuerpo la enciende para protegerte. Cuando el dolor dura meses, la alarma se vuelve más sensible: suena antes y más fuerte, aunque tu espalda no esté en peligro."
+        },
+        {
+          "titulo": "Lo que esto significa para ti",
+          "marca": "para ti",
+          "lista": [
+            "Puedes moverte aunque moleste un poco.",
+            "Una molestia al moverte no es una lesión nueva.",
+            "La sensibilidad baja de a poco: con movimiento, buen descanso y menos miedo."
+          ]
+        }
+      ],
+      "fuentes": []
+    },
+    {
+      "slug": "mitos-de-la-espalda",
+      "orden": 2,
+      "grupo": "kit",
+      "titulo": "4 creencias sobre la espalda",
+      "resumen": "El colchón, el core, la postura y la hernia: qué se cree, qué dice la evidencia y qué hacemos.",
+      "laminas": [
+        {
+          "tipo": "portada",
+          "titulo": "4 creencias sobre la espalda que vale la pena revisar.",
+          "marca": "vale la pena revisar.",
+          "texto": "El colchón, el core, la postura y la hernia. Para cada una: lo que se cree, lo que dice la evidencia y lo que hacemos."
+        },
+        {
+          "tipo": "mito",
+          "titulo": "El colchón",
+          "cree": "Mi colchón tiene la culpa de mi dolor.",
+          "evidencia": "No hay un colchón que cure el dolor. En un ensayo, quienes durmieron en uno de firmeza media tuvieron menos dolor que con uno firme.",
+          "hacemos": "Elige el que te resulte cómodo. Si duermes mal, revisamos el sueño, no solo el colchón.",
+          "fuente": "Kovacs y colaboradores, Lancet 2003"
+        },
+        {
+          "tipo": "mito",
+          "titulo": "El core",
+          "cree": "Me duele porque tengo el core débil.",
+          "evidencia": "En 29 ensayos con 2.431 personas, los ejercicios de control del core no fueron mejores que otros ejercicios.",
+          "hacemos": "Elegimos ejercicios que te gusten y que puedas mantener en el tiempo.",
+          "fuente": "Saragiotto y colaboradores, Cochrane 2016"
+        },
+        {
+          "tipo": "mito",
+          "titulo": "La postura",
+          "cree": "Tengo que sentarme derecho todo el día.",
+          "evidencia": "Una revisión de 41 revisiones no encontró que una postura específica cause el dolor lumbar.",
+          "hacemos": "Cambia de posición seguido. La mejor postura es la siguiente.",
+          "fuente": "Swain y colaboradores, J Biomech 2020"
+        },
+        {
+          "tipo": "mito",
+          "titulo": "La hernia",
+          "cree": "En la resonancia salió una hernia: ese es mi problema.",
+          "evidencia": "Muchas personas sin dolor tienen discos abultados: el 30% a los 20 años y el 84% a los 80.",
+          "hacemos": "Miramos cómo te mueves y cómo estás, no solo la imagen.",
+          "fuente": "Brinjikji y colaboradores, AJNR 2015"
+        }
+      ],
+      "fuentes": ["kovacs2003", "saragiotto2016", "swain2020", "brinjikji2015"]
+    },
+    {
+      "slug": "resonancia-y-hernias",
+      "orden": 3,
+      "grupo": "kit",
+      "titulo": "Lo que dice tu resonancia",
+      "resumen": "Qué se ve en personas sin dolor y por qué muchas hernias se reabsorben solas.",
+      "laminas": [
+        {
+          "tipo": "portada",
+          "titulo": "Lo que dice tu resonancia (y lo que no).",
+          "marca": "(y lo que no).",
+          "texto": "La imagen muestra cómo está tu espalda por dentro. No muestra cuánto te duele ni cuánto puedes mejorar."
+        },
+        {
+          "tipo": "cifras",
+          "titulo": "En personas sin dolor",
+          "marca": "sin dolor",
+          "cifras": [
+            ["30% → 84%", "tienen discos abultados, de los 20 a los 80 años"],
+            ["29% → 43%", "tienen una protrusión del disco, de los 20 a los 80 años"]
+          ],
+          "nota": "33 estudios con 3.110 personas que no tenían dolor. Son cambios normales con la edad, como las canas.",
+          "fuente": "Brinjikji y colaboradores, AJNR 2015"
+        },
+        {
+          "tipo": "cifras",
+          "titulo": "Las hernias pueden reabsorberse",
+          "marca": "reabsorberse",
+          "cifras": [
+            ["2 de 3", "hernias se reabsorbieron sin cirugía, en 11 estudios"],
+            ["9 de 10", "en las hernias que más salieron del disco, que son las que más se reabsorben"]
+          ],
+          "nota": "Tu cuerpo tiene formas de ir reduciendo una hernia con el tiempo.",
+          "fuente": "Zhong y colaboradores, Pain Physician 2017 · Rashed y colaboradores, J Neurosurg Spine 2023"
+        }
+      ],
+      "fuentes": ["brinjikji2015", "zhong2017", "rashed2023"]
+    },
+    {
+      "slug": "plan-dia-malo",
+      "orden": 4,
+      "grupo": "kit",
+      "titulo": "Mi plan para un día malo",
+      "resumen": "Cinco pasos para un día con más dolor, y cuándo consultar a un médico.",
+      "laminas": [
+        {
+          "titulo": "Mi plan para un día malo",
+          "marca": "un día malo",
+          "numerada": [
+            "Busca una posición de alivio: de espalda con las piernas sobre una silla, o de lado con un cojín entre las rodillas.",
+            "Camina suave 5 a 10 minutos, varias veces al día.",
+            "Respira lento: 4 segundos al tomar aire y 6 al soltarlo, por 2 minutos.",
+            "Sigue con tu día: adapta lo que haces, no lo suspendas.",
+            "Si en 2 o 3 días no mejora, escríbeme."
+          ]
+        },
+        {
+          "titulo": "Consulta a un médico pronto si:",
+          "marca": "pronto",
+          "alarma": true,
+          "lista": [
+            "Pierdes fuerza en una pierna y va en aumento.",
+            "Sientes adormecida la zona entre las piernas.",
+            "Tienes cambios nuevos para orinar o controlar el intestino.",
+            "Hay fiebre o malestar general junto al dolor.",
+            "El dolor empezó después de un golpe o una caída fuerte."
+          ],
+          "nota": "Son poco frecuentes. Si no tienes ninguna, sigue tu plan."
+        }
+      ],
+      "fuentes": ["finucane2020"]
+    },
+    {
+      "slug": "trabajo-sentado",
+      "orden": 5,
+      "grupo": "kit",
+      "titulo": "Si trabajas sentado",
+      "resumen": "No existe la postura perfecta. Tres pausas de menos de un minuto que puedes hacer con ropa de oficina.",
+      "laminas": [
+        {
+          "tipo": "portada",
+          "titulo": "No existe la postura perfecta.",
+          "marca": "postura perfecta.",
+          "texto": "La mejor postura es la siguiente. Lo que más ayuda es cambiar de posición seguido, no estar derecho todo el día.",
+          "fuente": "Swain y colaboradores, J Biomech 2020"
+        },
+        {
+          "titulo": "3 pausas de menos de 1 minuto",
+          "marca": "menos de 1 minuto",
+          "numerada": [
+            "Ponte de pie y estírate hacia arriba. Respira 5 veces.",
+            "De pie, con las manos en la cintura, inclínate suave hacia atrás y hacia adelante. 10 veces.",
+            "Sentado, gira el tronco tomándote del respaldo. 5 veces por lado."
+          ],
+          "nota": "Cada 30 a 45 minutos, o cuando te acuerdes. Se pueden hacer con ropa de oficina."
+        }
+      ],
+      "fuentes": ["swain2020"]
+    },
+    {
+      "slug": "el-dolor-no-es-fijo",
+      "orden": 6,
+      "grupo": "kit",
+      "titulo": "El dolor no es fijo",
+      "resumen": "Cómo el sueño, el estrés, el tabaco y el movimiento suben o bajan la sensibilidad.",
+      "laminas": [
+        {
+          "tipo": "portada",
+          "titulo": "Tu dolor no es fijo.",
+          "marca": "no es fijo.",
+          "texto": "La sensibilidad sube y baja según cómo duermes, el estrés, el tabaco y cuánto te mueves. No es culpa tuya: son perillas que podemos ajustar de a poco."
+        },
+        {
+          "tipo": "perillas",
+          "titulo": "Las perillas que sí puedes ajustar",
+          "marca": "sí puedes ajustar",
+          "perillas": [
+            ["Sueño", "Dormir mal predice más dolor, más de lo que el dolor predice dormir mal."],
+            ["Estrés", "Sube el volumen de la alarma. Pausas cortas y moverte ayudan a bajarlo."],
+            ["Tabaco", "Quienes fuman tienen más dolor lumbar. Quienes lo dejaron, menos que quienes siguen."],
+            ["Movimiento", "Moverte cada día baja la sensibilidad. Caminar también cuenta."]
+          ],
+          "nota": "Elige una perilla. Solo una, por ahora.",
+          "fuente": "Finan y colaboradores, J Pain 2013 · Shiri y colaboradores, Am J Med 2010"
+        }
+      ],
+      "fuentes": ["finan2013", "shiri2010"]
+    },
+    {
+      "slug": "moverse-y-ejercicio",
+      "orden": 7,
+      "grupo": "kit",
+      "titulo": "No hay un ejercicio mágico",
+      "resumen": "El mejor ejercicio es el que disfrutas y puedes mantener, con una progresión gradual.",
+      "laminas": [
+        {
+          "tipo": "portada",
+          "titulo": "No hay un ejercicio mágico.",
+          "marca": "mágico.",
+          "texto": "En 249 ensayos, el ejercicio ayudó a bajar el dolor lumbar persistente. Y ningún tipo de ejercicio fue claramente mejor que otro.",
+          "fuente": "Hayden y colaboradores, Cochrane 2021 · Saragiotto y colaboradores, Cochrane 2016"
+        },
+        {
+          "titulo": "Lo que sí importa",
+          "marca": "sí importa",
+          "numerada": [
+            "Que te guste.",
+            "Que puedas hacerlo seguido.",
+            "Subir de a poco: un poco más cada semana.",
+            "Caminar cuenta. Con un plan de caminata progresivo, las personas estuvieron casi el doble de tiempo sin una nueva crisis."
+          ],
+          "fuente": "Pocovi y colaboradores, Lancet 2024"
+        }
+      ],
+      "fuentes": ["hayden2021", "saragiotto2016", "pocovi2024"]
+    },
+    {
+      "slug": "estudio-restore",
+      "orden": 8,
+      "grupo": "estudio",
+      "titulo": "Estudio: aprender a moverse sin miedo",
+      "resumen": "Un ensayo con 492 personas con dolor lumbar persistente: mejoras grandes que duraron un año.",
+      "laminas": [
+        {
+          "tipo": "estudio",
+          "titulo": "Aprender a moverse sin miedo",
+          "marca": "sin miedo",
+          "quien": "492 personas con dolor lumbar persistente que limitaba su día a día, en Australia.",
+          "que": "Una terapia que ayuda a entender el dolor y a volver a moverse con confianza, comparada con la atención habitual.",
+          "resultado": "Mejoraron bastante más en sus actividades a los 3 meses, y la mejora se mantuvo al año, con menos costo.",
+          "paraTi": "Entender tu dolor y moverte con confianza puede cambiar mucho, incluso después de años.",
+          "fuente": "Kent y colaboradores, Lancet 2023 (estudio RESTORE)"
+        }
+      ],
+      "fuentes": ["kent2023"]
+    },
+    {
+      "slug": "estudio-caminar",
+      "orden": 9,
+      "grupo": "estudio",
+      "titulo": "Estudio: caminar para que el dolor no vuelva",
+      "resumen": "701 personas: con un plan de caminata, la siguiente crisis tardó casi el doble en llegar.",
+      "laminas": [
+        {
+          "tipo": "estudio",
+          "titulo": "Caminar para que el dolor no vuelva",
+          "marca": "no vuelva",
+          "quien": "701 adultos que se acababan de recuperar de una crisis de dolor lumbar.",
+          "que": "Un plan de caminata que aumentaba de a poco, con 6 sesiones con un kinesiólogo en 6 meses, comparado con no recibir tratamiento.",
+          "resultado": "La siguiente crisis llegó en una mediana de 208 días con el plan, contra 112 días sin él.",
+          "paraTi": "Caminar con un plan que sube de a poco es simple, barato y ayuda a que el dolor no vuelva.",
+          "fuente": "Pocovi y colaboradores, Lancet 2024 (estudio WalkBack)"
+        }
+      ],
+      "fuentes": ["pocovi2024"]
+    },
+    {
+      "slug": "estudio-resonancias",
+      "orden": 10,
+      "grupo": "estudio",
+      "titulo": "Estudio: resonancias en personas sin dolor",
+      "resumen": "33 estudios con 3.110 personas sin dolor: los cambios en los discos son muy frecuentes.",
+      "laminas": [
+        {
+          "tipo": "estudio",
+          "titulo": "Resonancias en personas sin dolor",
+          "marca": "sin dolor",
+          "quien": "3.110 personas que no tenían dolor de espalda, en 33 estudios.",
+          "que": "Revisaron qué se veía en sus resonancias y escáneres según la edad.",
+          "resultado": "Los discos abultados pasaban del 30% a los 20 años al 84% a los 80. Los cambios en los discos, del 37% al 96%.",
+          "paraTi": "Lo que sale en tu resonancia es, muchas veces, parte normal de tener años. No explica por sí solo tu dolor.",
+          "fuente": "Brinjikji y colaboradores, AJNR 2015"
+        }
+      ],
+      "fuentes": ["brinjikji2015"]
+    }
+  ],
+  "referencias": {
+    "kovacs2003": {"cita": "Kovacs FM, et al. Effect of firmness of mattress on chronic non-specific low-back pain. Lancet. 2003;362(9396):1599-604.", "doi": "10.1016/S0140-6736(03)14792-7"},
+    "saragiotto2016": {"cita": "Saragiotto BT, et al. Motor control exercise for chronic non-specific low-back pain. Cochrane Database Syst Rev. 2016;(1):CD012004.", "doi": "10.1002/14651858.CD012004"},
+    "swain2020": {"cita": "Swain CTV, et al. No consensus on causality of spine postures or physical exposure and low back pain: a systematic review of systematic reviews. J Biomech. 2020;102:109312.", "doi": "10.1016/j.jbiomech.2019.08.006"},
+    "brinjikji2015": {"cita": "Brinjikji W, et al. Systematic literature review of imaging features of spinal degeneration in asymptomatic populations. AJNR Am J Neuroradiol. 2015;36(4):811-6.", "doi": "10.3174/ajnr.A4173"},
+    "zhong2017": {"cita": "Zhong M, et al. Incidence of spontaneous resorption of lumbar disc herniation: a meta-analysis. Pain Physician. 2017;20(1):E45-E52. PMID: 28072796.", "doi": ""},
+    "rashed2023": {"cita": "Rashed S, et al. Systematic review and meta-analysis of predictive factors for spontaneous regression in lumbar disc herniation. J Neurosurg Spine. 2023;39(4):471-478.", "doi": "10.3171/2023.6.SPINE23367"},
+    "finucane2020": {"cita": "Finucane LM, et al. International framework for red flags for potential serious spinal pathologies. J Orthop Sports Phys Ther. 2020;50(7):350-372.", "doi": "10.2519/jospt.2020.9971"},
+    "finan2013": {"cita": "Finan PH, Goodin BR, Smith MT. The association of sleep and pain: an update and a path forward. J Pain. 2013;14(12):1539-52.", "doi": "10.1016/j.jpain.2013.08.007"},
+    "shiri2010": {"cita": "Shiri R, et al. The association between smoking and low back pain: a meta-analysis. Am J Med. 2010;123(1):87.e7-35.", "doi": "10.1016/j.amjmed.2009.05.028"},
+    "hayden2021": {"cita": "Hayden JA, et al. Exercise therapy for chronic low back pain. Cochrane Database Syst Rev. 2021;9(9):CD009790.", "doi": "10.1002/14651858.CD009790.pub2"},
+    "pocovi2024": {"cita": "Pocovi NC, et al. Effectiveness and cost-effectiveness of an individualised, progressive walking and education intervention for the prevention of low back pain recurrence in Australia (WalkBack). Lancet. 2024;404(10448):134-144.", "doi": "10.1016/S0140-6736(24)00755-4"},
+    "kent2023": {"cita": "Kent P, et al. Cognitive functional therapy with or without movement sensor biofeedback versus usual care for chronic, disabling low back pain (RESTORE). Lancet. 2023;401(10391):1866-1877.", "doi": "10.1016/S0140-6736(23)00441-5"}
+  }
+}
