@@ -1,7 +1,7 @@
 // Revisión antes de publicar: corta la publicación si hay enlaces rotos, figuras inexistentes,
 // artículos sin "Para usar hoy", categorías sin tema o infografías/artículos sin su página para compartir.
 // Uso: npm run verificar
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { cargarDatos } from "./datos.mjs";
@@ -32,18 +32,25 @@ for (const i of d.INFOGRAFIAS) {
   if (!existsSync(join(RAIZ, "public/i", `${i.slug}.html`))) errores.push(`Infografía ${i.slug}: falta public/i/${i.slug}.html (corre python3 scripts/infografias_compartir.py)`);
 }
 
-// Kit de espalda: cada recurso con sus láminas, su página para compartir y fuentes que existan.
-const KIT = JSON.parse(readFileSync(join(RAIZ, "src/data/kitEspalda.json"), "utf8"));
-for (const r of KIT.recursos) {
-  if (!existsSync(join(RAIZ, "public/k", `${r.slug}.html`))) errores.push(`Kit ${r.slug}: falta public/k/${r.slug}.html (corre python3 scripts/kit_espalda.py)`);
-  r.laminas.forEach((_, i) => {
-    if (!existsSync(join(RAIZ, "public/kit/espalda", `${r.slug}-${i + 1}.jpg`))) errores.push(`Kit ${r.slug}: falta la lámina ${i + 1} (corre python3 scripts/kit_espalda.py)`);
-  });
-  for (const f of r.fuentes) if (!KIT.referencias[f]) errores.push(`Kit ${r.slug}: fuente inexistente "${f}"`);
+// Kits para pacientes: cada recurso con sus láminas, su página para compartir y fuentes que existan.
+let recursosKit = 0;
+const slugsKit = new Set();
+for (const f of readdirSync(join(RAIZ, "src/data/kits"))) {
+  const KIT = JSON.parse(readFileSync(join(RAIZ, "src/data/kits", f), "utf8"));
+  for (const r of KIT.recursos) {
+    recursosKit++;
+    if (slugsKit.has(r.slug)) errores.push(`Kit ${KIT.id}: el slug "${r.slug}" se repite en otro kit`);
+    slugsKit.add(r.slug);
+    if (!existsSync(join(RAIZ, "public/k", `${r.slug}.html`))) errores.push(`Kit ${r.slug}: falta public/k/${r.slug}.html (corre python3 scripts/kits.py)`);
+    r.laminas.forEach((_, i) => {
+      if (!existsSync(join(RAIZ, "public/kit", KIT.id, `${r.slug}-${i + 1}.jpg`))) errores.push(`Kit ${r.slug}: falta la lámina ${i + 1} (corre python3 scripts/kits.py)`);
+    });
+    for (const fu of r.fuentes) if (!KIT.referencias[fu]) errores.push(`Kit ${r.slug}: fuente inexistente "${fu}"`);
+  }
 }
 
 if (errores.length) {
   console.error(`✗ ${errores.length} problema(s):\n- ` + errores.join("\n- "));
   process.exit(1);
 }
-console.log(`✓ Todo en orden: ${publicados.length} artículos, ${d.INFOGRAFIAS.length} infografías, ${Object.keys(d.FIGURAS).length} figuras, ${KIT.recursos.length} recursos del kit.`);
+console.log(`✓ Todo en orden: ${publicados.length} artículos, ${d.INFOGRAFIAS.length} infografías, ${Object.keys(d.FIGURAS).length} figuras, ${recursosKit} recursos en los kits.`);

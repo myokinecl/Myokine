@@ -1,0 +1,161 @@
+{
+  "id": "hombro",
+  "zona": "Hombro",
+  "titulo": "Kit de hombro",
+  "para": "Para dolor de hombro persistente",
+  "bajada": "Recursos cortos para personas con dolor de hombro que dura semanas o meses. Cada uno se lee en menos de un minuto y se puede mandar por WhatsApp.",
+  "profundizar": ["tu-hombro-es-fuerte", "para-ti-dolor-de-hombro", "tendinopatia-carga-no-reposo", "que-irrita-a-un-tendon", "carga-y-capacidad", "sueno-y-dolor"],
+  "recursos": [
+    {
+      "slug": "hombro-sensible-no-fragil",
+      "orden": 1,
+      "grupo": "kit",
+      "titulo": "Hombro sensible, no frágil",
+      "resumen": "Por qué te duele aunque no haya un daño nuevo, y por qué moverlo ayuda.",
+      "laminas": [
+        {
+          "tipo": "portada",
+          "titulo": "Tu hombro es sensible, no frágil.",
+          "marca": "sensible, no frágil.",
+          "texto": "Cuando el dolor dura semanas, el hombro se vuelve más sensible. Duele antes y más fuerte, aunque no haya un daño nuevo."
+        },
+        {
+          "titulo": "Lo que esto significa para ti",
+          "marca": "para ti",
+          "lista": [
+            "Puedes usar el brazo aunque moleste un poco.",
+            "Una molestia al moverlo no es una lesión nueva.",
+            "El hombro mejora cuando lo vas cargando de a poco, no cuando lo dejas quieto."
+          ]
+        }
+      ],
+      "fuentes": []
+    },
+    {
+      "slug": "hombro-creencias",
+      "orden": 2,
+      "grupo": "kit",
+      "titulo": "3 creencias sobre el hombro",
+      "resumen": "Moverlo con dolor, la resonancia y la cirugía: qué se cree, qué dice la evidencia y qué hacemos.",
+      "laminas": [
+        {
+          "tipo": "portada",
+          "titulo": "3 creencias sobre el hombro que vale la pena revisar.",
+          "marca": "vale la pena revisar.",
+          "texto": "Moverlo cuando duele, lo que muestra la resonancia y la cirugía. Para cada una: lo que se cree, lo que dice la evidencia y lo que hacemos."
+        },
+        {
+          "tipo": "mito",
+          "titulo": "Moverlo con dolor",
+          "cree": "Si me duele, no debo moverlo.",
+          "evidencia": "En 7 ensayos, los ejercicios que permitían algo de dolor no fueron peores que los sin dolor. A corto plazo, ayudaron un poco más.",
+          "hacemos": "Aceptamos una molestia tolerable, que al día siguiente esté igual o mejor.",
+          "fuente": "Smith y colaboradores, BJSM 2017"
+        },
+        {
+          "tipo": "mito",
+          "titulo": "La resonancia",
+          "cree": "La resonancia muestra que mi tendón está mal.",
+          "evidencia": "Los cambios en los tendones del hombro aumentan con la edad, tengas dolor o no: del 10% a los 20 años al 62% a los 80.",
+          "hacemos": "Miramos cómo te mueves y qué te cuesta hacer, no solo la imagen.",
+          "fuente": "Teunis y colaboradores, J Shoulder Elbow Surg 2014"
+        },
+        {
+          "tipo": "mito",
+          "titulo": "La cirugía",
+          "cree": "Necesito una cirugía para que el hueso no me roce.",
+          "evidencia": "En 313 personas, la cirugía que saca hueso no fue mejor que una cirugía placebo, en la que no se sacaba nada.",
+          "hacemos": "Partimos por ejercicio con carga progresiva, y decidimos juntos si hace falta algo más.",
+          "fuente": "Beard y colaboradores, Lancet 2018"
+        }
+      ],
+      "fuentes": ["smith2017", "teunis2014", "beard2018"]
+    },
+    {
+      "slug": "hombro-dia-malo",
+      "orden": 3,
+      "grupo": "kit",
+      "titulo": "Mi plan para un día malo de hombro",
+      "resumen": "Cinco pasos para un día con más dolor, y cuándo consultar a un médico.",
+      "laminas": [
+        {
+          "titulo": "Mi plan para un día malo",
+          "marca": "un día malo",
+          "numerada": [
+            "Para dormir, apoya el brazo en un cojín o abrázalo.",
+            "Deja colgar el brazo y muévelo suave, como un péndulo, 1 o 2 minutos, varias veces al día.",
+            "Sigue usando el brazo para cosas livianas.",
+            "Baja la carga de tus ejercicios, no los suspendas.",
+            "Si en 2 o 3 días no mejora, escríbeme."
+          ]
+        },
+        {
+          "titulo": "Consulta a un médico pronto si:",
+          "marca": "pronto",
+          "alarma": true,
+          "lista": [
+            "Después de una caída no puedes levantar el brazo.",
+            "El hombro se ve deformado.",
+            "Está rojo, caliente e hinchado, o tienes fiebre.",
+            "Pierdes fuerza o sensibilidad en el brazo y va en aumento.",
+            "El dolor viene con dolor en el pecho, falta de aire o sudor: es una urgencia."
+          ],
+          "nota": "Son poco frecuentes. Si no tienes ninguna, sigue tu plan."
+        }
+      ],
+      "fuentes": []
+    },
+    {
+      "slug": "hombro-cargar",
+      "orden": 4,
+      "grupo": "kit",
+      "titulo": "Cómo cargar el hombro",
+      "resumen": "El hombro se recupera con fuerza que sube de a poco. Una regla simple para saber si vas bien.",
+      "laminas": [
+        {
+          "tipo": "portada",
+          "titulo": "El hombro mejora con carga, no con reposo.",
+          "marca": "con carga,",
+          "texto": "Los tendones y músculos del hombro se adaptan cuando les pides un poco más cada semana."
+        },
+        {
+          "titulo": "Una regla para saber si vas bien",
+          "marca": "si vas bien",
+          "numerada": [
+            "Durante el ejercicio, una molestia tolerable está bien.",
+            "Al día siguiente, el hombro debería estar igual o mejor que antes.",
+            "Si está peor, bajamos un poco la carga. No hace falta parar.",
+            "Si está igual o mejor, la próxima semana subimos un poco."
+          ],
+          "nota": "La fuerza del tendón tarda semanas en cambiar. La constancia pesa más que la intensidad."
+        }
+      ],
+      "fuentes": ["smith2017"]
+    },
+    {
+      "slug": "hombro-estudio-csaw",
+      "orden": 5,
+      "grupo": "estudio",
+      "titulo": "Estudio: cirugía de hombro contra placebo",
+      "resumen": "313 personas con dolor de hombro: la cirugía que saca hueso no fue mejor que una cirugía placebo.",
+      "laminas": [
+        {
+          "tipo": "estudio",
+          "titulo": "Cirugía de hombro contra placebo",
+          "marca": "placebo",
+          "quien": "313 personas con dolor de hombro de más de 3 meses, en 32 hospitales del Reino Unido.",
+          "que": "Una cirugía que saca hueso para que no roce, una cirugía placebo en la que solo se miraba por dentro, y no operar.",
+          "resultado": "A los 6 meses, la cirugía que saca hueso no fue mejor que la placebo. Frente a no operar, las diferencias fueron pequeñas.",
+          "paraTi": "Que el hueso \"roce\" no explica por sí solo tu dolor. El ejercicio con carga progresiva es el primer paso.",
+          "fuente": "Beard y colaboradores, Lancet 2018 (estudio CSAW)"
+        }
+      ],
+      "fuentes": ["beard2018"]
+    }
+  ],
+  "referencias": {
+    "smith2017": {"cita": "Smith BE, et al. Should exercises be painful in the management of chronic musculoskeletal pain? A systematic review and meta-analysis. Br J Sports Med. 2017;51(23):1679-1687.", "doi": "10.1136/bjsports-2016-097383"},
+    "teunis2014": {"cita": "Teunis T, et al. A systematic review and pooled analysis of the prevalence of rotator cuff disease with increasing age. J Shoulder Elbow Surg. 2014;23(12):1913-1921.", "doi": "10.1016/j.jse.2014.08.001"},
+    "beard2018": {"cita": "Beard DJ, et al. Arthroscopic subacromial decompression for subacromial shoulder pain (CSAW). Lancet. 2018;391(10118):329-338.", "doi": "10.1016/S0140-6736(17)32457-1"}
+  }
+}

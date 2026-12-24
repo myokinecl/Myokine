@@ -1,0 +1,182 @@
+{
+  "id": "rodilla",
+  "zona": "Rodilla",
+  "titulo": "Kit de rodilla",
+  "para": "Para dolor de rodilla persistente",
+  "bajada": "Recursos cortos para personas con dolor de rodilla que dura semanas o meses, incluida la artrosis. Cada uno se lee en menos de un minuto y se puede mandar por WhatsApp.",
+  "profundizar": ["artrosis-rodilla-moverte-es-tratamiento", "carga-y-capacidad", "moverte-es-medicina", "como-medir-tu-progreso", "sueno-y-dolor"],
+  "recursos": [
+    {
+      "slug": "rodilla-sensible-no-fragil",
+      "orden": 1,
+      "grupo": "kit",
+      "titulo": "Rodilla sensible, no frágil",
+      "resumen": "Por qué te duele aunque no haya un daño nuevo, y por qué moverla ayuda.",
+      "laminas": [
+        {
+          "tipo": "portada",
+          "titulo": "Tu rodilla es sensible, no frágil.",
+          "marca": "sensible, no frágil.",
+          "texto": "Cuando el dolor dura semanas, la rodilla se vuelve más sensible. Duele antes y más fuerte, aunque no haya un daño nuevo."
+        },
+        {
+          "titulo": "Lo que esto significa para ti",
+          "marca": "para ti",
+          "lista": [
+            "Puedes caminar, subir escaleras y agacharte aunque moleste un poco.",
+            "Una molestia al moverla no es una lesión nueva.",
+            "La rodilla mejora cuando la vas cargando de a poco, no cuando la dejas quieta."
+          ]
+        }
+      ],
+      "fuentes": []
+    },
+    {
+      "slug": "rodilla-resonancia",
+      "orden": 2,
+      "grupo": "kit",
+      "titulo": "Lo que dice tu resonancia de rodilla",
+      "resumen": "Lo que se ve en rodillas de personas sin dolor ni lesiones.",
+      "laminas": [
+        {
+          "tipo": "cifras",
+          "titulo": "En rodillas sin dolor ni lesiones",
+          "marca": "sin dolor",
+          "cifras": [
+            ["11% → 43%", "tienen cambios en el cartílago, antes y después de los 40 años"],
+            ["4% → 19%", "tienen una lesión de menisco, antes y después de los 40 años"]
+          ],
+          "nota": "63 estudios con 4.751 adultos que no tenían dolor ni lesiones. Son cambios frecuentes con la edad, y no explican por sí solos tu dolor.",
+          "fuente": "Culvenor y colaboradores, BJSM 2019"
+        }
+      ],
+      "fuentes": ["culvenor2019"]
+    },
+    {
+      "slug": "rodilla-creencias",
+      "orden": 3,
+      "grupo": "kit",
+      "titulo": "3 creencias sobre la rodilla",
+      "resumen": "Correr, el ejercicio con artrosis y la cirugía de menisco: qué se cree, qué dice la evidencia y qué hacemos.",
+      "laminas": [
+        {
+          "tipo": "portada",
+          "titulo": "3 creencias sobre la rodilla que vale la pena revisar.",
+          "marca": "vale la pena revisar.",
+          "texto": "Correr, el ejercicio con artrosis y la cirugía de menisco. Para cada una: lo que se cree, lo que dice la evidencia y lo que hacemos."
+        },
+        {
+          "tipo": "mito",
+          "titulo": "Correr",
+          "cree": "Correr le hace mal a las rodillas.",
+          "evidencia": "La artrosis de rodilla o cadera se vio en el 3,5% de quienes corren por recreación, contra el 10,2% de quienes no hacen deporte.",
+          "hacemos": "Si te gusta correr, ajustamos cuánto y cómo, en vez de dejarlo.",
+          "fuente": "Alentorn-Geli y colaboradores, JOSPT 2017"
+        },
+        {
+          "tipo": "mito",
+          "titulo": "La artrosis",
+          "cree": "Si tengo artrosis, no debo hacer ejercicio.",
+          "evidencia": "En 139 ensayos con más de 12.000 personas con artrosis de rodilla, el ejercicio mejoró un poco el dolor y la función.",
+          "hacemos": "Elegimos ejercicios que puedas mantener y subimos la carga de a poco.",
+          "fuente": "Lawford y colaboradores, Cochrane 2024"
+        },
+        {
+          "tipo": "mito",
+          "titulo": "El menisco",
+          "cree": "Salió algo en el menisco: hay que operarlo.",
+          "evidencia": "En 146 personas de 35 a 65 años, la cirugía de menisco no fue mejor que una cirugía simulada, al año.",
+          "hacemos": "Partimos por ejercicio, y decidimos juntos si hace falta algo más.",
+          "fuente": "Sihvonen y colaboradores, NEJM 2013"
+        }
+      ],
+      "fuentes": ["alentorn2017", "lawford2024", "sihvonen2013"]
+    },
+    {
+      "slug": "rodilla-dia-malo",
+      "orden": 4,
+      "grupo": "kit",
+      "titulo": "Mi plan para un día malo de rodilla",
+      "resumen": "Cinco pasos para un día con más dolor, y cuándo consultar a un médico.",
+      "laminas": [
+        {
+          "titulo": "Mi plan para un día malo",
+          "marca": "un día malo",
+          "numerada": [
+            "Alterna: un rato sentado, un rato de pie, un rato caminando.",
+            "Camina suave o pedalea 10 minutos.",
+            "Si te alivia, usa frío o calor por 10 a 15 minutos.",
+            "Baja la carga de tus ejercicios, no los suspendas.",
+            "Si en 2 o 3 días no mejora, escríbeme."
+          ]
+        },
+        {
+          "titulo": "Consulta a un médico pronto si:",
+          "marca": "pronto",
+          "alarma": true,
+          "lista": [
+            "La rodilla está muy hinchada, roja y caliente, o tienes fiebre.",
+            "Después de un golpe o una torcedura no puedes apoyar la pierna.",
+            "La rodilla se traba y no puedes estirarla.",
+            "La pantorrilla está hinchada, caliente y duele."
+          ],
+          "nota": "Son poco frecuentes. Si no tienes ninguna, sigue tu plan."
+        }
+      ],
+      "fuentes": []
+    },
+    {
+      "slug": "rodilla-cargar",
+      "orden": 5,
+      "grupo": "kit",
+      "titulo": "Cómo cargar la rodilla",
+      "resumen": "La rodilla se recupera con fuerza que sube de a poco. Una regla simple para saber si vas bien.",
+      "laminas": [
+        {
+          "tipo": "portada",
+          "titulo": "La rodilla mejora con carga, no con reposo.",
+          "marca": "con carga,",
+          "texto": "Levantarte de una silla, subir un escalón o pedalear son ejercicio. Lo que importa es subir un poco cada semana."
+        },
+        {
+          "titulo": "Una regla para saber si vas bien",
+          "marca": "si vas bien",
+          "numerada": [
+            "Durante el ejercicio, una molestia tolerable está bien.",
+            "Al día siguiente, la rodilla debería estar igual o mejor que antes.",
+            "Si está peor, bajamos un poco la carga. No hace falta parar.",
+            "Si está igual o mejor, la próxima semana subimos un poco."
+          ],
+          "nota": "La constancia pesa más que la intensidad."
+        }
+      ],
+      "fuentes": ["lawford2024"]
+    },
+    {
+      "slug": "rodilla-estudio-menisco",
+      "orden": 6,
+      "grupo": "estudio",
+      "titulo": "Estudio: cirugía de menisco contra cirugía simulada",
+      "resumen": "146 personas: al año, la cirugía de menisco no fue mejor que una cirugía simulada.",
+      "laminas": [
+        {
+          "tipo": "estudio",
+          "titulo": "Cirugía de menisco contra cirugía simulada",
+          "marca": "simulada",
+          "quien": "146 personas de 35 a 65 años con dolor de rodilla y una lesión de menisco por la edad, sin artrosis, en Finlandia.",
+          "que": "Una cirugía para recortar el menisco, comparada con una cirugía simulada. Nadie sabía cuál había recibido.",
+          "resultado": "Al año, los dos grupos mejoraron casi lo mismo en dolor y en función de la rodilla.",
+          "paraTi": "Que salga algo en el menisco no siempre significa que haya que operarlo.",
+          "fuente": "Sihvonen y colaboradores, NEJM 2013"
+        }
+      ],
+      "fuentes": ["sihvonen2013"]
+    }
+  ],
+  "referencias": {
+    "culvenor2019": {"cita": "Culvenor AG, et al. Prevalence of knee osteoarthritis features on magnetic resonance imaging in asymptomatic uninjured adults: a systematic review and meta-analysis. Br J Sports Med. 2019;53(20):1268-1278.", "doi": "10.1136/bjsports-2018-099257"},
+    "alentorn2017": {"cita": "Alentorn-Geli E, et al. The association of recreational and competitive running with hip and knee osteoarthritis: a systematic review and meta-analysis. J Orthop Sports Phys Ther. 2017;47(6):373-390.", "doi": "10.2519/jospt.2017.7137"},
+    "lawford2024": {"cita": "Lawford BJ, et al. Exercise for osteoarthritis of the knee. Cochrane Database Syst Rev. 2024;12(12):CD004376.", "doi": "10.1002/14651858.CD004376.pub4"},
+    "sihvonen2013": {"cita": "Sihvonen R, et al. Arthroscopic partial meniscectomy versus sham surgery for a degenerative meniscal tear. N Engl J Med. 2013;369(26):2515-24.", "doi": "10.1056/NEJMoa1305189"}
+  }
+}

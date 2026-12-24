@@ -28,7 +28,7 @@ import { AvisoActualizacion } from "./components/AvisoActualizacion";
 import { calcularNuevos } from "./lib/nuevos";
 import { STATIC_ARTICLES, CATEGORIES, Article, BORRADORES } from "./data";
 import { INFOGRAFIAS, Infografia } from "./data/infografias";
-import KitEspalda, { RECURSOS_KIT } from "./components/KitEspalda";
+import Kits, { buscarKit } from "./components/Kits";
 import TresMinutos from "./components/TresMinutos";
 import InstalarApp from "./components/InstalarApp";
 import { InfografiaCompartir, descargarPdfInfografia, linkInfografia } from "./components/InfografiaCompartir";
@@ -115,6 +115,7 @@ export default function App() {
   const [audienceFilter, setAudienceFilter] = useState<AudienceFilter>("todos");
   const [selectedTopic, setSelectedTopic] = useState<string | null>(null);
   const [kitSlug, setKitSlug] = useState<string | null>(null);
+  const [kitId, setKitId] = useState<string | null>(null);
   /** null = portada; "todos" = todos los artículos; otro = id de un tema. */
   const [grupo, setGrupo] = useState<string | null>(null);
   const catalogSectionRef = useRef<HTMLDivElement | null>(null);
@@ -194,11 +195,13 @@ export default function App() {
         }
       }
 
-      if (clean === "kit/espalda" || clean.startsWith("kit/espalda/")) {
+      if (clean === "kit" || clean.startsWith("kit/")) {
+        const [, id, sl] = clean.split("/");
         setActiveTab("kit");
         setSelectedArticle(null);
         setSelectedInfografia(null);
-        setKitSlug(clean.startsWith("kit/espalda/") ? decodeURIComponent(clean.slice("kit/espalda/".length)) : null);
+        setKitId(id || "espalda");
+        setKitSlug(sl ? decodeURIComponent(sl) : null);
         window.scrollTo({ top: 0 });
         return;
       }
@@ -360,7 +363,7 @@ export default function App() {
         : activeTab === "infografias"
           ? `Infografías para pacientes · ${base}`
           : activeTab === "kit"
-            ? `${RECURSOS_KIT.find((r) => r.slug === kitSlug)?.titulo ?? "Kit de espalda"} · ${base}`
+            ? `${buscarKit(kitId).recursos.find((r) => r.slug === kitSlug)?.titulo ?? buscarKit(kitId).titulo} · ${base}`
             : activeTab === "pizarra"
             ? `Pizarra de consulta · ${base}`
             : activeTab === "sobre-mi"
@@ -377,14 +380,16 @@ export default function App() {
       if (!meta.getAttribute("data-original")) meta.setAttribute("data-original", meta.getAttribute("content") || "");
       meta.setAttribute("content", desc || meta.getAttribute("data-original") || "");
     }
-  }, [selectedArticle, selectedInfografia, activeTab, grupo, kitSlug]);
+  }, [selectedArticle, selectedInfografia, activeTab, grupo, kitSlug, kitId]);
 
   // Links para compartir: rutas sin "#" (Instagram y WhatsApp las respetan) que muestran su propia vista previa.
   const getShareUrl = (hashPath: string) => {
     if (hashPath.startsWith("#/articulo/")) return `${SITE_URL}/articulo/${hashPath.slice("#/articulo/".length)}`;
     if (hashPath.startsWith("#/infografias/")) return `${SITE_URL}/i/${hashPath.slice("#/infografias/".length)}`;
-    if (hashPath.startsWith("#/kit/espalda/")) return `${SITE_URL}/k/${hashPath.slice("#/kit/espalda/".length)}`;
-    if (hashPath === "#/kit/espalda") return `${SITE_URL}/k/espalda`;
+    if (hashPath.startsWith("#/kit/")) {
+      const [id, sl] = hashPath.slice("#/kit/".length).split("/");
+      return `${SITE_URL}/k/${sl || id}`;
+    }
     return `${SITE_URL}/${hashPath}`;
   };
 
@@ -1324,8 +1329,8 @@ Lee el artículo completo en MyoKine (@myokinecl)
                 {
                   tab: "kit" as TabType,
                   ancho: true,
-                  title: "Kit de espalda",
-                  text: "Recursos cortos para dolor lumbar persistente, en orden, para mandar uno por vez.",
+                  title: "Kits para pacientes",
+                  text: "Espalda, hombro y rodilla: recursos cortos, en orden, para mandar uno por vez por WhatsApp.",
                   cta: "Ver el kit",
                   img: (
                     <svg viewBox="0 0 80 100" className="w-[70%] h-[80%]" aria-hidden="true">
@@ -1501,7 +1506,7 @@ Lee el artículo completo en MyoKine (@myokinecl)
         )}
 
         {/* VIEW 2: INFOGRAFÍAS */}
-        {activeTab === "kit" && !selectedArticle && <KitEspalda slug={kitSlug} />}
+        {activeTab === "kit" && !selectedArticle && <Kits kit={kitId} slug={kitSlug} />}
 
         {activeTab === "infografias" && !selectedArticle && (
           <div className="space-y-10" id="infografias-workspace">
@@ -1520,10 +1525,10 @@ Lee el artículo completo en MyoKine (@myokinecl)
               className="w-full text-left rounded-2xl bg-[#F6F7F8] px-5 py-4 sm:px-6 flex items-center justify-between gap-4 cursor-pointer group"
             >
               <span>
-                <span className="block font-display text-[18px] font-bold text-[#1D2433]">Nuevo: Kit de espalda</span>
-                <span className="block text-[15px] text-[#5A6170] mt-0.5">7 recursos cortos para dolor lumbar persistente, en orden, para mandar uno por vez.</span>
+                <span className="block font-display text-[18px] font-bold text-[#1D2433]">Nuevo: kits de espalda, hombro y rodilla</span>
+                <span className="block text-[15px] text-[#5A6170] mt-0.5">Recursos cortos para dolor persistente, en orden, para mandar uno por vez.</span>
               </span>
-              <span className="shrink-0 font-semibold text-[15px] text-[#0F5C4D] group-hover:underline">Ver el kit</span>
+              <span className="shrink-0 font-semibold text-[15px] text-[#0F5C4D] group-hover:underline">Ver los kits</span>
             </button>
 
             {/* Topic Filter */}

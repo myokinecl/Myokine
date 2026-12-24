@@ -1,6 +1,8 @@
 import { useState } from "react";
 import { ArrowLeft, ArrowRight, Download, Send } from "lucide-react";
-import KIT from "../data/kitEspalda.json";
+import ESPALDA from "../data/kits/espalda.json";
+import HOMBRO from "../data/kits/hombro.json";
+import RODILLA from "../data/kits/rodilla.json";
 import { INFOGRAFIAS } from "../data/infografias";
 import { miniatura } from "../data/infografiasImagenes";
 import { SITE_URL, whatsappShareUrl } from "./Contacto";
@@ -16,39 +18,39 @@ export type RecursoKit = {
   fuentes: string[];
 };
 
-export const RECURSOS_KIT = KIT.recursos as RecursoKit[];
-const REFS = KIT.referencias as Record<string, { cita: string; doi: string }>;
-const PASOS = RECURSOS_KIT.filter((r) => r.grupo === "kit");
-const ESTUDIOS = RECURSOS_KIT.filter((r) => r.grupo === "estudio");
+export type Kit = {
+  id: string;
+  zona: string;
+  titulo: string;
+  para: string;
+  bajada: string;
+  profundizar: string[];
+  recursos: RecursoKit[];
+  referencias: Record<string, { cita: string; doi: string }>;
+};
 
-/** Infografías largas que ya existían y sirven para profundizar. */
-const PARA_PROFUNDIZAR = [
-  "tu-espalda-es-fuerte",
-  "10-hechos-dolor-de-espalda",
-  "lo-que-muestra-tu-resonancia",
-  "plan-crisis-de-dolor",
-  "no-existe-la-postura-perfecta",
-  "sueno-y-dolor",
-  "estilo-de-vida-dolor-persistente",
-  "moverte-es-medicina",
-];
+/** Los kits, en el orden en que aparecen las pestañas. */
+export const KITS = [ESPALDA, HOMBRO, RODILLA] as Kit[];
+export const buscarKit = (id: string | null) => KITS.find((k) => k.id === id) ?? KITS[0];
 
-const imagen = (r: RecursoKit, i: number) => `/kit/espalda/${r.slug}-${i}.jpg`;
-export const linkRecurso = (slug?: string | null) => `${SITE_URL}/k/${slug || "espalda"}`;
+const pasos = (k: Kit) => k.recursos.filter((r) => r.grupo === "kit");
+const estudios = (k: Kit) => k.recursos.filter((r) => r.grupo === "estudio");
+const imagen = (k: Kit, r: RecursoKit, i: number) => `/kit/${k.id}/${r.slug}-${i}.jpg`;
+export const linkRecurso = (slug: string) => `${SITE_URL}/k/${slug}`;
 
 function ir(hash: string) {
   window.location.hash = hash;
 }
 
-function Tarjeta({ r, numero }: { r: RecursoKit; numero?: number; key?: string }) {
+function Tarjeta({ k, r, numero }: { k: Kit; r: RecursoKit; numero?: number; key?: string }) {
   return (
     <button
       type="button"
-      onClick={() => ir(`#/kit/espalda/${r.slug}`)}
+      onClick={() => ir(`#/kit/${k.id}/${r.slug}`)}
       className="group w-full text-left grid grid-cols-[88px_1fr] sm:grid-cols-[112px_1fr] gap-4 sm:gap-5 items-center py-4 cursor-pointer"
     >
       <img
-        src={imagen(r, 1)}
+        src={imagen(k, r, 1)}
         alt=""
         loading="lazy"
         width={1080}
@@ -66,20 +68,43 @@ function Tarjeta({ r, numero }: { r: RecursoKit; numero?: number; key?: string }
   );
 }
 
-function Portada() {
-  const infos = PARA_PROFUNDIZAR.map((s) => INFOGRAFIAS.find((i) => i.slug === s)).filter(Boolean) as typeof INFOGRAFIAS;
+function Pestanas({ actual }: { actual: Kit }) {
+  return (
+    <nav aria-label="Kits" className="flex flex-wrap gap-2 mb-8">
+      {KITS.map((k) => (
+        <button
+          key={k.id}
+          type="button"
+          onClick={() => ir(`#/kit/${k.id}`)}
+          aria-current={k.id === actual.id ? "page" : undefined}
+          className={`rounded-full px-4 py-2 min-h-11 text-[15px] font-semibold cursor-pointer border ${
+            k.id === actual.id ? "bg-[#1D2433] text-white border-[#1D2433]" : "border-[#1D2433]/20 text-[#1D2433] hover:border-[#1D2433]"
+          }`}
+        >
+          {k.zona}
+        </button>
+      ))}
+    </nav>
+  );
+}
+
+function Portada({ k }: { k: Kit }) {
+  const PASOS = pasos(k);
+  const ESTUDIOS = estudios(k);
+  const infos = k.profundizar.map((s) => INFOGRAFIAS.find((i) => i.slug === s)).filter(Boolean) as typeof INFOGRAFIAS;
   return (
     <div className="max-w-[720px] mx-auto">
-      <span className="text-[#0F5C4D] text-sm font-bold block mb-3">Para dolor lumbar persistente o que vuelve</span>
+      <Pestanas actual={k} />
+      <span className="text-[#0F5C4D] text-sm font-bold block mb-3">{k.para}</span>
       <h1 className="font-display text-[40px] sm:text-[52px] font-extrabold tracking-[-0.025em] leading-[1.02] text-[#1D2433]">
-        Kit de <mark className="hl">espalda</mark>
+        Kit de <mark className="hl">{k.zona.toLowerCase()}</mark>
       </h1>
-      <p className="font-serif text-[19px] text-[#3A4152] leading-relaxed mt-5">{KIT.bajada}</p>
+      <p className="font-serif text-[19px] text-[#3A4152] leading-relaxed mt-5">{k.bajada}</p>
       <p className="font-serif text-[17px] text-[#5A6170] leading-relaxed mt-3">
         Si eres profesional, cada recurso tiene su propio link y sus imágenes, para mandar uno por vez.
       </p>
       <a
-        href={whatsappShareUrl(`Te comparto el Kit de espalda de MyoKine: recursos cortos para entender y manejar el dolor lumbar. ${linkRecurso()}`)}
+        href={whatsappShareUrl(`Te comparto el ${k.titulo} de MyoKine: recursos cortos para entender y manejar el dolor. ${linkRecurso(k.id)}`)}
         target="_blank"
         rel="noopener noreferrer"
         className="mt-6 inline-flex items-center gap-2 rounded-xl bg-[#0F5C4D] hover:bg-[#0B4A3E] text-white font-semibold text-[15px] px-5 py-3"
@@ -91,7 +116,7 @@ function Portada() {
       <p className="text-[15px] text-[#5A6170] mb-2">Pensado para leer uno por vez, de a poco.</p>
       <div className="divide-y divide-[#E3E5E8] border-y border-[#E3E5E8]">
         {PASOS.map((r, i) => (
-          <Tarjeta key={r.slug} r={r} numero={i + 1} />
+          <Tarjeta key={r.slug} k={k} r={r} numero={i + 1} />
         ))}
       </div>
 
@@ -99,14 +124,14 @@ function Portada() {
       <p className="text-[15px] text-[#5A6170] mb-2">Un estudio explicado en una página.</p>
       <div className="divide-y divide-[#E3E5E8] border-y border-[#E3E5E8]">
         {ESTUDIOS.map((r) => (
-          <Tarjeta key={r.slug} r={r} />
+          <Tarjeta key={r.slug} k={k} r={r} />
         ))}
       </div>
 
       {infos.length > 0 && (
         <>
           <h2 className="font-display text-[24px] font-bold text-[#1D2433] mt-12 mb-1">Para profundizar</h2>
-          <p className="text-[15px] text-[#5A6170] mb-4">Infografías más largas sobre la espalda.</p>
+          <p className="text-[15px] text-[#5A6170] mb-4">Infografías más largas sobre el tema.</p>
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
             {infos.map((inf) => (
               <button
@@ -133,13 +158,15 @@ function Portada() {
   );
 }
 
-function Recurso({ r }: { r: RecursoKit }) {
+function Recurso({ k, r }: { k: Kit; r: RecursoKit }) {
   const [estado, setEstado] = useState<string>("");
-  const lista = r.grupo === "kit" ? PASOS : ESTUDIOS;
+  const PASOS = pasos(k);
+  const REFS = k.referencias;
+  const lista = r.grupo === "kit" ? PASOS : estudios(k);
   const idx = lista.findIndex((x) => x.slug === r.slug);
   const anterior = idx > 0 ? lista[idx - 1] : null;
   const siguiente = idx < lista.length - 1 ? lista[idx + 1] : null;
-  const urls = r.laminas.map((_, i) => imagen(r, i + 1));
+  const urls = r.laminas.map((_, i) => imagen(k, r, i + 1));
   const nombre = (i: number) => `MyoKine-${r.slug}-${i + 1}.jpg`;
 
   const puedeCompartirArchivos =
@@ -181,10 +208,10 @@ function Recurso({ r }: { r: RecursoKit }) {
     <div className="max-w-[720px] mx-auto">
       <button
         type="button"
-        onClick={() => ir("#/kit/espalda")}
+        onClick={() => ir(`#/kit/${k.id}`)}
         className="inline-flex items-center gap-2 text-[15px] font-semibold text-[#5A6170] hover:text-[#1D2433] min-h-11 cursor-pointer"
       >
-        <ArrowLeft className="w-4 h-4" /> Kit de espalda
+        <ArrowLeft className="w-4 h-4" /> {k.titulo}
       </button>
       <span className="text-[#0F5C4D] text-sm font-bold block mt-4 mb-2">
         {r.grupo === "kit" ? `Recurso ${idx + 1} de ${PASOS.length}` : "Para quienes les gusta la evidencia"}
@@ -263,7 +290,7 @@ function Recurso({ r }: { r: RecursoKit }) {
       <nav className="mt-10 grid grid-cols-2 gap-4" aria-label="Recursos del kit">
         <div>
           {anterior && (
-            <button type="button" onClick={() => ir(`#/kit/espalda/${anterior.slug}`)} className="text-left cursor-pointer group">
+            <button type="button" onClick={() => ir(`#/kit/${k.id}/${anterior.slug}`)} className="text-left cursor-pointer group">
               <span className="text-[13px] text-[#5A6170] inline-flex items-center gap-1">
                 <ArrowLeft className="w-3.5 h-3.5" /> Anterior
               </span>
@@ -273,7 +300,7 @@ function Recurso({ r }: { r: RecursoKit }) {
         </div>
         <div className="text-right">
           {siguiente && (
-            <button type="button" onClick={() => ir(`#/kit/espalda/${siguiente.slug}`)} className="text-right cursor-pointer group">
+            <button type="button" onClick={() => ir(`#/kit/${k.id}/${siguiente.slug}`)} className="text-right cursor-pointer group">
               <span className="text-[13px] text-[#5A6170] inline-flex items-center gap-1">
                 Siguiente <ArrowRight className="w-3.5 h-3.5" />
               </span>
@@ -286,7 +313,8 @@ function Recurso({ r }: { r: RecursoKit }) {
   );
 }
 
-export default function KitEspalda({ slug }: { slug: string | null }) {
-  const r = slug ? RECURSOS_KIT.find((x) => x.slug === slug) : null;
-  return r ? <Recurso r={r} /> : <Portada />;
+export default function Kits({ kit, slug }: { kit: string | null; slug: string | null }) {
+  const k = buscarKit(kit);
+  const r = slug ? k.recursos.find((x) => x.slug === slug) : null;
+  return r ? <Recurso k={k} r={r} /> : <Portada k={k} />;
 }

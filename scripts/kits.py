@@ -1,12 +1,12 @@
-"""Genera las láminas del Kit de espalda y sus páginas para compartir.
+"""Genera las láminas de los kits para pacientes (espalda, hombro, rodilla…) y sus páginas para compartir.
 
-Lee src/data/kitEspalda.json y crea, dentro de public/:
-  kit/espalda/<slug>-<n>.jpg   cada lámina en 1080×1350 (formato vertical para celular)
-  kit/espalda/og/<slug>.jpg    vista previa 1200×630 para cuando se comparte el link
-  k/<slug>.html                página con la vista previa que abre el recurso en la app
-  k/espalda.html               lo mismo para la portada del kit
+Lee cada src/data/kits/<kit>.json y crea, dentro de public/:
+  kit/<kit>/<slug>-<n>.jpg   cada lámina en 1080×1350 (formato vertical para celular)
+  kit/<kit>/og/<slug>.jpg    vista previa 1200×630 para cuando se comparte el link
+  k/<slug>.html              página con la vista previa que abre el recurso en la app
+  k/<kit>.html               lo mismo para la portada del kit
 
-Uso:  python3 scripts/kit_espalda.py   (correrlo cada vez que cambie el JSON)
+Uso:  python3 scripts/kits.py   (correrlo cada vez que cambie un JSON)
 """
 import html
 import json
@@ -17,8 +17,7 @@ from playwright.sync_api import sync_playwright
 
 RAIZ = Path(__file__).resolve().parent.parent
 SITE = "https://myokine.web.app"
-DATA = json.loads((RAIZ / "src/data/kitEspalda.json").read_text(encoding="utf-8"))
-OUT = RAIZ / "public/kit/espalda"
+KITS = [json.loads(f.read_text(encoding="utf-8")) for f in sorted((RAIZ / "src/data/kits").glob("*.json"))]
 FONTS = RAIZ / "node_modules/@fontsource"
 
 CSS = f"""
@@ -121,7 +120,7 @@ OG = """<!DOCTYPE html><html><head><meta charset='utf-8'><style>{css}
 html,body{{width:1200px;height:630px}}
 .og{{width:1200px;height:630px;padding:70px 80px;display:flex;flex-direction:column;justify-content:space-between}}
 .og h1{{font-size:76px}} .og p{{font-family:L;font-size:34px;color:#3A4152;line-height:1.4;max-width:980px}}
-</style></head><body><div class="og"><div class="top"><b>Myo<i>Kine</i></b><span>Kit de espalda</span></div>
+</style></head><body><div class="og"><div class="top"><b>Myo<i>Kine</i></b><span>{kit}</span></div>
 <h1>{titulo}</h1><p>{resumen}</p></div></body></html>"""
 
 PAGINA = """<!DOCTYPE html>
@@ -136,51 +135,54 @@ PAGINA = """<!DOCTYPE html>
 <meta property="og:title" content="{titulo}">
 <meta property="og:description" content="{desc}">
 <meta property="og:url" content="{site}/k/{slug}">
-<meta property="og:image" content="{site}/kit/espalda/og/{slug}.jpg">
+<meta property="og:image" content="{site}/kit/{kitid}/og/{slug}.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="es_CL">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="{site}/kit/espalda/og/{slug}.jpg">
-<meta http-equiv="refresh" content="0; url=/#/kit/espalda{ruta}">
-<script>location.replace("/#/kit/espalda{ruta}");</script>
+<meta name="twitter:image" content="{site}/kit/{kitid}/og/{slug}.jpg">
+<meta http-equiv="refresh" content="0; url=/#/kit/{ruta}">
+<script>location.replace("/#/kit/{ruta}");</script>
 </head>
-<body><a href="/#/kit/espalda{ruta}">{titulo}</a></body>
+<body><a href="/#/kit/{ruta}">{titulo}</a></body>
 </html>"""
 
 
 def main():
-    (OUT / "og").mkdir(parents=True, exist_ok=True)
     (RAIZ / "public/k").mkdir(parents=True, exist_ok=True)
     with sync_playwright() as p:
         b = p.chromium.launch()
         pg = b.new_page(viewport={"width": 1080, "height": 1350})
         og = b.new_page(viewport={"width": 1200, "height": 630})
         tmp = Path("/tmp/kit_lamina.html")
-        for rec in DATA["recursos"]:
-            n = len(rec["laminas"])
-            for i, lam in enumerate(rec["laminas"], 1):
-                tmp.write_text(lamina_html(rec, lam, i, n), encoding="utf-8")
-                pg.goto(tmp.as_uri())
-                pg.evaluate("document.fonts.ready")
-                choca = pg.evaluate("(()=>{const c=[...document.querySelector('.cuerpo').children].pop().getBoundingClientRect().bottom; return c > document.querySelector('.fuente').getBoundingClientRect().top - 20})()")
-                if choca:
-                    print(f"  ¡OJO! {rec['slug']}-{i} choca con la fuente")
-                pg.screenshot(path=str(OUT / f"{rec['slug']}-{i}.jpg"), type="jpeg", quality=90)
-            tmp.write_text(OG.format(css=CSS, titulo=esc(rec["titulo"]), resumen=esc(rec["resumen"])), encoding="utf-8")
+        for KIT in KITS:
+            kid = KIT["id"]
+            OUT = RAIZ / "public/kit" / kid
+            (OUT / "og").mkdir(parents=True, exist_ok=True)
+            for rec in KIT["recursos"]:
+                n = len(rec["laminas"])
+                for i, lam in enumerate(rec["laminas"], 1):
+                    tmp.write_text(lamina_html(rec, lam, i, n), encoding="utf-8")
+                    pg.goto(tmp.as_uri())
+                    pg.evaluate("document.fonts.ready")
+                    choca = pg.evaluate("(()=>{const c=[...document.querySelector('.cuerpo').children].pop().getBoundingClientRect().bottom; return c > document.querySelector('.fuente').getBoundingClientRect().top - 20})()")
+                    if choca:
+                        print(f"  ¡OJO! {rec['slug']}-{i} choca con la fuente")
+                    pg.screenshot(path=str(OUT / f"{rec['slug']}-{i}.jpg"), type="jpeg", quality=90)
+                tmp.write_text(OG.format(css=CSS, kit=esc(KIT["titulo"]), titulo=esc(rec["titulo"]), resumen=esc(rec["resumen"])), encoding="utf-8")
+                og.goto(tmp.as_uri()); og.evaluate("document.fonts.ready")
+                og.screenshot(path=str(OUT / "og" / f"{rec['slug']}.jpg"), type="jpeg", quality=88)
+                (RAIZ / f"public/k/{rec['slug']}.html").write_text(
+                    PAGINA.format(titulo=esc(rec["titulo"]), desc=esc(rec["resumen"]), slug=rec["slug"], kitid=kid, site=SITE, ruta=f"{kid}/{rec['slug']}"),
+                    encoding="utf-8",
+                )
+                print("✓", kid, rec["slug"], n, "láminas")
+            tmp.write_text(OG.format(css=CSS, kit=esc(KIT["titulo"]), titulo=esc(KIT["titulo"]), resumen=esc(KIT["bajada"])), encoding="utf-8")
             og.goto(tmp.as_uri()); og.evaluate("document.fonts.ready")
-            og.screenshot(path=str(OUT / "og" / f"{rec['slug']}.jpg"), type="jpeg", quality=88)
-            (RAIZ / f"public/k/{rec['slug']}.html").write_text(
-                PAGINA.format(titulo=esc(rec["titulo"]), desc=esc(rec["resumen"]), slug=rec["slug"], site=SITE, ruta="/" + rec["slug"]),
-                encoding="utf-8",
+            og.screenshot(path=str(OUT / "og" / f"{kid}.jpg"), type="jpeg", quality=88)
+            (RAIZ / f"public/k/{kid}.html").write_text(
+                PAGINA.format(titulo=esc(KIT["titulo"]), desc=esc(KIT["bajada"]), slug=kid, kitid=kid, site=SITE, ruta=kid), encoding="utf-8"
             )
-            print("✓", rec["slug"], n, "láminas")
-        tmp.write_text(OG.format(css=CSS, titulo="Kit de espalda", resumen=esc(DATA["bajada"])), encoding="utf-8")
-        og.goto(tmp.as_uri()); og.evaluate("document.fonts.ready")
-        og.screenshot(path=str(OUT / "og" / "espalda.jpg"), type="jpeg", quality=88)
-        (RAIZ / "public/k/espalda.html").write_text(
-            PAGINA.format(titulo="Kit de espalda", desc=esc(DATA["bajada"]), slug="espalda", site=SITE, ruta=""), encoding="utf-8"
-        )
         b.close()
 
 
