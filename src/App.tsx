@@ -29,6 +29,8 @@ import { calcularNuevos } from "./lib/nuevos";
 import { STATIC_ARTICLES, CATEGORIES, Article, BORRADORES } from "./data";
 import { INFOGRAFIAS, Infografia } from "./data/infografias";
 import KitEspalda, { RECURSOS_KIT } from "./components/KitEspalda";
+import TresMinutos from "./components/TresMinutos";
+import InstalarApp from "./components/InstalarApp";
 import { InfografiaCompartir, descargarPdfInfografia, linkInfografia } from "./components/InfografiaCompartir";
 import { AnimatePresence, MotionConfig, motion } from "motion/react";
 import { MarkdownRenderer } from "./components/MarkdownRenderer";
@@ -1250,6 +1252,9 @@ Lee el artículo completo en MyoKine (@myokinecl)
               </div>
             </section>
 
+            {/* TUS 3 MINUTOS DE HOY */}
+            <TresMinutos articulos={SORTED_ARTICLES} onAbrir={openArticle} />
+
             {/* EMPIEZA AQUÍ: transversal a cualquier atención de salud */}
             {(() => {
               const guia = SORTED_ARTICLES.find((a) => a.slug === "como-saber-si-recibes-una-buena-atencion");
@@ -2058,6 +2063,7 @@ Lee el artículo completo en MyoKine (@myokinecl)
 
       {/* Editorial Footer */}
       <footer className="border-t border-[#1D2433]/10 bg-white/70 py-8 select-none">
+        <InstalarApp className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 mb-6 flex flex-col items-center md:items-start" />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 flex flex-col md:flex-row justify-between items-center gap-4 text-sm font-semibold text-[#5A6170]">
           <span>MyoKine · Dolor, fuerza y deporte basados en evidencia</span>
 
