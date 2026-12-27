@@ -18,7 +18,8 @@ export { INFOGRAFIAS } from ${JSON.stringify(join(RAIZ, "src/data/infografias.ts
 export { FIGURAS } from ${JSON.stringify(join(RAIZ, "src/figuras/datos.ts"))};
 export { TEMAS_JOURNAL } from ${JSON.stringify(join(RAIZ, "src/data/temas.ts"))};
 export { ARTICULOS_OCULTOS } from ${JSON.stringify(join(RAIZ, "src/data/revision.ts"))};
-export { PARA_HOY } from ${JSON.stringify(join(RAIZ, "src/data/paraHoy.ts"))};`
+export { PARA_HOY } from ${JSON.stringify(join(RAIZ, "src/data/paraHoy.ts"))};
+export { REPASOS } from ${JSON.stringify(join(RAIZ, "src/data/repaso.ts"))};`
   );
   const salida = join(dir, "datos.mjs");
   await build({

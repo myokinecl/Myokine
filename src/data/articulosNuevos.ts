@@ -3135,7 +3135,9 @@ Me quedo con que la evaluación preparticipativa no es un trámite para firmar u
 - La guía alemana es para adultos aparentemente sanos y se basa sobre todo en consenso; sus autores piden estudiar si realmente previene eventos graves.
 - Si se debe hacer un ECG a todos los deportistas sigue en discusión, y las sociedades de distintos países no recomiendan lo mismo.
 - Los criterios de ECG de 2017 se pensaron para deportistas de 12 a 35 años; en niños y en mayores de 35 hay que interpretarlos con más cuidado.
-- Esto no reemplaza la evaluación médica. **Si alguien se desmaya o tiene dolor en el pecho que no pasa, llama al 131 de inmediato.**`,
+- Esto no reemplaza la evaluación médica. **Si alguien se desmaya o tiene dolor en el pecho que no pasa, llama al 131 de inmediato.**
+
+[[repaso:clase7-riesgo]]`,
     references: [
       {
         author: 'Joisten C, Hirschmüller A, Bauer P, et al.',
@@ -3157,6 +3159,365 @@ Me quedo con que la evaluación preparticipativa no es un trámite para firmar u
         journal: 'Medicine & Science in Sports & Exercise, 47(11):2473-2479',
         doi: '10.1249/MSS.0000000000000664',
         title: "Updating ACSM's recommendations for exercise preparticipation health screening"
+      }
+    ]
+  },
+  {
+    id: '93',
+    slug: 'nutricion-ejercicio-ninos-adolescentes',
+    title: 'Nutrición y ejercicio en niños y adolescentes: comer bien antes de comer "de deportista"',
+    subtitle: 'Cómo planificar la alimentación de un niño o adolescente que hace deporte, y qué hacer antes, durante y después de una competencia.',
+    categoryType: 'tematica',
+    categoryValue: 'fisiologia-clinica',
+    categoryLabel: 'Fisiología clínica del ejercicio',
+    audience: 'clinico',
+    date: '27 de Diciembre, 2026',
+    author: 'Lukas · MyoKine',
+    readingTime: 6,
+    summary: 'En niños, la alimentación deportiva se construye sobre la alimentación normal para la edad y el sexo. Proporciones de macronutrientes, rutina de competencia y por qué no se recomiendan suplementos bajo los 18 años.',
+    pullQuote: 'Un niño que entrena no necesita la dieta de un deportista. Necesita, primero, comer bien para su edad.',
+    paraHoy: {
+      decir: 'Antes de pensar en suplementos, revisemos cómo come en un día normal: desayuno, colaciones y agua.',
+      hacer: 'Preguntar por el desayuno, la hidratación y la comida previa a entrenar o competir, y derivar a nutricionista si la base es pobre.',
+      evitar: 'Recomendar suplementos o ayudas ergogénicas a menores de 18 años.',
+    },
+    content: `Un niño que entrena fútbol tres veces por semana no necesita "la dieta de un deportista". Necesita, primero, comer bien para su edad. Sobre esa base se suma lo que pide el ejercicio.
+
+Esto lo vimos en la clase de nutrición y ejercicio en niños, niñas y adolescentes (NNA) del magíster, y lo dejo ordenado aquí para repasar. Es parte de mi [repaso del magíster](#/estudio).
+
+### El contexto en Chile
+
+En un estudio con **1.235 niños de 4 a 14 años** de Santiago, Antofagasta y Concepción, la proporción de sobrepeso y obesidad fue alta y **más de 78 % tenía déficit de vitamina D** en las tres ciudades. El sobrepeso y la obesidad fueron más frecuentes en quienes no tomaban desayuno y en los niveles socioeconómicos más bajos (Castillo-Valenzuela y colaboradores, 2023).
+
+La Organización Mundial de la Salud define la obesidad como una acumulación anormal o excesiva de grasa que puede ser perjudicial para la salud. En niños, la prevención y el tratamiento se apoyan en lo mismo: alimentación sana, actividad física, vida en familia y al aire libre.
+
+### Cómo alimentar al niño que hace ejercicio
+
+La regla práctica de la clase: **partir de la alimentación normal según edad y sexo, y sumar lo que exige el ejercicio.**
+
+| Nutriente | Proporción | Lo importante |
+|---|---|---|
+| **Carbohidratos** | 55–60 % | Preferir complejos; si son simples, que vengan de frutas, verduras o leche |
+| **Grasas** | 25–30 % | Preferir insaturadas; saturadas bajo 10 % |
+| **Proteínas** | 12–15 % | Repartidas en el día |
+| **Micronutrientes y agua** | — | Cubrir con alimentación variada y buena hidratación |
+
+Las **ayudas ergogénicas** no se recomiendan bajo los 18 años (Academia Americana de Pediatría). Los suplementos tienen pocos datos en esta edad y pueden venir contaminados con sustancias prohibidas.
+
+### Competencia: antes, durante y después
+
+| Momento | Qué hacer |
+|---|---|
+| **Semana previa** | Menos tiempo de entrenamiento y más proporción de carbohidratos |
+| **Cena previa** | Rica en carbohidratos |
+| **Día de la competencia** | Comida importante 3 horas antes y líquidos 2–3 horas antes, bajas en grasa y proteína. En la última hora, no dar carbohidratos |
+| **Durante, menos de 60 min** | Agua. Una bebida con 6–10 % de carbohidratos podría ayudar a cuidar el glucógeno |
+| **Durante, más de 60 min** | Carbohidratos (polímeros de glucosa y fructosa); en maratón o ciclismo, incluso sólidos |
+| **Después** | Rehidratar y reponer glucógeno: los depósitos se recuperan en 24–48 horas, a un ritmo proporcional al aporte |
+
+### Lo que me llevo
+
+Me quedo con que en niños lo deportivo se construye sobre lo cotidiano. Si el desayuno no existe o la alimentación base es pobre, ningún ajuste para la competencia va a compensarlo.
+
+### Límites
+
+- Las proporciones y la rutina de competencia vienen de la clase (capítulo de Bueno, *Nutrición en Pediatría*, 2012, y la posición ADA, Dietitians of Canada y ACSM de 2009). No las pude revisar en el original.
+- Son orientaciones generales: un niño con una enfermedad, un trastorno de la conducta alimentaria o un deporte de muy alto volumen necesita un plan individual con nutricionista.
+
+[[repaso:clase3-nna]]`,
+    references: [
+      {
+        author: 'Castillo-Valenzuela O, Duarte L, Arredondo M, et al.',
+        year: '2023',
+        journal: 'Nutrients, 15(7):1707',
+        doi: '10.3390/nu15071707',
+        title: 'Childhood obesity and plasma micronutrient deficit of Chilean children between 4 and 14 years old'
+      }
+    ]
+  },
+  {
+    id: '94',
+    slug: 'ejercicio-ninos-adolescentes-diabetes',
+    title: 'Ejercicio en niños y adolescentes con diabetes: anticipar la hipoglicemia',
+    subtitle: 'Qué dice la guía ISPAD 2022 sobre el ejercicio en niños con diabetes: los cinco pasos de la consulta, la glicemia antes y durante, los ajustes de insulina y cuándo no entrenar.',
+    categoryType: 'tematica',
+    categoryValue: 'fisiologia-clinica',
+    categoryLabel: 'Fisiología clínica del ejercicio',
+    audience: 'clinico',
+    date: '27 de Diciembre, 2026',
+    author: 'Lukas · MyoKine',
+    readingTime: 9,
+    summary: 'El ejercicio baja la HbA1c y mejora la salud de niños con diabetes, pero aumenta el riesgo de hipoglicemia hasta 24 horas después. ISPAD 2022 propone una consulta en cinco pasos y tablas de glicemia y carbohidratos para hacerlo con seguridad.',
+    pullQuote: 'El objetivo no es evitar el ejercicio para evitar la hipoglicemia, sino anticiparla.',
+    paraHoy: {
+      decir: 'Antes de empezar, cuéntame tu última glicemia, cuándo pusiste insulina y si tuviste alguna hipoglicemia ayer.',
+      hacer: 'Preguntar por glicemia, insulina activa e hipoglicemias en las últimas 24 horas antes de cada sesión, y tener carbohidratos de rescate a mano.',
+      evitar: 'Hacer la sesión con cetonas de 1,5 mmol/L o más, o después de una hipoglicemia severa en las 24 horas previas.',
+    },
+    content: `El miedo a la hipoglicemia es una de las razones más comunes por las que un niño con diabetes deja el deporte. Y es comprensible: el riesgo de hipoglicemia sigue alto durante el ejercicio y hasta 24 horas después. Pero el ejercicio le da mucho a ese niño, y la guía de la Sociedad Internacional de Diabetes Pediátrica y Adolescente (ISPAD) de 2022 entrega un camino para hacerlo con seguridad.
+
+Esto lo vimos en la clase del magíster; lo ordeno aquí con las tablas de la guía para repasar. Es parte de mi [repaso del magíster](#/estudio).
+
+**Importante:** esto es para profesionales que trabajan junto al equipo de diabetes. Los ajustes de insulina los define el equipo tratante con cada familia.
+
+### Lo que gana un niño con diabetes al moverse
+
+Según ISPAD, el ejercicio regular **baja la HbA1c alrededor de 0,3–0,5 %** (según la HbA1c inicial y cuánta actividad se haga), mejora la condición cardiorrespiratoria, la masa y la fuerza muscular, la densidad ósea, la sensibilidad a la insulina y el perfil cardiovascular (Adolfsson y colaboradores, 2022).
+
+Aun así, **menos del 10 %** de los jóvenes del mundo cumple las pautas de movimiento de 24 horas. A las barreras de cualquier niño se suman las propias de la diabetes: hipoglicemias repetidas y miedo a ellas, hiperglicemia, imagen corporal, la planificación que exige y las dudas de los padres.
+
+### Una consulta en cinco pasos
+
+1. **Metas:** qué quiere la persona (estar en forma, jugar con amigos, competir, disfrutar).
+2. **Tipo de ejercicio:** el aeróbico baja la glicemia de forma predecible; el de muy alta intensidad puede subirla; el prolongado pide ajustes progresivos.
+3. **Horario e insulina activa:** la insulina rápida alcanza su máximo a los 60–100 minutos y dura hasta unas 5 horas. Lo ideal es moverse con poca insulina rápida circulando.
+4. **Contexto de riesgo:** una hipoglicemia en las 24 horas previas aumenta el riesgo; una **hipoglicemia severa en las 24 horas previas contraindica el ejercicio**.
+5. **Revisión y ajuste:** mirar los datos del sensor o la bomba y adaptar el plan a lo que va pasando.
+
+### Por qué cada tipo de ejercicio se comporta distinto
+
+En el ejercicio **aeróbico**, el músculo capta glucosa incluso con muy poca insulina, porque la contracción mueve los transportadores GLUT4 a la membrana. La glicemia cae.
+
+En el **anaeróbico** (sprints, pesas), la energía viene de la fosfocreatina y la glucólisis, y las hormonas de estrés pueden **atenuar la caída o subir la glicemia**. El **mixto** (deportes de equipo, intervalos) queda entre ambos: cae menos que en el aeróbico continuo y puede no requerir ajustes de insulina.
+
+### Glicemia antes y durante el ejercicio
+
+El rango objetivo durante el ejercicio es **126–180 mg/dL**. Con glucómetro se controla cada 30 minutos (ISPAD, tabla 4):
+
+| Glicemia (mg/dL) | Qué hacer |
+|---|---|
+| **Más de 270, con cetonas** | Cetonas de 1,5 o más: no hacer ejercicio. 1,1–1,4: medio bolo de corrección y esperar 60 min. 0,6–1,0: medio bolo y esperar 15 min |
+| **181–270** | Sin carbohidratos |
+| **126–180** | 0,2–0,5 g/kg cada 30 min si se espera que baje; nada si se mantiene o sube |
+| **90–125** | 0,5 g/kg si se espera que baje; 0,2 si se mantiene |
+| **70–89** | Pausar 20 min y dar 0,3 g/kg |
+| **54–70** | Tratar la hipoglicemia y esperar hasta que supere 89 |
+| **Menos de 54** | Tratar y no volver al ejercicio ese día |
+
+Si el riesgo de hipoglicemia es medio o alto, el objetivo sube a 145–198 o 162–216 mg/dL. Para calcular los gramos no se usan más de 60 kg, porque el músculo no aprovecha más de 1,0–1,2 g de carbohidrato por minuto.
+
+### Ajustes de insulina con bomba (ejercicio aeróbico)
+
+Son **planes de inicio** con evidencia de nivel D, para ajustar después según la experiencia de cada niño (ISPAD, tabla 2):
+
+| Glicemia antes | Bolo de la comida previa | Basal 90 min antes | Noche (ejercicio después de las 16:00 y más de 30 min) |
+|---|---|---|---|
+| **Más de 270** | −25 % | −25 % | Dosis habitual |
+| **Plan de inicio** | −50 % | −50 % | −20 % por 6 horas |
+| **Menos de 90** | −75 % | −80 % | −40 % por 6 horas |
+
+En el ejercicio mixto y el anaeróbico las reducciones son menores, y en el anaeróbico con glicemia alta puede usarse un pequeño bolo 15 minutos antes. En la clase se resumió como "prandial −25 % con glicemia alta y −75 % con glicemia baja; basal −50 a −80 %".
+
+### Riesgos que hay que conversar
+
+- **Hipoglicemia previa:** una hipoglicemia en las 24–48 horas previas atenúa la respuesta contrarreguladora, sobre todo de noche. El frío y la obesidad también la atenúan.
+- **Glicemia y rendimiento:** una hiperglicemia leve a moderada no afecta mucho el rendimiento; una hipoglicemia, aunque sea leve, sí.
+- **Alcohol:** inhibe la gluconeogénesis del hígado (no la glucogenólisis) y aumenta el riesgo de hipoglicemia durante y después. Evitarlo antes y durante el ejercicio.
+- **Dietas bajas en carbohidratos:** ISPAD aconseja en contra. En DM1 la insulina periférica es unas 2,5 veces mayor que en personas sin diabetes y no hay ensayos en esta población.
+- **Suplementos y proteína extra:** sin beneficio claro bajo los 18 años y con riesgo de contaminación.
+
+### Cuándo no hacer ejercicio
+
+- Hipoglicemia severa en las 24 horas previas.
+- Cetonas en sangre de 1,5 mmol/L o más, o cetonas en orina 2+ (4,0 mmol/L), infección o lesión aguda.
+- El ejercicio vigoroso está contraindicado con diabetes inestable, complicaciones crónicas avanzadas o retinopatía proliferativa avanzada.
+
+### Lo que me llevo
+
+Me quedo con que el objetivo no es evitar el ejercicio para evitar la hipoglicemia, sino anticiparla: saber qué tipo de ejercicio viene, cuánta insulina hay circulando y qué hacer con cada número. Como kinesiólogos, preguntar por la última glicemia y por hipoglicemias recientes antes de la sesión ya cambia mucho.
+
+### Límites
+
+- Muchas recomendaciones vienen de adultos con DM1 y de estudios hechos sobre todo en hombres. La variabilidad entre personas es grande.
+- Las tablas son planes de inicio con evidencia de nivel D, no reglas fijas.
+
+[[repaso:clase3-dm]]`,
+    references: [
+      {
+        author: 'Adolfsson P, Taplin CE, Zaharieva DP, et al.',
+        year: '2022',
+        journal: 'Pediatric Diabetes, 23(8):1341-1372',
+        doi: '10.1111/pedi.13452',
+        title: 'ISPAD Clinical Practice Consensus Guidelines 2022: Exercise in children and adolescents with diabetes'
+      }
+    ]
+  },
+  {
+    id: '95',
+    slug: 'obesidad-cirugia-bariatrica-ejercicio',
+    title: 'Obesidad y cirugía bariátrica: nutrición y ejercicio más allá de la balanza',
+    subtitle: 'Cómo se diagnostica y estadifica la obesidad, cómo estimar energía y proteína, cuándo se indica la cirugía bariátrica y cómo progresar el ejercicio después.',
+    categoryType: 'tematica',
+    categoryValue: 'fisiologia-clinica',
+    categoryLabel: 'Fisiología clínica del ejercicio',
+    audience: 'clinico',
+    date: '27 de Diciembre, 2026',
+    author: 'Lukas · MyoKine',
+    readingTime: 11,
+    summary: 'La obesidad se diagnostica con adiposidad y evaluación clínica, no solo con el IMC. Energía y proteína con un peso explícito, ejercicio progresivo, indicaciones de cirugía bariátrica en Chile y señales de alerta después de operarse.',
+    pullQuote: 'Bajar de peso y perder fuerza no es una mejoría completa. El kinesiólogo mide lo que la balanza no ve.',
+    paraHoy: {
+      decir: '¿Te parece si hablamos de tu peso? Más que el número, me interesa cómo te sientes y qué puedes hacer en el día.',
+      hacer: 'Medir fuerza y función (dinamometría, levantarse de la silla) además del peso, y preguntar por vómitos, líquidos y síntomas en personas operadas.',
+      evitar: 'Atribuir la fatiga de alguien recién operado a "falta de entrenamiento" sin evaluar ingesta, vómitos y posibles déficits.',
+    },
+    content: `Una persona baja 8 kilos en tres meses, pero ahora se cansa al subir una escalera. ¿Mejoró? La clase de obesidad y cirugía bariátrica del magíster partió con esa pregunta, y la respuesta corta es: depende de qué mires. Lo dejo ordenado aquí para repasar; es parte de mi [repaso del magíster](#/estudio).
+
+### Diagnosticar no es solo pesar
+
+El IMC sirve para pesquisar, pero puede subestimar o sobrestimar la grasa corporal y dice poco de la salud de cada persona. La Comisión de *The Lancet Diabetes & Endocrinology* de 2025 define la **obesidad clínica** como una enfermedad crónica en que el exceso de grasa altera la función de órganos, tejidos o de la persona completa, y la distingue de la **obesidad preclínica**, en que hay exceso de grasa sin esa alteración (Rubino y colaboradores, 2025).
+
+En la clase se ordenó en cuatro pasos: pesquisa con el IMC y la trayectoria de peso, confirmación con una medida de grasa, evaluación de la función de los órganos y de las actividades diarias, y decisión del tratamiento.
+
+El **Sistema de Estadificación de la Obesidad de Edmonton (EOSS)** responde otra pregunta: qué tan grave es el impacto clínico (Sharma y Kushner, 2009).
+
+| Etapa EOSS | En simple |
+|---|---|
+| **0** | Sin problemas de salud aparentes por la obesidad |
+| **1** | Factores de riesgo o molestias leves |
+| **2** | Enfermedad establecida (por ejemplo diabetes o hipertensión) o limitación moderada |
+| **3** | Daño de órganos o limitaciones importantes |
+| **4** | Enfermedad o discapacidad muy grave |
+
+### Evaluar sin juicio y en más de una dimensión
+
+- **Sin estigma:** pedir permiso antes de hablar del peso o medir, y centrar las metas en salud y función.
+- **Masa libre de grasa no es músculo:** la DXA y la bioimpedancia estiman compartimentos; la función se mide con dinamometría o la prueba de levantarse de la silla.
+- **Varias dimensiones:** adiposidad (peso, cintura), metabolismo, función y vida cotidiana, siempre con el mismo protocolo.
+- **Encuesta alimentaria:** el recordatorio de 24 horas da detalle de un día; la frecuencia de consumo muestra patrones. Preguntar también por el horario de entrenamiento y quién compra y cocina.
+
+### Energía: una estimación que se pone a prueba
+
+La ecuación de **Mifflin-St Jeor** estima el gasto en reposo (Mifflin y colaboradores, 1990):
+
+- Mujer: 10 × peso (kg) + 6,25 × talla (cm) − 5 × edad − 161
+- Hombre: 10 × peso (kg) + 6,25 × talla (cm) − 5 × edad + 5
+
+**Ejemplo de la clase:** mujer de 99 kg, 165 cm y 45 años → 10 × 99 + 6,25 × 165 − 5 × 45 − 161 = **1.635 kcal/día** en reposo. Con un factor de actividad de 1,3, el gasto total estimado es **≈2.126 kcal/día**.
+
+Ese número inicia una prueba clínica, no una sentencia: se acuerda una ingesta (por ejemplo, con un déficit de 400–425 kcal) y se revisan hambre, síntomas, rendimiento e ingesta en 2–4 semanas antes de reducir más. El déficit cambia con el tiempo, porque baja el gasto junto con la masa corporal y aparecen adaptaciones.
+
+Las dietas de **baja energía** (800–1.200 kcal/día) y **muy baja energía** (menos de 800) deben ser completas, supervisadas y por un máximo de 12 semanas, según NICE.
+
+Cuando hay que usar un peso de referencia, el **peso ajustado** es (peso real − peso ideal) × 0,25 + peso ideal. Lo importante es dejar escrito qué peso se usó.
+
+### Proteína y patrón alimentario
+
+Durante la pérdida de peso se ha propuesto un rango de **1,2–1,6 g/kg/día** de proteína (Mozaffarian y colaboradores, 2025). No se aplica de forma automática en enfermedad renal, y en obesidad de mayor grado hay que decidir el peso de referencia.
+
+El patrón (mediterráneo, basado en plantas, con menos grasa o menos carbohidratos) se elige con la persona. Y el volumen importa: mucha ensalada puede ayudar a una persona con obesidad sin cirugía, pero desplazar la proteína en alguien que come poco o está recién operado.
+
+### Ejercicio
+
+| Componente | Orientación | Adaptación |
+|---|---|---|
+| **Aeróbico** | Progresar hacia 150 min/semana o más, moderado | Partir de la capacidad y los síntomas |
+| **Fuerza** | Al menos 2 días/semana, grandes grupos | Técnica y progresión |
+| **Movimiento diario** | Reducir el sedentarismo | Pausas y tareas posibles |
+
+El consenso del ACSM de 2024 agrega que los beneficios siguen una relación dosis-respuesta, que el HIIT no parece superior a la actividad moderada a vigorosa para regular el peso, y apoya incluir actividad física junto a los fármacos y la cirugía (Jakicic y colaboradores, 2024).
+
+Con los fármacos incretínicos (los "GLP-1"), el apetito baja y el peso cambia rápido. Por eso hay que revisar que la alimentación alcance y vigilar la fuerza y la función, no solo la balanza (Mozaffarian y colaboradores, 2025).
+
+### Cirugía bariátrica: cuándo
+
+| IMC | Guía chilena 2022 | ASMBS/IFSO 2022 |
+|---|---|---|
+| **40 o más** | Con o sin enfermedades asociadas | Recomienda cirugía |
+| **35 o más** | Con al menos una enfermedad relacionada | Recomienda cirugía, con o sin enfermedades |
+| **30–34,9** | DM2 mal controlada pese a tratamiento óptimo, u otros casos | Con enfermedad metabólica o respuesta insuficiente al tratamiento no quirúrgico |
+
+La clase también revisó los criterios del bono PAD de Fonasa (tramos B, C y D, de 18 a 65 años).
+
+### La técnica cambia el riesgo
+
+- **Manga gástrica:** menos reservorio y cambios hormonales; afecta la ingesta, la tolerancia y los micronutrientes.
+- **Bypass en Y de Roux:** cambia el tránsito y la absorción; más riesgo de déficits e hipoglicemia.
+- **Técnicas hipoabsortivas:** mayor exigencia de proteína y de control.
+
+La alimentación avanza de líquida a papilla, blanda y sólida, según tolerancia.
+
+### Después de la cirugía
+
+- **Proteína:** mínimo 60 g/día y hasta 1,5 g/kg de peso ideal, verificando el consumo real.
+- **Líquidos:** en tomas pequeñas y frecuentes, 1,5–2 L/día, separados de las comidas según los síntomas.
+- **Suplementos:** hierro, calcio, vitamina D, B12 y un multivitamínico bariátrico que incluya tiamina, según las guías de micronutrientes de la ASMBS (Parrott y colaboradores, 2017).
+- **Seguimiento de por vida.**
+
+**Caso de la clase:** mujer de 38 años con bypass hace 6 semanas, 40 g de proteína al día, vómitos hace 4 días y debilidad. **Primero seguridad**: evaluar vómitos, hidratación y la causa de la baja ingesta, y sospechar un **déficit de tiamina**, que se deriva y trata sin esperar el laboratorio. Después, ajustar textura, proteína y suplementos.
+
+### Ejercicio después de la cirugía, por etapas
+
+| Etapa | Actividad | Para avanzar |
+|---|---|---|
+| **Inmediata** | Caminatas breves si procede | Estabilidad clínica |
+| **Primer mes** | Más movimiento cotidiano | Tolerancia, líquidos y recuperación |
+| **4–6 semanas** | Fuerza progresiva | Autorización y cicatrización |
+| **8–12 semanas o más** | Valorar alta intensidad y abdomen | Evaluación del equipo |
+
+No son fechas de alta automática. En cada sesión conviene revisar ingesta y líquidos, síntomas y carga reciente, y **detenerse y evaluar** ante síncope, dolor torácico, falta de aire desproporcionada, sangrado o dolor abdominal intenso, vómitos repetidos, confusión o alteraciones de la marcha o de la vista.
+
+**Dumping o hipoglicemia:** el dumping precoz aparece a los minutos de comer (menos de una hora), con síntomas digestivos y vasomotores. La hipoglicemia posbariátrica suele aparecer **2–4 horas después de comer**, con glucosa bajo 54 mg/dL.
+
+### Lo que me llevo
+
+Me quedo con la pregunta del inicio. Bajar de peso y perder fuerza no es una mejoría completa, y caminar mejor sin bajar mucho de peso sí puede serlo. En obesidad, el kinesiólogo mide lo que la balanza no ve.
+
+### Límites
+
+- Los criterios chilenos (guía 2022 y bono PAD), las cifras de NICE y el consenso latinoamericano de ejercicio posbariátrico vienen de la clase; no los revisé en el original.
+- Las dosis de suplementos y los tiempos posoperatorios se definen con el equipo tratante para cada persona.
+
+[[repaso:clase3-obesidad]]`,
+    references: [
+      {
+        author: 'Rubino F, Cummings DE, Eckel RH, et al.',
+        year: '2025',
+        journal: 'Lancet Diabetes & Endocrinology, 13(3):221-262',
+        doi: '10.1016/S2213-8587(24)00316-4',
+        title: 'Definition and diagnostic criteria of clinical obesity'
+      },
+      {
+        author: 'Sharma AM, Kushner RF',
+        year: '2009',
+        journal: 'International Journal of Obesity, 33(3):289-295',
+        doi: '10.1038/ijo.2009.2',
+        title: 'A proposed clinical staging system for obesity'
+      },
+      {
+        author: 'Mifflin MD, St Jeor ST, Hill LA, et al.',
+        year: '1990',
+        journal: 'American Journal of Clinical Nutrition, 51(2):241-247',
+        doi: '10.1093/ajcn/51.2.241',
+        title: 'A new predictive equation for resting energy expenditure in healthy individuals'
+      },
+      {
+        author: 'Mozaffarian D, Agarwal M, Aggarwal M, et al.',
+        year: '2025',
+        journal: 'American Journal of Clinical Nutrition, 122(1):344-367',
+        doi: '10.1016/j.ajcnut.2025.04.023',
+        title: 'Nutritional priorities to support GLP-1 therapy for obesity: a joint Advisory'
+      },
+      {
+        author: 'Jakicic JM, Apovian CM, Barr-Anderson DJ, et al.',
+        year: '2024',
+        journal: 'Medicine & Science in Sports & Exercise, 56(10):2076-2091',
+        doi: '10.1249/MSS.0000000000003520',
+        title: 'Physical activity and excess body weight and adiposity for adults. ACSM consensus statement'
+      },
+      {
+        author: 'Eisenberg D, Shikora SA, Aarts E, et al.',
+        year: '2022',
+        journal: 'Surgery for Obesity and Related Diseases, 18(12):1345-1356',
+        doi: '10.1016/j.soard.2022.08.013',
+        title: '2022 ASMBS and IFSO: Indications for metabolic and bariatric surgery'
+      },
+      {
+        author: 'Parrott J, Frank L, Rabena R, et al.',
+        year: '2017',
+        journal: 'Surgery for Obesity and Related Diseases, 13(5):727-741',
+        doi: '10.1016/j.soard.2016.12.018',
+        title: 'ASMBS Integrated Health Nutritional Guidelines for the Surgical Weight Loss Patient 2016 Update: Micronutrients'
       }
     ]
   }
