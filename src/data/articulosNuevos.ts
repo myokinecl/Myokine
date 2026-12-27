@@ -2951,7 +2951,7 @@ Me quedo con que en migraña el ejercicio no es algo que hay que evitar, sino un
     audience: 'ambos',
     date: '27 de Diciembre, 2026',
     author: 'Lukas · MyoKine',
-    readingTime: 7,
+    readingTime: 9,
     summary: 'El riesgo de un evento cardíaco durante el ejercicio es muy bajo, y menor en quienes entrenan seguido. Tres preguntas ayudan a decidir quién necesita un chequeo médico antes: si ya haces ejercicio, si tienes una enfermedad del corazón, metabólica o renal, y si tienes síntomas.',
     pullQuote: 'El ejercicio protege el corazón. El chequeo sirve para que lo haga sin sorpresas en quienes tienen más riesgo.',
     paraHoy: {
@@ -2979,7 +2979,24 @@ En 2015, el Colegio Americano de Medicina del Deporte (ACSM) cambió su forma de
 2. **¿Tienes una enfermedad del corazón, metabólica (como diabetes) o de los riñones?**
 3. **¿Tienes síntomas que podrían venir del corazón?**
 
-Y se considera **la intensidad que quieres hacer**: caminar no es lo mismo que una carrera o un entrenamiento intenso.
+Y se considera **la intensidad que quieres hacer**: caminar no es lo mismo que una carrera o un entrenamiento intenso. Una forma simple de ubicarte es hablar mientras te mueves: en intensidad **leve** puedes conversar e incluso cantar; en **moderada** puedes conversar, pero no cantar; en **vigorosa** solo dices unas pocas palabras antes de tener que respirar.
+
+Con esas tres respuestas, la decisión queda así (Riebe y colaboradores, 2015):
+
+| | Sin enfermedad ni síntomas | Con enfermedad conocida, sin síntomas | Con síntomas |
+|---|---|---|---|
+| **No hace ejercicio regular** | Puede empezar suave a moderado y progresar | Evaluación médica antes de empezar | Evaluación médica antes de empezar |
+| **Ya hace ejercicio regular** | Puede seguir y subir a intenso | Puede seguir en moderado; evaluación antes de pasar a intenso | Suspender y consultar antes de volver |
+
+"Ejercicio regular" significa al menos 30 minutos de intensidad moderada, 3 o más días a la semana, en los últimos 3 meses. Y la presión alta, el colesterol alto o fumar son **factores de riesgo**, no una enfermedad del corazón: por sí solos no exigen un chequeo antes de empezar, pero sí hay que tratarlos.
+
+### Tu riesgo cardiovascular calculado no es un permiso
+
+Quizás te han calculado tu riesgo cardiovascular en el consultorio. En Chile se usa una tabla adaptada de la función de Framingham para personas de 35 a 74 años (Icaza y colaboradores, 2009). Ese número estima qué tan probable es que tengas un problema coronario en los próximos 10 años, y sirve para decidir cuánto tratar la presión o el colesterol.
+
+**Pero no dice si puedes o no hacer ejercicio.** Por eso el ACSM dejó de usar el conteo de factores de riesgo para decidir quién necesita un chequeo: los factores de riesgo son muy frecuentes, los eventos durante el ejercicio son muy raros, y contar factores terminaba frenando a mucha gente sin necesidad (Riebe y colaboradores, 2015).
+
+Lo contrario también importa. Imagina a una persona que corre en cerros cuatro veces por semana, sin enfermedades, con presión y colesterol normales. Su riesgo calculado es bajísimo. Pero hace dos meses siente presión en el pecho en las subidas, que se le pasa al detenerse. **En ese caso los síntomas mandan:** debe suspender el ejercicio intenso y consultar antes de volver, aunque el número diga riesgo bajo.
 
 ### Cuándo conviene ver a un cardiólogo o médico del deporte
 
@@ -2992,7 +3009,7 @@ Si **no haces ejercicio, no tienes esas enfermedades ni síntomas,** puedes empe
 
 Y si quieres algo para mandarle a la persona, está la infografía [¿Necesitas un chequeo antes de entrenar?](#/infografias/corazon-y-ejercicio).
 
-**Si eres clínico:** antes de indicar ejercicio intenso, haz estas preguntas y deja registro. Derivar a todos frena a quienes más necesitan moverse; no preguntar deja pasar a quienes necesitan una evaluación.
+**Si eres clínico:** antes de indicar ejercicio intenso, haz estas preguntas y deja registro. Derivar a todos frena a quienes más necesitan moverse; no preguntar deja pasar a quienes necesitan una evaluación. Si quieres ver qué incluye una evaluación médica previa y cómo se lee el electrocardiograma de un deportista, lo explico en [Evaluación preparticipativa y ECG del deportista](#/articulo/evaluacion-preparticipativa-ecg-deportista).
 
 ### Lo que me llevo
 
@@ -3024,6 +3041,122 @@ Me quedo con que el chequeo no es para dar permiso a moverse, sino para que quie
         journal: 'New England Journal of Medicine, 366(2):130-140',
         doi: '10.1056/NEJMoa1106468',
         title: 'Cardiac arrest during long-distance running races'
+      }
+,
+      {
+        author: 'Icaza G, Núñez L, Marrugat J, et al.',
+        year: '2009',
+        journal: 'Revista Médica de Chile, 137(10):1273-1282',
+        title: 'Estimación de riesgo de enfermedad coronaria mediante la función de Framingham adaptada para la población chilena'
+      }
+    ]
+  },
+  {
+    id: '92',
+    slug: 'evaluacion-preparticipativa-ecg-deportista',
+    title: 'Evaluación preparticipativa y ECG del deportista: qué es normal y cuándo derivar',
+    subtitle: 'Qué incluye una evaluación antes de entrenar o competir, por qué el corazón del deportista se ve distinto en el electrocardiograma y qué señales obligan a derivar.',
+    categoryType: 'tematica',
+    categoryValue: 'fisiologia-clinica',
+    categoryLabel: 'Fisiología clínica del ejercicio',
+    audience: 'clinico',
+    date: '27 de Diciembre, 2026',
+    author: 'Lukas · MyoKine',
+    readingTime: 9,
+    summary: 'La evaluación preparticipativa combina historia, examen físico y exámenes según lo que aparezca. El ECG del deportista tiene cambios normales por el entrenamiento, y los criterios internacionales ayudan a separarlos de los que sí necesitan estudio.',
+    pullQuote: 'Un corazón entrenado se ve distinto en el ECG. El desafío es no confundir adaptación con enfermedad, ni enfermedad con adaptación.',
+    paraHoy: {
+      decir: 'Antes de subir la carga, revisemos cómo has estado, si alguien en tu familia tuvo problemas del corazón joven y si has sentido algo raro al entrenar.',
+      hacer: 'Preguntar en cada control por desmayo, dolor en el pecho, palpitaciones o falta de aire al esfuerzo, y por muerte súbita o enfermedad cardíaca hereditaria en la familia.',
+      evitar: 'Interpretar un ECG fuera de tu competencia, o tranquilizar a alguien con síntomas porque "es joven y está entrenado".',
+    },
+    content: `Cuando un deportista se desmaya en una cancha, la pregunta que todos se hacen es si se pudo prever. A veces sí. Para eso existe la **evaluación preparticipativa**: una revisión antes de empezar a entrenar, de subir la intensidad o de competir, que busca a las pocas personas con riesgo de un evento grave sin frenar a todas las demás.
+
+Este artículo es para clínicos. Si quieres la versión para pacientes, está en [Ejercicio y corazón: cuándo hacerte un chequeo antes de entrenar](#/articulo/chequeo-cardiovascular-antes-de-entrenar).
+
+### Por qué evaluar, y por qué no a todos igual
+
+El ejercicio protege la salud a largo plazo, pero el mismo esfuerzo puede gatillar un evento cardíaco en una persona vulnerable. Y hay un tercer riesgo que a veces se olvida: **las lesiones**, mucho más frecuentes y menos graves.
+
+Una guía alemana de 2025, hecha por consenso de 16 sociedades médicas y deportivas, propone ofrecer esta evaluación a adultos que hacen deporte o quieren empezar, y hacerla al iniciar un programa intenso. Reconoce que **no hay datos suficientes para ofrecerla a todos los adultos**, sobre todo en actividad leve a moderada, y que la mayoría de las recomendaciones existentes se basan en consenso de expertos y en deportistas de competencia (Joisten y colaboradores, 2025).
+
+Sugiere repetirla **cada 1 a 5 años según el perfil de riesgo**, el nivel, el tipo de deporte y la intensidad. Hacerla todos los años no le pareció sensato ni prioritario.
+
+### Qué incluye
+
+**1. Historia médica, familiar y deportiva.** Enfermedades, medicamentos, lesiones previas y, en lo deportivo, frecuencia, intensidad, tiempo y tipo de ejercicio, metas, condiciones del entorno (calor, frío, altura) y síntomas en reposo y al esfuerzo. La lesión previa es uno de los principales factores de riesgo de una nueva lesión (Joisten y colaboradores, 2025).
+
+**2. Examen físico.** Medidas corporales, frecuencia cardíaca y presión en ambos brazos, corazón y pulmones, pulsos, abdomen, sistema musculoesquelético (rango, estabilidad, columna, fuerza), sistema nervioso, visión, piel y boca.
+
+**3. Riesgo cardiovascular.** Desde los 35 años, la guía recomienda usar una escala validada para estimar el riesgo. Ojo: ese número ayuda a decidir si pedir más estudios, pero por sí solo no decide si la persona puede entrenar.
+
+**4. Exámenes complementarios, según lo que aparezca.** Laboratorio, ecocardiograma o prueba de esfuerzo no van para todos: se piden cuando la historia o el examen lo justifican. La guía alemana sugiere un **electrocardiograma (ECG) de reposo de 12 derivaciones** si no hay uno reciente o si la historia o el examen lo indican (Joisten y colaboradores, 2025).
+
+### El ECG: útil, pero con letra chica
+
+El ECG detecta mejor que la historia o el examen muchas de las causas de muerte súbita en deportistas jóvenes, sobre todo las del músculo cardíaco y las de la "electricidad" del corazón. Pero como esas enfermedades son raras, **por cada caso real aparecen varios cientos de hallazgos que terminan siendo inofensivos** (Joisten y colaboradores, 2025). Por eso importa tanto saber leerlo en deportistas: un falso positivo significa exámenes, ansiedad y, a veces, dejar el deporte sin razón.
+
+### El corazón del deportista se ve distinto
+
+Quien entrena de forma intensa, en general desde unas 4 horas por semana, tiene un corazón más grande y con más "freno" del sistema nervioso en reposo. Eso deja huellas normales en el ECG. Los criterios internacionales de 2017 ordenan los hallazgos en tres grupos (Drezner y colaboradores, 2017):
+
+[[figura:ecg-deportista]]
+
+| Grupo | Ejemplos | Qué hacer |
+|---|---|---|
+| **Normales por el entrenamiento** | Voltaje alto aislado, bloqueo incompleto de rama derecha, repolarización precoz, frecuencia cardíaca baja, arritmia sinusal, bloqueo AV de primer grado | Nada más, si no hay síntomas ni antecedentes familiares |
+| **Limítrofes** | Desviación del eje, crecimiento auricular, bloqueo completo de rama derecha | Uno aislado: nada más. Dos o más: estudiar |
+| **Anormales** | Onda T invertida, depresión del ST, ondas Q patológicas, preexcitación, QT prolongado, dos o más extrasístoles ventriculares, entre otros | Siempre requieren evaluación |
+
+La **onda T invertida** es la alteración que más se asocia a enfermedades del músculo cardíaco. Se considera anormal cuando mide 1 mm o más en dos o más derivaciones vecinas (sin contar aVR, III y V1). Hay dos excepciones: en menores de 16 años es normal en V1 a V3, y en deportistas de raza negra puede ser normal en V1 a V4 cuando va precedida de una elevación del ST con forma característica (Drezner y colaboradores, 2017).
+
+### Señales que obligan a derivar
+
+Cualquier profesional del equipo puede detectarlas, y deben llevar a una evaluación médica antes de seguir entrenando fuerte:
+
+- Desmayo o casi desmayo durante o justo después del ejercicio.
+- Dolor o presión en el pecho con el esfuerzo.
+- Palpitaciones durante el ejercicio.
+- Falta de aire o cansancio que no calzan con el esfuerzo.
+- Un familiar cercano con muerte súbita joven o con una enfermedad cardíaca hereditaria.
+
+### Qué le toca al kinesiólogo
+
+No nos toca interpretar el ECG ni pedir estudios cardiológicos. Sí nos toca **preguntar por síntomas en cada control**, observar cómo responde la persona al esfuerzo, registrar antecedentes familiares y derivar cuando aparece una señal. Somos, muchas veces, quienes más ven a la persona entrenar.
+
+Y la evaluación no es solo el corazón: la historia de lesiones, el examen musculoesquelético y la conversación sobre metas también son parte de ella, y ahí tenemos mucho que aportar.
+
+### Lo que me llevo
+
+Me quedo con que la evaluación preparticipativa no es un trámite para firmar un "apto", sino una conversación que termina en una conducta: puede entrenar, necesita estudio o hay algo que vigilar. Y con que la pregunta más simple, "¿has sentido algo raro al entrenar?", sigue siendo una de las más valiosas.
+
+### Límites
+
+- La guía alemana es para adultos aparentemente sanos y se basa sobre todo en consenso; sus autores piden estudiar si realmente previene eventos graves.
+- Si se debe hacer un ECG a todos los deportistas sigue en discusión, y las sociedades de distintos países no recomiendan lo mismo.
+- Los criterios de ECG de 2017 se pensaron para deportistas de 12 a 35 años; en niños y en mayores de 35 hay que interpretarlos con más cuidado.
+- Esto no reemplaza la evaluación médica. **Si alguien se desmaya o tiene dolor en el pecho que no pasa, llama al 131 de inmediato.**`,
+    references: [
+      {
+        author: 'Joisten C, Hirschmüller A, Bauer P, et al.',
+        year: '2025',
+        journal: 'Sports Medicine, 55(8):1827-1851',
+        doi: '10.1007/s40279-025-02230-5',
+        title: 'Sports preparticipation evaluation for healthy adults: a consensus-based German guideline'
+      },
+      {
+        author: 'Drezner JA, Sharma S, Baggish A, et al.',
+        year: '2017',
+        journal: 'British Journal of Sports Medicine, 51(9):704-731',
+        doi: '10.1136/bjsports-2016-097331',
+        title: 'International criteria for electrocardiographic interpretation in athletes: consensus statement'
+      },
+      {
+        author: 'Riebe D, Franklin BA, Thompson PD, et al.',
+        year: '2015',
+        journal: 'Medicine & Science in Sports & Exercise, 47(11):2473-2479',
+        doi: '10.1249/MSS.0000000000000664',
+        title: "Updating ACSM's recommendations for exercise preparticipation health screening"
       }
     ]
   }

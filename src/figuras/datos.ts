@@ -1104,6 +1104,17 @@ const LISTA: Figura[] = [
       { valor: "3", texto: "preguntas para decidir si necesitas un chequeo antes de entrenar" },
     ],
   },
+  {
+    id: "ecg-deportista",
+    tipo: "lista",
+    titulo: "El ECG del deportista",
+    bajada: "Cambios esperables por el entrenamiento y hallazgos que siempre se estudian.",
+    fuente: "Drezner y colaboradores · Br J Sports Med 2017",
+    columnas: [
+      { titulo: "Normales por entrenar", tono: "verde", puntos: ["Voltaje alto aislado", "Frecuencia cardíaca baja", "Repolarización precoz", "Bloqueo incompleto de rama derecha", "Bloqueo AV de primer grado"] },
+      { titulo: "Siempre se estudian", tono: "gris", puntos: ["Onda T invertida", "Depresión del ST", "Ondas Q patológicas", "Preexcitación o QT prolongado", "Dos o más extrasístoles ventriculares"] },
+    ],
+  },
 ];
 
 export const FIGURAS: Record<string, Figura> = Object.fromEntries(LISTA.map((f) => [f.id, f]));
