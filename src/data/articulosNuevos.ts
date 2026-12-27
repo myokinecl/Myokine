@@ -3520,5 +3520,159 @@ Me quedo con la pregunta del inicio. Bajar de peso y perder fuerza no es una mej
         title: 'ASMBS Integrated Health Nutritional Guidelines for the Surgical Weight Loss Patient 2016 Update: Micronutrients'
       }
     ]
+  },
+  {
+    id: '96',
+    slug: 'nutricion-persona-mayor',
+    title: 'Nutrición en la persona mayor: comer para mantener la función',
+    subtitle: 'Cómo pesquisar la desnutrición, medir el cuerpo y la fuerza, diagnosticar sarcopenia y cuánta proteína, energía y líquido necesita una persona mayor.',
+    categoryType: 'tematica',
+    categoryValue: 'fisiologia-clinica',
+    categoryLabel: 'Fisiología clínica del ejercicio',
+    audience: 'clinico',
+    date: '27 de Diciembre, 2026',
+    author: 'Lukas · MyoKine',
+    readingTime: 10,
+    summary: 'En la persona mayor el objetivo es mantener la funcionalidad. Pesquisa con MNA, pantorrilla y fuerza de agarre, sarcopenia según EWGSOP2, disfagia, y requerimientos de proteína repartida en las comidas junto con ejercicio.',
+    pullQuote: 'En la persona mayor, la nutrición y el ejercicio son la misma intervención.',
+    paraHoy: {
+      decir: '¿Ha bajado de peso sin querer o le cuesta más levantarse de la silla? Eso nos importa más que el número de la pesa.',
+      hacer: 'Medir fuerza de agarre y circunferencia de pantorrilla, preguntar por baja de peso involuntaria, y revisar que la proteína se reparta en las tres comidas.',
+      evitar: 'Fijarse solo en el IMC o indicar dietas restrictivas sin evaluar fuerza, función y riesgo de desnutrición.',
+    },
+    content: `En la persona mayor, el objetivo no es un número en la balanza: es **mantener la funcionalidad**. Comer bien, con suficiente proteína y moviéndose, es una de las pocas cosas que protegen a la vez el músculo, la autonomía y la independencia. Esto lo vimos en la clase de manejo nutricional en la persona mayor del magíster, y lo ordeno aquí para repasar; es parte de mi [repaso del magíster](#/estudio).
+
+### Chile envejece
+
+Según las proyecciones del INE con base en el Censo 2024 que se mostraron en clase, las personas de 60 años y más pasarían del 21 % en 2026 al 36,5 % en 2050. Y entre los años que se viven y los que se viven con salud hay una brecha de unos 11 años: ahí se concentran la dependencia, los cuidados y la desnutrición.
+
+### Cambios del envejecimiento que afectan la nutrición
+
+- **Sentidos:** menos gusto, olfato, vista y audición; comer se vuelve menos atractivo.
+- **Digestión:** procesos más lentos, problemas dentales, y en la gastritis atrófica menor absorción de **B12**, ácido fólico, hierro, calcio y vitamina D.
+- **Riñón:** menos nefronas y menor función renal.
+- **Metabolismo:** más resistencia a la insulina.
+- **Hueso:** menos masa ósea y menos vitamina D (menos sol, menos ingesta y peor síntesis en la piel).
+- **Fármacos:** muchos alteran el apetito, el gusto o la absorción (diuréticos, antiácidos, AINE, metotrexato, fenitoína, entre otros).
+
+### Pesquisa: buscar la desnutrición antes de que se vea
+
+La guía ESPEN de 2022 recomienda **tamizar a todas las personas mayores de forma rutinaria** para detectar el riesgo de desnutrición a tiempo (Volkert y colaboradores, 2022).
+
+| Herramienta | Qué es | Puntajes |
+|---|---|---|
+| **MNA** | 18 preguntas: antropometría, valoración global, alimentación y autopercepción | Más de 23,5: bien nutrido · 17–23,5: riesgo · menos de 17: desnutrición |
+| **MNA-SF** | 6 preguntas, con IMC o con circunferencia de pantorrilla | 12 o más: bien nutrido · 8–11: riesgo · 7 o menos: desnutrición |
+| **Evaluación Global Subjetiva** | Historia clínica y examen físico; considera la capacidad funcional | Detecta mejor la desnutrición ya establecida |
+
+El MNA-SF, en sus dos versiones, se validó en **5.722 personas mayores de cinco ciudades de Latinoamérica** (incluida Santiago), con buena precisión (0,88). El corte de **31 cm de circunferencia de pantorrilla** mostró buena sensibilidad y especificidad para reemplazar al IMC (Lera y colaboradores, 2016).
+
+Frecuencia sugerida en clase: semanal en hospitalizados, mensual en institucionalizados y al menos anual en la comunidad.
+
+### Medir el cuerpo cuando cambia con la edad
+
+- **Pérdida de peso involuntaria:** importa más que el peso. Una pérdida de 5–10 % ya altera la función de muchos órganos, y sobre 10 % se considera desnutrición.
+- **Talla por altura de rodilla (Chumlea):** la altura de rodilla casi no cambia con la edad, y sirve en personas postradas. Hombre: 2,02 × altura de rodilla − 0,04 × edad + 64,19. Mujer: 1,83 × altura de rodilla − 0,24 × edad + 84,88.
+- **IMC:** en personas mayores se relaciona mal con la grasa y el músculo; por eso se miden compartimentos.
+- **Circunferencia de pantorrilla:** refleja la reserva muscular; el corte es **31 cm**.
+- **Circunferencia de brazo:** bajo 23,5 cm sugiere un IMC bajo 20.
+- **Composición corporal:** la DXA es la técnica de elección para la osteoporosis y también estima compartimentos; la bioimpedancia es otra opción.
+
+### Pruebas funcionales
+
+- **Dinamometría:** fuerza de agarre, barata y no invasiva. El dinamómetro Jamar es el más usado. La mano dominante tiene alrededor de 10 % más de fuerza.
+- **SPPB:** marcha de 3 metros, equilibrio y 5 sentadillas desde una silla; de 0 a 12 puntos. Un puntaje de 8 o menos indica bajo rendimiento físico (EWGSOP2).
+- **Timed Up and Go (TUG):** levantarse, caminar 3 metros, volver y sentarse. En clase: 10 segundos o menos es normal, 11–20 es riesgo leve de caídas y más de 20 es riesgo alto.
+
+### Sarcopenia y fragilidad
+
+La **fragilidad** combina pérdida de peso, cansancio, baja actividad física, lentitud y debilidad; se asocia a eventos adversos, pero se puede prevenir y tratar. Se ha descrito que la fatiga aparece primero y la baja de peso al final.
+
+La **sarcopenia** es una enfermedad del músculo. El consenso europeo de 2019 (EWGSOP2) cambió el orden respecto de 2010: **ahora la clave es la fuerza baja** (Cruz-Jentoft y colaboradores, 2019).
+
+| Paso | Qué se mide | Corte EWGSOP2 |
+|---|---|---|
+| **1. Sarcopenia probable** | Fuerza baja | Agarre menos de 27 kg (hombres) o 16 kg (mujeres), o 5 sentadillas en más de 15 s |
+| **2. Confirmación** | Masa muscular baja (DXA, bioimpedancia) | Según el método |
+| **3. Gravedad** | Rendimiento físico bajo | Marcha de 0,8 m/s o menos, SPPB de 8 o menos, TUG de 20 s o más |
+
+Para buscar casos, el consenso sugiere el cuestionario **SARC-F**. En Chile se usan cortes de agarre del estudio SABE de **menos de 27 kg en hombres y 15 kg en mujeres**.
+
+En la cohorte chilena Alexandros (2.311 personas de 60 años o más), la **sarcopenia** se encontró en el **20,2 %** y la pre-sarcopenia en el 20,4 %. Ambas se asociaron a mayor mortalidad, con una relación dosis-respuesta (Lera y colaboradores, 2021).
+
+La **obesidad sarcopénica** junta exceso de grasa y poca masa y función muscular, y tiene más riesgo que cada condición por separado. El IMC alto la esconde. El objetivo es **perder grasa, no peso**, con pérdida gradual, controlando la fuerza, y siempre con ejercicio.
+
+### Disfagia
+
+Es más frecuente en personas con enfermedades neurológicas o institucionalizadas, y puede llevar a desnutrición, deshidratación y neumonía por aspiración. El cuestionario **EAT-10** se validó en personas mayores chilenas: con un **corte de 7 puntos** tuvo 75 % de sensibilidad y 86 % de especificidad (Fernández-Rosati y colaboradores, 2018). Si sale positivo, se deriva a fonoaudiología.
+
+### Cuánto necesita comer una persona mayor
+
+Así lo mostró la clase, a partir de la guía ESPEN 2022 (Volkert y colaboradores, 2022):
+
+| Nutriente | Recomendación | Situación |
+|---|---|---|
+| **Energía** | 30 kcal/kg/día | Valor orientador; ajustar a estado nutricional, actividad y enfermedad |
+| **Proteína** | 1,0–1,2 g/kg/día | Persona mayor sana |
+| **Proteína** | 1,2–1,5 g/kg/día | Enfermedad aguda o crónica, desnutrición |
+| **Proteína por comida** | 25–35 g (2,5–3 g de leucina) | Repartida en 3 comidas |
+| **Líquidos** | 1,6 L mujeres · 2,0 L hombres | Salvo restricción por enfermedad renal o cardíaca |
+| **Fibra** | 30 g/día | Tránsito intestinal |
+
+**Resistencia anabólica:** el músculo envejecido necesita más estímulo para fabricar proteína. Un adulto joven responde con unos 20 g de proteína de buena calidad (1,5–2 g de leucina); una persona mayor necesita 25–35 g por comida (2,5–3 g de leucina). La inflamación crónica y el sedentarismo empeoran esta resistencia, y **el ejercicio la mejora**: la nutrición sola no alcanza.
+
+Micronutrientes críticos: **vitamina D**, B12, ácido fólico, calcio, hierro y zinc. La clase mencionó suplementar calcio (1.200 mg/día) y vitamina D para reducir la pérdida ósea y las fracturas.
+
+### Patrones alimentarios
+
+Las dietas **mediterránea**, **DASH** y **MIND** (que combina ambas) se asocian a mejor salud cardiovascular y cognitiva. Se elige con la persona y su contexto.
+
+### Lo que me llevo
+
+Me quedo con que en la persona mayor la nutrición y el ejercicio son la misma intervención. Medir la fuerza de agarre y la pantorrilla toma dos minutos, y puede detectar a tiempo lo que el peso esconde.
+
+### Límites
+
+- Los cortes del MNA, del TUG, la tabla de requerimientos y los datos de envejecimiento en Chile vienen de la clase; algunos no los pude revisar en el original.
+- La tabla de proteína no aplica igual en enfermedad renal: se ajusta con el equipo según la etapa.
+
+[[repaso:clase5-mayor]]`,
+    references: [
+      {
+        author: 'Volkert D, Beck AM, Cederholm T, et al.',
+        year: '2022',
+        journal: 'Clinical Nutrition, 41(4):958-989',
+        doi: '10.1016/j.clnu.2022.01.024',
+        title: 'ESPEN practical guideline: Clinical nutrition and hydration in geriatrics'
+      },
+      {
+        author: 'Cruz-Jentoft AJ, Bahat G, Bauer J, et al.',
+        year: '2019',
+        journal: 'Age and Ageing, 48(1):16-31',
+        doi: '10.1093/ageing/afy169',
+        title: 'Sarcopenia: revised European consensus on definition and diagnosis'
+      },
+      {
+        author: 'Lera L, Sánchez H, Ángel B, Albala C.',
+        year: '2016',
+        journal: 'Journal of Nutrition, Health & Aging, 20(8):797-805',
+        doi: '10.1007/s12603-016-0696-z',
+        title: 'Mini Nutritional Assessment Short-Form: validation in five Latin American cities. SABE Study'
+      },
+      {
+        author: 'Lera L, Angel B, Marquez C, et al.',
+        year: '2021',
+        journal: 'Clinical Interventions in Aging, 16:611-619',
+        doi: '10.2147/CIA.S289769',
+        title: 'Besides sarcopenia, pre-sarcopenia also predicts all-cause mortality in older Chileans'
+      },
+      {
+        author: 'Fernández-Rosati J, Lera L, Fuentes-López E, Albala C.',
+        year: '2018',
+        journal: 'Revista Médica de Chile, 146(9):1008-1015',
+        doi: '10.4067/s0034-98872018000901008',
+        title: 'Validación del EAT-10 para detectar disfagia en adultos mayores'
+      }
+    ]
   }
 ];

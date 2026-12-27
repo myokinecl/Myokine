@@ -89,6 +89,11 @@ const ESTUDIO: { titulo: string; bajada: string; slugs: string[] }[] = [
     slugs: ["nutricion-ejercicio-ninos-adolescentes", "ejercicio-ninos-adolescentes-diabetes", "obesidad-cirugia-bariatrica-ejercicio"],
   },
   {
+    titulo: "Clase 5 · Manejo nutricional en la persona mayor",
+    bajada: "Pesquisa de desnutrición, antropometría, sarcopenia, disfagia y requerimientos.",
+    slugs: ["nutricion-persona-mayor"],
+  },
+  {
     titulo: "Clase 7 · Riesgo cardiovascular y ejercicio",
     bajada: "Calculadoras de riesgo, algoritmo ACSM, evaluación preparticipativa y ECG del deportista.",
     slugs: ["chequeo-cardiovascular-antes-de-entrenar", "evaluacion-preparticipativa-ecg-deportista"],

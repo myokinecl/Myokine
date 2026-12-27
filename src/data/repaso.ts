@@ -331,4 +331,94 @@ export const REPASOS: Record<string, RepasoTema> = {
       },
     ],
   },
+
+  "clase5-mayor": {
+    titulo: "Repaso: nutrición en la persona mayor",
+    preguntas: [
+      {
+        pregunta: "Puntaje del MNA-SF que indica riesgo de desnutrición:",
+        opciones: ["12–14", "8–11", "0–7", "17–23,5"],
+        correcta: 1,
+        explicacion: "MNA-SF: 12 o más bien nutrido; 8–11 riesgo; 7 o menos desnutrición. En el MNA completo, el riesgo es 17–23,5.",
+      },
+      {
+        pregunta: "Punto de corte de circunferencia de pantorrilla validado en Latinoamérica (SABE):",
+        opciones: ["25 cm", "28 cm", "31 cm", "35 cm"],
+        correcta: 2,
+        explicacion: "Lera 2016 validó 31 cm como reemplazo del IMC en el MNA-SF, en 5.722 personas mayores de cinco ciudades.",
+      },
+      {
+        pregunta: "¿Por qué se usa la altura de rodilla para estimar la talla?",
+        opciones: ["Porque es más rápida", "Porque casi no cambia con la edad y sirve en personas postradas", "Porque mide grasa", "Porque reemplaza al peso"],
+        correcta: 1,
+        explicacion: "Se usa con las ecuaciones de Chumlea, distintas para hombres y mujeres.",
+      },
+      {
+        pregunta: "Una pérdida de peso involuntaria mayor a 10 % se considera:",
+        opciones: ["Normal en la vejez", "Desnutrición", "Obesidad sarcopénica", "Deshidratación"],
+        correcta: 1,
+        explicacion: "Entre 5 y 10 % ya hay alteraciones funcionales de muchos órganos.",
+      },
+      {
+        pregunta: "Según EWGSOP2 (2019), ¿qué criterio identifica la sarcopenia probable?",
+        opciones: ["Masa muscular baja", "Fuerza muscular baja", "Rendimiento físico bajo", "IMC bajo"],
+        correcta: 1,
+        explicacion: "La masa baja la confirma y el rendimiento bajo indica sarcopenia grave. En el consenso de 2010, la masa muscular era el criterio obligatorio.",
+      },
+      {
+        pregunta: "Cortes de fuerza de agarre del EWGSOP2:",
+        opciones: ["<20 kg hombres y <10 kg mujeres", "<27 kg hombres y <16 kg mujeres", "<32 kg hombres y <20 kg mujeres", "<40 kg hombres y <25 kg mujeres"],
+        correcta: 1,
+        explicacion: "En Chile, el estudio SABE usa <27 kg en hombres y <15 kg en mujeres.",
+      },
+      {
+        pregunta: "¿Qué prueba indica sarcopenia grave con un resultado de 20 segundos o más (EWGSOP2)?",
+        opciones: ["Dinamometría", "Timed Up and Go", "SARC-F", "MNA"],
+        correcta: 1,
+        explicacion: "Otros cortes de rendimiento bajo: marcha de 0,8 m/s o menos y SPPB de 8 o menos.",
+      },
+      {
+        pregunta: "Prevalencia de sarcopenia en la cohorte chilena Alexandros (Lera 2021):",
+        opciones: ["Alrededor de 5 %", "Alrededor de 20 %", "Alrededor de 45 %", "Alrededor de 70 %"],
+        correcta: 1,
+        explicacion: "Sarcopenia 20,2 % y pre-sarcopenia 20,4 %; ambas se asociaron a mayor mortalidad.",
+      },
+      {
+        pregunta: "Punto de corte del EAT-10 validado en Chile para sospechar disfagia:",
+        opciones: ["3 o más", "7 o más", "12 o más", "20 o más"],
+        correcta: 1,
+        explicacion: "Con 7 puntos tuvo 75 % de sensibilidad y 86 % de especificidad frente a la prueba de volumen-viscosidad.",
+      },
+      {
+        pregunta: "Proteína por comida para estimular la síntesis muscular en una persona mayor:",
+        opciones: ["10–15 g", "25–35 g (2,5–3 g de leucina)", "50–60 g", "No importa cómo se reparta"],
+        correcta: 1,
+        explicacion: "Por la resistencia anabólica: un adulto joven responde con unos 20 g (1,5–2 g de leucina).",
+      },
+      {
+        pregunta: "Requerimiento de proteína de una persona mayor con enfermedad aguda o crónica (tabla de clase, ESPEN 2022):",
+        opciones: ["0,8 g/kg/día", "1,0–1,2 g/kg/día", "1,2–1,5 g/kg/día", "2,0–2,5 g/kg/día"],
+        correcta: 2,
+        explicacion: "Persona mayor sana: 1,0–1,2 g/kg/día. En enfermedad renal se ajusta según la etapa.",
+      },
+      {
+        pregunta: "Energía orientadora para una persona mayor (ESPEN 2022):",
+        opciones: ["20 kcal/kg/día", "30 kcal/kg/día", "40 kcal/kg/día", "50 kcal/kg/día"],
+        correcta: 1,
+        explicacion: "Se ajusta al estado nutricional, la actividad y la enfermedad.",
+      },
+      {
+        pregunta: "En la obesidad sarcopénica, el objetivo es:",
+        opciones: ["Bajar de peso lo más rápido posible", "Perder grasa, no peso total, con ejercicio y controlando la fuerza", "Subir de peso", "Solo suplementar proteína"],
+        correcta: 1,
+        explicacion: "Pérdida gradual con restricción moderada; la nutrición sola es insuficiente.",
+      },
+      {
+        pregunta: "La gastritis atrófica disminuye sobre todo la absorción de:",
+        opciones: ["Vitamina C", "Vitamina B12", "Vitamina K", "Sodio"],
+        correcta: 1,
+        explicacion: "También del ácido fólico, el hierro, el calcio y la vitamina D.",
+      },
+    ],
+  },
 };
