@@ -41,6 +41,7 @@ import img40 from '../assets/images/infografias/40-hipopresivos.jpg';
 import img41 from '../assets/images/infografias/41-embarazo-y-ejercicio.jpg';
 import img42 from '../assets/images/infografias/42-fibromialgia.jpg';
 import img43 from '../assets/images/infografias/43-migrana.jpg';
+import img44 from '../assets/images/infografias/44-corazon-y-ejercicio.jpg';
 
 export interface Infografia {
   id: string;
@@ -491,5 +492,15 @@ export const INFOGRAFIAS: Infografia[] = [
     image: img43,
     description: "El ejercicio regular, de fuerza o aeróbico, puede reducir los días con migraña. Y las señales para consultar pronto.",
     downloadName: 'MyoKine-migrana.jpg',
+  },
+  {
+    id: 'inf-44',
+    relatedCategories: ['fisiologia-clinica'],
+    slug: "corazon-y-ejercicio",
+    title: "¿Necesitas un chequeo antes de entrenar?",
+    topic: "Corazón y ejercicio",
+    image: img44,
+    description: "El ejercicio es seguro para la mayoría. Tres preguntas y las señales para ver a un médico antes de empezar o subir la intensidad.",
+    downloadName: 'MyoKine-corazon-y-ejercicio.jpg',
   },
 ];

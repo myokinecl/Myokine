@@ -2939,5 +2939,92 @@ Me quedo con que en migraña el ejercicio no es algo que hay que evitar, sino un
         title: 'Red and orange flags for secondary headaches in clinical practice: SNNOOP10 list'
       }
     ]
+  },
+  {
+    id: '91',
+    slug: 'chequeo-cardiovascular-antes-de-entrenar',
+    title: 'Ejercicio y corazón: cuándo hacerte un chequeo antes de entrenar',
+    subtitle: 'El ejercicio es seguro para la mayoría, pero hay casos de muerte súbita durante el esfuerzo. Qué dicen los estudios y cómo saber si conviene ver a un cardiólogo o médico del deporte antes de empezar.',
+    categoryType: 'tematica',
+    categoryValue: 'fisiologia-clinica',
+    categoryLabel: 'Fisiología clínica del ejercicio',
+    audience: 'ambos',
+    date: '27 de Diciembre, 2026',
+    author: 'Lukas · MyoKine',
+    readingTime: 7,
+    summary: 'El riesgo de un evento cardíaco durante el ejercicio es muy bajo, y menor en quienes entrenan seguido. Tres preguntas ayudan a decidir quién necesita un chequeo médico antes: si ya haces ejercicio, si tienes una enfermedad del corazón, metabólica o renal, y si tienes síntomas.',
+    pullQuote: 'El ejercicio protege el corazón. El chequeo sirve para que lo haga sin sorpresas en quienes tienen más riesgo.',
+    paraHoy: {
+      decir: 'El ejercicio es seguro para la mayoría. Antes de subir la intensidad, revisemos tres cosas: cuánto te mueves hoy, si tienes alguna enfermedad y si has sentido algún síntoma.',
+      hacer: 'Preguntar por actividad actual, enfermedad cardiovascular, metabólica o renal conocida y síntomas al esfuerzo antes de prescribir ejercicio intenso, y derivar cuando corresponda.',
+      evitar: 'Pedir exámenes a todos por rutina, o al revés, pasar por alto un dolor en el pecho o un desmayo durante el ejercicio.',
+    },
+    content: `Cada cierto tiempo aparece la noticia de alguien que murió corriendo una maratón o jugando una pichanga. Es comprensible que asuste. Pero si esa noticia hace que alguien deje de moverse, el daño es mayor: la inactividad es mucho más peligrosa para el corazón que el ejercicio.
+
+La pregunta útil no es "¿el ejercicio es peligroso?", sino **"¿quién necesita un chequeo antes de empezar o de subir la intensidad?"**
+
+### El riesgo existe, pero es muy bajo
+
+En un estudio que siguió por 12 años a **21.481 hombres** sin enfermedad cardiovascular conocida, el riesgo de muerte súbita aumentó durante y justo después del ejercicio intenso. Pero el riesgo absoluto fue muy bajo: **una muerte súbita por cada 1,51 millones de sesiones** de ejercicio intenso. Y en quienes entrenaban de forma habitual, ese aumento durante el esfuerzo fue menor (Albert y colaboradores, 2000).
+
+[[figura:corazon-ejercicio-riesgo]]
+
+En carreras largas pasa algo parecido. Entre **10,9 millones de corredores** de maratón y media maratón en Estados Unidos, hubo un paro cardíaco en **0,54 de cada 100.000**. Fue más frecuente en hombres y en la maratón completa, y la mayoría tenía una enfermedad del corazón de base, sobre todo miocardiopatía hipertrófica o enfermedad de las arterias coronarias. Que alguien cercano empezara la reanimación (RCP) fue de lo que más ayudó a sobrevivir (Kim y colaboradores, 2012).
+
+### Tres preguntas para decidir
+
+En 2015, el Colegio Americano de Medicina del Deporte (ACSM) cambió su forma de decidir quién necesita un chequeo médico antes de hacer ejercicio. Antes se contaban factores de riesgo, y eso llevaba a enviar al médico a demasiadas personas, lo que terminaba siendo una barrera para moverse. Ahora se basa en tres preguntas (Riebe y colaboradores, 2015):
+
+1. **¿Haces ejercicio hoy de forma regular?**
+2. **¿Tienes una enfermedad del corazón, metabólica (como diabetes) o de los riñones?**
+3. **¿Tienes síntomas que podrían venir del corazón?**
+
+Y se considera **la intensidad que quieres hacer**: caminar no es lo mismo que una carrera o un entrenamiento intenso.
+
+### Cuándo conviene ver a un cardiólogo o médico del deporte
+
+- **Tienes una enfermedad del corazón, diabetes o una enfermedad de los riñones y no haces ejercicio:** consulta antes de empezar.
+- **Ya entrenas con una de esas enfermedades y quieres pasar a ejercicio intenso:** consulta antes de subir la intensidad.
+- **Sientes alguna señal al hacer esfuerzo o en reposo:** detente y consulta antes de seguir. Por ejemplo, dolor o presión en el pecho, falta de aire que no calza con el esfuerzo, mareo o desmayo, o palpitaciones.
+- **Un familiar cercano murió de forma súbita siendo joven,** o te dijeron que tienes un soplo o una enfermedad del corazón hereditaria: vale la pena conversarlo con un médico antes de entrenar o competir.
+
+Si **no haces ejercicio, no tienes esas enfermedades ni síntomas,** puedes empezar con ejercicio suave a moderado y subir de a poco, sin un chequeo previo.
+
+Y si quieres algo para mandarle a la persona, está la infografía [¿Necesitas un chequeo antes de entrenar?](#/infografias/corazon-y-ejercicio).
+
+**Si eres clínico:** antes de indicar ejercicio intenso, haz estas preguntas y deja registro. Derivar a todos frena a quienes más necesitan moverse; no preguntar deja pasar a quienes necesitan una evaluación.
+
+### Lo que me llevo
+
+Me quedo con que el chequeo no es para dar permiso a moverse, sino para que quienes tienen más riesgo lo hagan con seguridad. Para la gran mayoría, el riesgo real es quedarse quieto.
+
+### Límites
+
+- El estudio de Albert incluyó solo hombres médicos de Estados Unidos, y el de Kim solo carreras de larga distancia.
+- El algoritmo del ACSM es para adultos que quieren empezar o progresar en ejercicio. La evaluación de deportistas jóvenes que compiten tiene sus propias recomendaciones, que pueden incluir un electrocardiograma.
+- Esto no reemplaza la evaluación de un médico cuando hay síntomas. **Si tienes dolor en el pecho que no pasa, mucha falta de aire o te desmayas, llama al 131 de inmediato.**`,
+    references: [
+      {
+        author: 'Riebe D, Franklin BA, Thompson PD, et al.',
+        year: '2015',
+        journal: 'Medicine & Science in Sports & Exercise, 47(11):2473-2479',
+        doi: '10.1249/MSS.0000000000000664',
+        title: "Updating ACSM's recommendations for exercise preparticipation health screening"
+      },
+      {
+        author: 'Albert CM, Mittleman MA, Chae CU, et al.',
+        year: '2000',
+        journal: 'New England Journal of Medicine, 343(19):1355-1361',
+        doi: '10.1056/NEJM200011093431902',
+        title: 'Triggering of sudden death from cardiac causes by vigorous exertion'
+      },
+      {
+        author: 'Kim JH, Malhotra R, Chiampas G, et al.',
+        year: '2012',
+        journal: 'New England Journal of Medicine, 366(2):130-140',
+        doi: '10.1056/NEJMoa1106468',
+        title: 'Cardiac arrest during long-distance running races'
+      }
+    ]
   }
 ];

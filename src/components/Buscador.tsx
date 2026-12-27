@@ -18,6 +18,13 @@ const SINONIMOS: Record<string, string[]> = {
   espalda: ["lumbar", "columna", "lumbago"],
   fibromialgia: ["fibromialgia", "nociplastico", "generalizado"],
   fibro: ["fibromialgia"],
+  corazon: ["corazon", "cardiaco", "cardiovascular", "chequeo"],
+  cardiaco: ["corazon", "cardiovascular"],
+  cardiovascular: ["corazon", "chequeo"],
+  chequeo: ["chequeo", "corazon", "cardiologo"],
+  cardiologo: ["chequeo", "corazon"],
+  infarto: ["corazon", "cardiaco"],
+  muerte: ["subita", "corazon"],
   migrana: ["migrana", "cabeza", "jaqueca", "cefalea"],
   jaqueca: ["migrana", "cabeza"],
   cefalea: ["cabeza", "migrana"],
@@ -101,7 +108,7 @@ const STOP = new Set(["el", "la", "los", "las", "de", "del", "y", "a", "en", "me
 /** Palabras que aparecen en casi todo: suman poco y no bastan solas para mostrar un resultado. */
 const DEBILES = new Set(["dolor", "dolore"]);
 
-const NO_RECORTAR = new Set(["codo", "tenista", "embarazo", "mayores", "plantar", "fascitis", "talon", "cuello", "cervical", "ciatica", "ciatico", "esguince", "fibromialgia", "fibro", "migrana", "jaqueca", "cefalea"]);
+const NO_RECORTAR = new Set(["codo", "tenista", "embarazo", "mayores", "plantar", "fascitis", "talon", "cuello", "cervical", "ciatica", "ciatico", "esguince", "fibromialgia", "fibro", "migrana", "jaqueca", "cefalea", "corazon", "chequeo", "cardiaco", "cardiovascular", "cardiologo", "infarto"]);
 
 /** Raíz simple: "moverme" encuentra "moverte", "explico" encuentra "explicar". */
 const raiz = (w: string) => (w.length > 5 ? w.slice(0, w.length - 2) : w);

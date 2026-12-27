@@ -1,0 +1,28 @@
+{
+  "etiqueta": "Para pacientes · Corazón",
+  "titulo": "¿Necesitas un chequeo antes de entrenar?",
+  "bajada": "El ejercicio es seguro para la mayoría. Pero hay situaciones en que conviene ver a un médico antes de empezar o de subir la intensidad.",
+  "datos": {
+    "titulo": "Lo que muestran los estudios",
+    "items": [
+      {"cifra": "1,5 mill.", "unidad": "de sesiones", "texto": "Hubo una muerte súbita por cada 1,5 millones de sesiones de ejercicio intenso. El riesgo fue menor en quienes entrenaban seguido.", "fuente": "Albert y colaboradores, 2000"},
+      {"cifra": "0,54", "unidad": "por 100.000", "texto": "corredores de maratón o media maratón tuvieron un paro cardíaco. La mayoría tenía una enfermedad del corazón.", "fuente": "Kim y colaboradores, 2012"}
+    ]
+  },
+  "caja": {
+    "titulo": "3 preguntas antes de empezar",
+    "pasos": [
+      "¿Haces ejercicio hoy, al menos 3 veces por semana?",
+      "¿Tienes una enfermedad del corazón, diabetes o una enfermedad de los riñones?",
+      "¿Sientes alguna de las señales de la derecha?"
+    ],
+    "nota": "Si tienes una de esas enfermedades o alguna señal, consulta antes de empezar o de pasar a ejercicio intenso."
+  },
+  "columnas": [
+    {"titulo": "Chequeo antes si", "icono": "si", "items": ["Tienes una enfermedad del corazón, diabetes o de los riñones y no entrenas", "Quieres pasar a ejercicio intenso con una de ellas", "Un familiar murió de forma súbita y joven"]},
+    {"titulo": "Detente y consulta si", "icono": "no", "items": ["Dolor o presión en el pecho", "Falta de aire que no calza con el esfuerzo", "Mareo, desmayo o palpitaciones"]}
+  ],
+  "recuerda": "Si tienes dolor en el pecho que no pasa, mucha falta de aire o te desmayas, llama al 131 de inmediato.",
+  "fuentes": "Riebe D et al. Med Sci Sports Exerc 2015 · Albert CM et al. N Engl J Med 2000 · Kim JH et al. N Engl J Med 2012",
+  "pie": "Material educativo. No reemplaza la evaluación médica."
+}

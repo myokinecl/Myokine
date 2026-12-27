@@ -1092,6 +1092,18 @@ const LISTA: Figura[] = [
       { valor: "3 x 40", texto: "minutos a la semana: tantas crisis menos como con un fármaco preventivo" },
     ],
   },
+  {
+    id: "corazon-ejercicio-riesgo",
+    tipo: "cifras",
+    titulo: "Ejercicio y corazón: el riesgo en números",
+    bajada: "Eventos cardíacos durante el ejercicio en dos estudios grandes.",
+    fuente: "Albert 2000 · Kim 2012 · Riebe 2015",
+    items: [
+      { valor: "1,5 mill.", texto: "sesiones de ejercicio intenso por cada muerte súbita" },
+      { valor: "0,54", texto: "paros cardíacos por cada 100.000 corredores de maratón o media maratón" },
+      { valor: "3", texto: "preguntas para decidir si necesitas un chequeo antes de entrenar" },
+    ],
+  },
 ];
 
 export const FIGURAS: Record<string, Figura> = Object.fromEntries(LISTA.map((f) => [f.id, f]));
