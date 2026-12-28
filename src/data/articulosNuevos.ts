@@ -3660,5 +3660,110 @@ Me quedo con que en la persona mayor la nutrición y el ejercicio son la misma i
         title: 'Validación del EAT-10 para detectar disfagia en adultos mayores'
       }
     ]
+  },
+  {
+    id: '97',
+    slug: 'cuando-preocuparte-senales-de-alarma',
+    title: 'Cuándo preocuparte por un dolor: señales de alarma por zona',
+    subtitle: 'La mayoría de los dolores no son graves. Estas son las pocas señales que indican que conviene consultar pronto o ir a urgencias, en la espalda, el cuello, la cabeza, el hombro y el tobillo.',
+    categoryType: 'paciente',
+    categoryValue: 'evidencia-dolor',
+    categoryLabel: '¿Qué dice la evidencia sobre mi dolor?',
+    audience: 'ambos',
+    date: '28 de Diciembre, 2026',
+    author: 'Lukas · MyoKine',
+    readingTime: 6,
+    summary: 'La mayoría de los dolores mejoran solos. Pero hay señales que indican consultar pronto o ir a urgencias: cambios al orinar, dolor de cabeza repentino, síntomas neurológicos, fiebre o baja de peso sin explicación.',
+    pullQuote: 'Conocer las señales de alarma no es para asustarse, sino para quedarse tranquilo con fundamento.',
+    paraHoy: {
+      decir: 'La mayoría de los dolores no son graves. Te voy a preguntar por algunas señales para confirmar que el tuyo es de los que mejoran.',
+      hacer: 'Preguntar en la primera consulta por cambios al orinar o en las deposiciones, fiebre, baja de peso, antecedente de cáncer, síntomas neurológicos y dolor nocturno que no cambia, y dejar registro.',
+      evitar: 'Pedir una imagen a todos por miedo, o no preguntar por estas señales porque "seguro no es nada".',
+    },
+    content: `La mayoría de los dolores de espalda, cuello, hombro o rodilla **no son graves** y mejoran con el tiempo, información y movimiento. Pero hay pocas situaciones en que conviene consultar pronto, y algunas en que hay que ir a urgencias. Saber cuáles son tranquiliza: si no tienes ninguna de estas señales, lo más probable es que tu dolor no sea peligroso.
+
+Una aclaración honesta: estas señales **no son un diagnóstico**. Son pistas para consultar. La evidencia sobre qué tan bien predice cada una es limitada, por eso se usan junto con la historia y el examen de un profesional (Finucane y colaboradores, 2020).
+
+### Ve a urgencias o llama al 131 si…
+
+- **Te cuesta orinar, no controlas la orina o las deposiciones, o sientes adormecida la zona entre las piernas** (la que tocaría un asiento de bicicleta), sobre todo si además duele la espalda o ambas piernas. Puede ser una compresión de los nervios al final de la columna, que necesita atención el mismo día.
+- **Tienes un dolor de cabeza repentino y muy intenso**, el peor de tu vida, que llega a su máximo en segundos o minutos.
+- **Junto al dolor de cuello o cabeza aparece** mareo intenso, visión doble, dificultad para hablar o tragar, o adormecimiento o debilidad de un lado del cuerpo.
+- **Después de un golpe fuerte o una caída** hay deformidad, no puedes mover la zona o no puedes apoyar el peso.
+- **Tienes dolor en el pecho, falta de aire o te desmayas**, sobre todo durante un esfuerzo.
+
+### Consulta pronto (en días, no semanas) si…
+
+- **Tienes fiebre** junto al dolor, o una articulación está roja, caliente e hinchada.
+- **Bajaste de peso sin querer** o tienes antecedentes de cáncer, y el dolor es nuevo.
+- **El dolor no cambia con nada**: no mejora con el reposo ni con cambios de posición, y te despierta todas las noches.
+- **Pierdes fuerza** en un brazo o una pierna, o el adormecimiento se extiende.
+- **Usas corticoides por mucho tiempo, tienes osteoporosis** o el sistema inmune debilitado, y apareció un dolor fuerte en la espalda.
+
+### Por zona
+
+**Espalda baja.** El marco internacional de señales de alarma de la columna agrupa cuatro situaciones graves y poco frecuentes: compresión de los nervios al final de la columna (cambios al orinar o en las deposiciones, adormecimiento entre las piernas, dolor o debilidad en ambas piernas), cáncer (antecedente de cáncer, baja de peso, dolor nocturno), fractura (osteoporosis, golpe fuerte, dolor muy intenso o que empeora) e infección (fiebre, sistema inmune debilitado, uso de corticoides) (Finucane y colaboradores, 2020).
+
+**Cuello.** Los problemas de las arterias del cuello son raros, pero pueden empezar como dolor de cuello o de cabeza. Lo que los distingue es que el dolor es distinto a lo habitual y viene con síntomas neurológicos, como mareo, visión doble o dificultad para hablar (Rushton y colaboradores, 2023).
+
+**Cabeza.** La lista SNNOOP10 resume las señales de que un dolor de cabeza podría tener otra causa: fiebre u otros síntomas generales, antecedente de cáncer, síntomas neurológicos, inicio repentino, inicio después de los 65 años, un dolor nuevo o que cambió de patrón, que cambia con la posición o aparece al toser o hacer fuerza, que va empeorando, en el embarazo o después de un golpe (Do y colaboradores, 2019). Si tu dolor de cabeza es el de siempre, sin estas señales, lo más probable es que sea una migraña o una cefalea tensional.
+
+**Hombro.** En la mayoría de los casos el dolor viene de los tejidos que rodean la articulación y no es grave. Conviene mirar con más cuidado si hay fiebre, baja de peso, antecedentes de cáncer, un golpe con posible fractura o luxación, pérdida importante de fuerza, o si el dolor podría venir del cuello o del corazón (Haas y colaboradores, 2026).
+
+**Tobillo y pie, después de una torcedura.** Las reglas de Ottawa ayudan a decidir quién necesita una radiografía: si puedes apoyar el pie y dar unos pasos, y no duele al presionar ciertos puntos del hueso, una fractura es muy poco probable. Usarlas permite evitar entre 30 % y 40 % de las radiografías innecesarias (Bachmann y colaboradores, 2003).
+
+**Corazón y ejercicio.** Si quieres saber cuándo hacerte un chequeo antes de entrenar, lo explico en [Ejercicio y corazón](#/articulo/chequeo-cardiovascular-antes-de-entrenar).
+
+### Si no tienes ninguna de estas señales
+
+Lo más probable es que tu dolor sea de los que mejoran. No necesitas una resonancia para empezar, y moverte dentro de lo que toleras suele ayudar más que el reposo. Si quieres entender por qué puede doler sin que haya daño, empieza por [Explicar el dolor (1)](#/articulo/explicar-el-dolor-1-el-dolor-protege).
+
+**Si eres clínico:** pregunta por estas señales en la primera consulta y vuelve a preguntar si el cuadro cambia. Deja registro de que las preguntaste, y explícale al paciente por qué lo haces, para que no lo viva como una amenaza.
+
+### Lo que me llevo
+
+Me quedo con que conocer las señales de alarma no es para asustarse, sino para quedarse tranquilo con fundamento. Saber cuándo sí hay que consultar es lo que permite, el resto del tiempo, moverse con confianza.
+
+### Límites
+
+- La mayoría de las señales de alarma tiene poca evidencia sobre qué tan bien predice una enfermedad grave por sí sola; se interpretan en conjunto.
+- Esta guía no reemplaza la evaluación de un profesional. **Ante una emergencia, llama al 131.**`,
+    references: [
+      {
+        author: 'Finucane LM, Downie A, Mercer C, et al.',
+        year: '2020',
+        journal: 'Journal of Orthopaedic & Sports Physical Therapy, 50(7):350-372',
+        doi: '10.2519/jospt.2020.9971',
+        title: 'International framework for red flags for potential serious spinal pathologies'
+      },
+      {
+        author: 'Rushton A, Carlesso LC, Flynn T, et al.',
+        year: '2023',
+        journal: 'Journal of Orthopaedic & Sports Physical Therapy, 53(1):7-22',
+        doi: '10.2519/jospt.2022.11147',
+        title: 'International framework for examination of the cervical region for potential of vascular pathologies of the neck prior to musculoskeletal intervention'
+      },
+      {
+        author: 'Do TP, Remmers A, Schytz HW, et al.',
+        year: '2019',
+        journal: 'Neurology, 92(3):134-144',
+        doi: '10.1212/WNL.0000000000006697',
+        title: 'Red and orange flags for secondary headaches in clinical practice: SNNOOP10 list'
+      },
+      {
+        author: 'Bachmann LM, Kolb E, Koller MT, et al.',
+        year: '2003',
+        journal: 'BMJ, 326(7386):417',
+        doi: '10.1136/bmj.326.7386.417',
+        title: 'Accuracy of Ottawa ankle rules to exclude fractures of the ankle and mid-foot: systematic review'
+      },
+      {
+        author: 'Haas R, Ibounig T, Buchbinder R.',
+        year: '2026',
+        journal: 'JAMA Internal Medicine, 186(10):1256-1268',
+        doi: '10.1001/jamainternmed.2026.3135',
+        title: 'Management of shoulder pain in primary care: a review'
+      }
+    ]
   }
 ];

@@ -16,3 +16,15 @@ export const TEMAS_JOURNAL: TemaJournal[] = [
   { id: "nutricion-fisiologia", nombre: "Fisiología, nutrición y etapas de la vida", icono: "nutricion", categorias: ["nutricion", "fisiologia-clinica", "etapas-vida"] },
   { id: "para-clinicos", nombre: "Razonamiento clínico", icono: "clinicos", categorias: ["sesgos-cognitivos", "rehabilitacion-razonamiento", "preguntas-kinesiologo"] },
 ];
+
+/** Temas a los que pertenece un recurso según sus categorías. */
+export function temasDe(categorias: string[]): string[] {
+  return TEMAS_JOURNAL.filter((t) => t.categorias.some((c) => categorias.includes(c))).map((t) => t.id);
+}
+
+/** Kit de pacientes que corresponde a cada tema (ver src/data/kits). */
+export const KIT_POR_TEMA: Record<string, string> = {
+  "lumbar-pelvis-cadera": "espalda",
+  hombro: "hombro",
+  "rodilla-tobillo-pie": "rodilla",
+};

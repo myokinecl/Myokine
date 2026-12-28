@@ -16,6 +16,11 @@ const norm = (s: string) =>
 /** Palabras que la gente usa y cómo se llaman en los artículos. */
 const SINONIMOS: Record<string, string[]> = {
   espalda: ["lumbar", "columna", "lumbago"],
+  grave: ["alarma", "preocuparte", "urgencias"],
+  preocupar: ["alarma", "preocuparte", "urgencias"],
+  preocupante: ["alarma", "preocuparte"],
+  urgencia: ["alarma", "urgencias"],
+  alarma: ["alarma", "preocuparte"],
   fibromialgia: ["fibromialgia", "nociplastico", "generalizado"],
   fibro: ["fibromialgia"],
   corazon: ["corazon", "cardiaco", "cardiovascular", "chequeo"],
@@ -138,6 +143,7 @@ const puntaje = (campos: [string, number][], t: { base: string[]; todos: string[
 const tocaLoPrincipal = (textos: string[], t: { todos: string[] }) => t.todos.some((w) => !DEBILES.has(w) && textos.some((x) => x.includes(w)));
 
 export const PREGUNTAS = [
+  "¿Cuándo preocuparme por un dolor?",
   "Mi resonancia dice hernia",
   "¿Puedo entrenar con dolor?",
   "¿Se me puede cortar el tendón de Aquiles?",

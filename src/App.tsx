@@ -1,6 +1,6 @@
 import { Buscador } from "./components/Buscador";
 import { IconoTema } from "./components/IconoTema";
-import { TEMAS_JOURNAL } from "./data/temas";
+import { TEMAS_JOURNAL, temasDe, KIT_POR_TEMA } from "./data/temas";
 import { PARA_HOY } from "./data/paraHoy";
 import { useState, useEffect, useMemo, useRef, lazy, Suspense, FormEvent, MouseEvent } from "react";
 import {
@@ -29,6 +29,7 @@ import { calcularNuevos } from "./lib/nuevos";
 import { STATIC_ARTICLES, CATEGORIES, Article, BORRADORES } from "./data";
 import { INFOGRAFIAS, Infografia } from "./data/infografias";
 import Kits, { buscarKit } from "./components/Kits";
+import Camino, { CaminosPortada, CAMINOS_IDS, type CaminoId } from "./components/Caminos";
 import TresMinutos from "./components/TresMinutos";
 import InstalarApp from "./components/InstalarApp";
 import { InfografiaCompartir, descargarPdfInfografia, linkInfografia } from "./components/InfografiaCompartir";
@@ -41,7 +42,7 @@ const Pizarra = lazy(() => import("./components/Pizarra").then((m) => ({ default
 import { ARTICULOS_OCULTOS, REDIRECCIONES } from "./data/revision";
 import exercisePolypillImg from "./assets/images/exercise_polypill_1781741842587.jpg";
 
-type TabType = "journal" | "infografias" | "sobre-mi" | "biblioteca" | "pizarra" | "borradores" | "kit";
+type TabType = "journal" | "infografias" | "sobre-mi" | "biblioteca" | "pizarra" | "borradores" | "kit" | "camino";
 type AudienceFilter = "todos" | "paciente" | "clinico";
 
 const SPANISH_MONTHS: Record<string, number> = {
@@ -117,6 +118,7 @@ export default function App() {
   const [audienceFilter, setAudienceFilter] = useState<AudienceFilter>("todos");
   const [selectedTopic, setSelectedTopic] = useState<string | null>(null);
   const [kitSlug, setKitSlug] = useState<string | null>(null);
+  const [caminoId, setCaminoId] = useState<CaminoId>("dolor");
   const [kitId, setKitId] = useState<string | null>(null);
   /** null = portada; "todos" = todos los artículos; otro = id de un tema. */
   const [grupo, setGrupo] = useState<string | null>(null);
@@ -206,6 +208,18 @@ export default function App() {
         setKitSlug(sl ? decodeURIComponent(sl) : null);
         window.scrollTo({ top: 0 });
         return;
+      }
+
+      if (clean.startsWith("para/")) {
+        const id = clean.slice("para/".length) as CaminoId;
+        if (CAMINOS_IDS.includes(id)) {
+          setActiveTab("camino");
+          setCaminoId(id);
+          setSelectedArticle(null);
+          setSelectedInfografia(null);
+          window.scrollTo({ top: 0 });
+          return;
+        }
       }
 
       if (clean === "infografias") {
@@ -300,6 +314,7 @@ export default function App() {
       pizarra: "#/pizarra",
       borradores: "#/borradores",
       kit: "#/kit/espalda",
+      camino: "#/para/dolor",
     };
     window.location.hash = hashMap[tab];
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -366,6 +381,8 @@ export default function App() {
           ? `Infografías para pacientes · ${base}`
           : activeTab === "kit"
             ? `${buscarKit(kitId).recursos.find((r) => r.slug === kitSlug)?.titulo ?? buscarKit(kitId).titulo} · ${base}`
+            : activeTab === "camino"
+            ? `${caminoId === "dolor" ? "Tengo dolor" : caminoId === "clinicos" ? "Atiendo pacientes" : "Estoy estudiando"} · ${base}`
             : activeTab === "pizarra"
             ? `Pizarra de consulta · ${base}`
             : activeTab === "sobre-mi"
@@ -382,7 +399,7 @@ export default function App() {
       if (!meta.getAttribute("data-original")) meta.setAttribute("data-original", meta.getAttribute("content") || "");
       meta.setAttribute("content", desc || meta.getAttribute("data-original") || "");
     }
-  }, [selectedArticle, selectedInfografia, activeTab, grupo, kitSlug, kitId]);
+  }, [selectedArticle, selectedInfografia, activeTab, grupo, kitSlug, kitId, caminoId]);
 
   // Links para compartir: rutas sin "#" (Instagram y WhatsApp las respetan) que muestran su propia vista previa.
   const getShareUrl = (hashPath: string) => {
@@ -437,6 +454,11 @@ export default function App() {
 
   // Filtered articles for Journal catalog
   const latestThreeArticles = useMemo(() => articles.slice(0, 3), [articles]);
+  // Lo destacado de la portada: lo último sobre dolor, ejercicio o rehabilitación (no fisiología ni nutrición, que son de consulta).
+  const destacado = useMemo(() => {
+    const consulta = TEMAS_JOURNAL.find((t) => t.id === "nutricion-fisiologia")?.categorias ?? [];
+    return articles.find((a) => !consulta.includes(a.categoryValue)) ?? articles[0];
+  }, [articles]);
   // Lo agregado desde la última visita (se calcula una vez por visita).
   const [nuevos] = useState<Set<string>>(() =>
     calcularNuevos([...SORTED_ARTICLES.map((a) => `a:${a.slug}`), ...INFOGRAFIAS.map((i) => `i:${i.slug}`)])
@@ -487,14 +509,16 @@ export default function App() {
   };
 
   // Infografías filtering
+  // Las infografías se filtran por los mismos 8 temas del journal.
   const infografiaTopics = useMemo(
-    () => ["Todas", ...Array.from(new Set(INFOGRAFIAS.map((i) => i.topic)))],
+    () => ["Todas", ...TEMAS_JOURNAL.filter((t) => INFOGRAFIAS.some((i) => temasDe(i.relatedCategories).includes(t.id))).map((t) => t.nombre)],
     []
   );
 
   const filteredInfografias = useMemo(() => {
     if (selectedInfografiaTopic === "Todas") return INFOGRAFIAS;
-    return INFOGRAFIAS.filter((i) => i.topic === selectedInfografiaTopic);
+    const tema = TEMAS_JOURNAL.find((t) => t.nombre === selectedInfografiaTopic);
+    return tema ? INFOGRAFIAS.filter((i) => temasDe(i.relatedCategories).includes(tema.id)) : INFOGRAFIAS;
   }, [selectedInfografiaTopic]);
 
   const bookmarkedArticles = useMemo(
@@ -889,7 +913,7 @@ Lee el artículo completo en MyoKine (@myokinecl)
               <span>{selectedArticle.categoryLabel}</span>
               <span className="text-[#1D2433]/30">·</span>
               <span className="text-[#5A6170] font-medium">
-                {fechaLegible(selectedArticle.date)}
+                {selectedArticle.readingTime} min de lectura
               </span>
             </div>
 
@@ -1175,11 +1199,11 @@ Lee el artículo completo en MyoKine (@myokinecl)
             {/* 1. HERO */}
             <section className="grid grid-cols-1 lg:grid-cols-[1.15fr_0.85fr] gap-12 lg:gap-16 items-center pt-2 sm:pt-6">
               <div>
-                <h1 className="font-display text-[40px] sm:text-6xl lg:text-[64px] font-bold leading-[1.04] tracking-[-0.035em] text-[#1D2433] max-w-[13ch]">
-                  Leer evidencia para <mark className="hl">atender mejor</mark> a tus pacientes
+                <h1 className="font-display text-[38px] sm:text-[54px] lg:text-[58px] font-bold leading-[1.05] tracking-[-0.035em] text-[#1D2433] max-w-[16ch]">
+                  Entender el dolor y el ejercicio, <mark className="hl">con evidencia</mark> y en simple
                 </h1>
                 <p className="font-serif text-[19px] sm:text-[22px] leading-relaxed text-[#5A6170] mt-6 mb-8 max-w-[34em]">
-                  Soy Lukas, kinesiólogo. Acá comparto información y recursos sobre dolor, ejercicio y rehabilitación, explicados de forma simple, para que te sirvan a ti o a tus pacientes.
+                  Soy Lukas, kinesiólogo. Leo la evidencia sobre dolor, ejercicio y rehabilitación y la explico en simple: para ti si tienes dolor, para tu consulta si atiendes pacientes y para tu formación si estás estudiando.
                 </p>
                 <div className="max-w-[40rem]">
                   <Buscador
@@ -1209,24 +1233,29 @@ Lee el artículo completo en MyoKine (@myokinecl)
                 </div>
               </div>
 
-              {latestThreeArticles[0] && (
+              {destacado && (
                 <button
                   type="button"
-                  onClick={() => openArticle(latestThreeArticles[0])}
+                  onClick={() => openArticle(destacado)}
                   className="text-left border-l-[3px] border-[#1D2433] pl-6 py-1 cursor-pointer group"
                 >
                   <span className="text-[15px] font-medium text-[#5A6170]">Lo último que leí</span>
                   <h3 className="font-display text-2xl sm:text-[25px] font-semibold leading-tight tracking-[-0.015em] text-[#1D2433] mt-2.5 mb-3.5 group-hover:underline">
-                    {latestThreeArticles[0].title}
+                    {destacado.title}
                   </h3>
                   <p className="font-serif text-lg sm:text-[19px] leading-relaxed text-[#1D2433]">
-                    <mark className="hl">{latestThreeArticles[0].pullQuote}</mark>
+                    <mark className="hl">{destacado.pullQuote}</mark>
                   </p>
                   <span className="block text-[15px] text-[#5A6170] mt-3.5">
-                    {latestThreeArticles[0].readingTime} min de lectura
+                    {destacado.readingTime} min de lectura
                   </span>
                 </button>
               )}
+            </section>
+
+            {/* CAMINOS: según quién llega */}
+            <section aria-label="Por dónde empezar" className="-mt-4">
+              <CaminosPortada />
             </section>
 
             {/* TEMAS */}
@@ -1259,94 +1288,12 @@ Lee el artículo completo en MyoKine (@myokinecl)
               </div>
             </section>
 
-            {/* TUS 3 MINUTOS DE HOY */}
-            <TresMinutos articulos={SORTED_ARTICLES} onAbrir={openArticle} />
-
-            {/* EMPIEZA AQUÍ: transversal a cualquier atención de salud */}
-            {(() => {
-              const guia = SORTED_ARTICLES.find((a) => a.slug === "como-saber-si-recibes-una-buena-atencion");
-              const lamina = INFOGRAFIAS.find((i) => i.slug === "buena-atencion");
-              if (!guia) return null;
-              const senales = [
-                "Te escucha antes de decidir",
-                "Te examina y descarta lo grave",
-                "Te explica con palabras que entiendes",
-                "Decide contigo",
-                "Te deja algo que tú puedes hacer",
-                "Mide tu avance y ajusta",
-              ];
-              return (
-                <section aria-labelledby="empieza-titulo" className="rounded-[20px] bg-[#F6F7F8] px-5 py-7 sm:px-10 sm:py-10 grid gap-8 lg:grid-cols-[1.1fr_1fr] lg:items-center">
-                  <div>
-                    <p className="text-[15px] font-semibold text-[#0F5C4D] mb-3">Antes de cualquier consulta</p>
-                    <h2 id="empieza-titulo" className="font-display text-[28px] sm:text-[34px] font-bold leading-[1.1] tracking-[-0.02em] text-[#1D2433]">
-                      ¿Cómo saber si estás recibiendo una buena atención?
-                    </h2>
-                    <p className="font-serif text-[18px] leading-relaxed text-[#1D2433] mt-4">
-                      Seis señales que sirven con cualquier profesional de la salud. Y, si eres profesional, lo que vale la pena reforzar en tu consulta.
-                    </p>
-                    <div className="flex flex-wrap gap-3 mt-6">
-                      <button type="button" onClick={() => openArticle(guia)} className="min-h-[48px] px-5 rounded-[12px] bg-[#0F5C4D] text-white text-[16px] font-semibold hover:bg-[#0B4A3E] transition-colors cursor-pointer">
-                        Leer las seis señales
-                      </button>
-                      {lamina && (
-                        <button type="button" onClick={() => openInfografiaModal(lamina)} className="min-h-[48px] px-5 rounded-[12px] border-[1.5px] border-[#1D2433] text-[#1D2433] text-[16px] font-semibold hover:bg-white transition-colors cursor-pointer">
-                          Ver la infografía
-                        </button>
-                      )}
-                    </div>
-                  </div>
-                  <ol className="grid gap-2.5">
-                    {senales.map((t, i) => (
-                      <li key={t} className="flex items-center gap-4 rounded-[12px] bg-white px-4 py-3">
-                        <span className="w-8 h-8 shrink-0 rounded-full bg-[#F5E663] font-display font-bold text-[#1D2433] inline-flex items-center justify-center">{i + 1}</span>
-                        <span className="font-display text-[17px] font-semibold text-[#1D2433]">{t}</span>
-                      </li>
-                    ))}
-                  </ol>
-                </section>
-              );
-            })()}
-
-            {/* 2. ESTA SEMANA */}
-            <section>
-              <div className="flex items-baseline justify-between border-b-[1.5px] border-[#1D2433] pb-3.5">
-                <h2 className="font-display text-[26px] sm:text-3xl font-bold tracking-[-0.02em] text-[#1D2433]">
-                  Esta semana
-                </h2>
-                <button
-                  type="button"
-                  onClick={scrollToCatalogTop}
-                  className="text-[17px] font-semibold text-[#0F5C4D] underline underline-offset-4 cursor-pointer"
-                >
-                  Ver los {SORTED_ARTICLES.length}
-                </button>
-              </div>
-              <div>{latestThreeArticles.map((article) => renderArticleCard(article))}</div>
-            </section>
-
             {/* HERRAMIENTAS */}
             <section className="grid grid-cols-1 md:grid-cols-2 gap-5 md:gap-7">
               {[
                 {
-                  tab: "kit" as TabType,
-                  ancho: true,
-                  title: "Kits para pacientes",
-                  text: "Espalda, hombro y rodilla: recursos cortos, en orden, para mandar uno por vez por WhatsApp.",
-                  cta: "Ver el kit",
-                  img: (
-                    <svg viewBox="0 0 80 100" className="w-[70%] h-[80%]" aria-hidden="true">
-                      <rect x="10" y="14" width="44" height="56" rx="4" fill="#F6F7F8" />
-                      <rect x="18" y="22" width="44" height="56" rx="4" fill="#fff" stroke="#E3E5E8" />
-                      <rect x="26" y="30" width="44" height="56" rx="4" fill="#fff" stroke="#1D2433" strokeWidth="1.4" />
-                      <rect x="32" y="40" width="30" height="6" rx="2" fill="#F5E663" />
-                      <rect x="32" y="52" width="32" height="3" fill="#5A6170" opacity=".5" />
-                      <rect x="32" y="59" width="26" height="3" fill="#5A6170" opacity=".5" />
-                    </svg>
-                  ),
-                },
-                {
                   tab: "pizarra" as TabType,
+                  ancho: true,
                   title: "Pizarra de consulta",
                   text: "Explica con dibujos y gráficos listos: carga, etapas de una lesión, dolor, entrenamiento y nutrición.",
                   cta: "Abrir pizarra",
@@ -1358,6 +1305,22 @@ Lee el artículo completo en MyoKine (@myokinecl)
                       </g>
                       <path d="M37 30q5 4 4 12" stroke="#c0392b" strokeWidth="3" fill="none" strokeLinecap="round" />
                       <path d="M27 95q2 6 0 11" stroke="#2563eb" strokeWidth="3" fill="none" strokeLinecap="round" />
+                    </svg>
+                  ),
+                },
+                {
+                  tab: "kit" as TabType,
+                  title: "Kits para pacientes",
+                  text: "Espalda, hombro y rodilla: recursos cortos, en orden, para mandar uno por vez por WhatsApp.",
+                  cta: "Ver el kit",
+                  img: (
+                    <svg viewBox="0 0 80 100" className="w-[70%] h-[80%]" aria-hidden="true">
+                      <rect x="10" y="14" width="44" height="56" rx="4" fill="#F6F7F8" />
+                      <rect x="18" y="22" width="44" height="56" rx="4" fill="#fff" stroke="#E3E5E8" />
+                      <rect x="26" y="30" width="44" height="56" rx="4" fill="#fff" stroke="#1D2433" strokeWidth="1.4" />
+                      <rect x="32" y="40" width="30" height="6" rx="2" fill="#F5E663" />
+                      <rect x="32" y="52" width="32" height="3" fill="#5A6170" opacity=".5" />
+                      <rect x="32" y="59" width="26" height="3" fill="#5A6170" opacity=".5" />
                     </svg>
                   ),
                 },
@@ -1395,6 +1358,44 @@ Lee el artículo completo en MyoKine (@myokinecl)
               ))}
             </section>
 
+            {/* TUS 3 MINUTOS DE HOY */}
+            <TresMinutos articulos={SORTED_ARTICLES} onAbrir={openArticle} />
+
+            {/* BUENA ATENCIÓN: tarjeta corta */}
+            {(() => {
+              const guia = SORTED_ARTICLES.find((a) => a.slug === "como-saber-si-recibes-una-buena-atencion");
+              if (!guia) return null;
+              return (
+                <button
+                  type="button"
+                  onClick={() => openArticle(guia)}
+                  className="w-full text-left rounded-[16px] bg-[#F6F7F8] px-5 py-5 sm:px-7 flex flex-col sm:flex-row sm:items-center justify-between gap-3 cursor-pointer group"
+                >
+                  <span>
+                    <span className="block font-display text-[20px] sm:text-[22px] font-bold text-[#1D2433]">¿Cómo saber si estás recibiendo una buena atención?</span>
+                    <span className="block font-serif text-[17px] text-[#5A6170] mt-1">Seis señales que sirven con cualquier profesional de la salud.</span>
+                  </span>
+                  <span className="shrink-0 text-[16px] font-semibold text-[#0F5C4D] group-hover:underline">Leer las seis señales</span>
+                </button>
+              );
+            })()}
+
+            {/* 2. ESTA SEMANA */}
+            <section>
+              <div className="flex items-baseline justify-between border-b-[1.5px] border-[#1D2433] pb-3.5">
+                <h2 className="font-display text-[26px] sm:text-3xl font-bold tracking-[-0.02em] text-[#1D2433]">
+                  Esta semana
+                </h2>
+                <button
+                  type="button"
+                  onClick={scrollToCatalogTop}
+                  className="text-[17px] font-semibold text-[#0F5C4D] underline underline-offset-4 cursor-pointer"
+                >
+                  Ver los {SORTED_ARTICLES.length}
+                </button>
+              </div>
+              <div>{latestThreeArticles.map((article) => renderArticleCard(article))}</div>
+            </section>
 
               </>
             )}
@@ -1471,6 +1472,39 @@ Lee el artículo completo en MyoKine (@myokinecl)
               )}
 
               {/* Articles Grid */}
+              {/* PARA ENVIAR: kit e infografías del mismo tema, para que el tema sea un lugar completo */}
+              {grupo !== "todos" && (() => {
+                const laminas = INFOGRAFIAS.filter((i) => temasDe(i.relatedCategories).includes(grupo));
+                const kitId = KIT_POR_TEMA[grupo];
+                const kit = kitId ? buscarKit(kitId) : null;
+                if (!laminas.length && !kit) return null;
+                return (
+                  <div className="rounded-[18px] bg-[#F6F7F8] p-5 sm:p-6">
+                    <h2 className="font-display text-[20px] sm:text-[22px] font-bold text-[#1D2433]">Para enviar</h2>
+                    <p className="text-[15px] text-[#5A6170] mt-1 mb-4">Láminas listas para mandar por WhatsApp o mostrar en la consulta.</p>
+                    {kit && (
+                      <a href={`#/kit/${kit.id}`} className="mb-4 flex items-center justify-between gap-4 rounded-[12px] bg-white border border-[#E3E5E8] px-4 py-3 no-underline hover:border-[#0F5C4D]">
+                        <span>
+                          <span className="block font-display text-[17px] font-bold text-[#1D2433]">{kit.titulo}</span>
+                          <span className="block text-[14px] text-[#5A6170]">Recursos cortos, en orden, para mandar uno por vez</span>
+                        </span>
+                        <span className="shrink-0 text-[15px] font-semibold text-[#0F5C4D]">Ver el kit</span>
+                      </a>
+                    )}
+                    {laminas.length > 0 && (
+                      <div className="flex gap-3 overflow-x-auto pb-1 -mx-1 px-1">
+                        {laminas.map((i) => (
+                          <a key={i.id} href={`#/infografias/${i.slug}`} className="shrink-0 w-[132px] sm:w-[150px] no-underline group">
+                            <img src={miniatura(i)} alt="" loading="lazy" className="w-full aspect-[4/5] object-cover rounded-[10px] border border-[#E3E5E8] bg-white" />
+                            <span className="block mt-2 text-[14px] font-semibold leading-snug text-[#1D2433] group-hover:underline">{i.title}</span>
+                          </a>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                );
+              })()}
+
               {filteredCatalogArticles.length === 0 ? (
                 <div className="bg-white border border-[#1D2433]/10 rounded-xl p-10 text-center space-y-3">
                   <p className="font-serif text-lg text-[#1D2433]/75">
@@ -1509,6 +1543,8 @@ Lee el artículo completo en MyoKine (@myokinecl)
 
         {/* VIEW 2: INFOGRAFÍAS */}
         {activeTab === "kit" && !selectedArticle && <Kits kit={kitId} slug={kitSlug} />}
+
+        {activeTab === "camino" && !selectedArticle && <Camino id={caminoId} articulos={SORTED_ARTICLES} />}
 
         {activeTab === "infografias" && !selectedArticle && (
           <div className="space-y-10" id="infografias-workspace">

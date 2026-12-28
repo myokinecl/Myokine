@@ -65,7 +65,7 @@ import { BORRADORES } from './data/borradores';
 import { EXPLICAR_DOLOR } from './data/explicarDolor';
 export { BORRADORES };
 
-export const STATIC_ARTICLES: Article[] = [
+const ARTICULOS_BASE: Article[] = [
   ...EXPLICAR_DOLOR,
   ...ARTICULOS_NUEVOS,
   {
@@ -1198,7 +1198,7 @@ Todo lo mencionado acá está respaldado por los papers que se dejan a continuac
   {
     id: '33',
     slug: 'ejercicio-paterno-herencia-epigenetica-micrornas-esperma-2025',
-    title: 'El ejercicio paterno transmite capacidad de resistencia a la descendencia mediante microARNs del esperma',
+    title: 'En ratones, el ejercicio del padre mejora la resistencia de sus crías a través de microARNs del esperma',
     subtitle: 'Un estudio en Cell Metabolism, hecho principalmente en ratones, sugiere que el entrenamiento aeróbico del padre modifica microARNs del esperma que influyen en el metabolismo de las crías.',
     categoryType: 'tematica',
     categoryValue: 'ciencias-deporte',
@@ -1207,9 +1207,11 @@ Todo lo mencionado acá está respaldado por los papers que se dejan a continuac
     date: '28 de Septiembre, 2026',
     author: 'Xin Yin, Chen-Yu Zhang, Xi Chen & Colaboradores (Adaptado por MyoKine)',
     readingTime: 11,
-    summary: '¿Puede el entrenamiento físico de un padre mejorar el rendimiento y la salud metabólica de sus hijos? Descubrimos la vía epigenética por la cual los microARNs del esperma regulan el desarrollo embrionario.',
-    pullQuote: 'El ejercicio físico del padre no solo beneficia su propia salud: los microARNs de su esperma reconfiguran la expresión génica del embrión temprano, dotando a la descendencia de mayor capacidad mitocondrial y resistencia a la obesidad.',
-    content: `Tradicionalmente se ha asumido que los hábitos de vida del padre antes de la concepción solo aportaban la secuencia estática del ADN cromosómico. Sin embargo, la investigación epigenética reciente ha comenzado a revelar que los factores ambientales paternos —como la nutrición, el estrés y el nivel de actividad física— dejan huellas moleculares transmisibles en los espermatozoides.
+    summary: 'Un estudio en ratones muestra que el entrenamiento del padre puede pasar a las crías a través de microARNs del esperma. Todavía no sabemos si ocurre lo mismo en personas.',
+    pullQuote: 'En ratones, el entrenamiento del padre dejó huellas en el esperma que mejoraron la resistencia de las crías. En personas, todavía no lo sabemos.',
+    content: `**Ojo: este es un estudio en ratones.** Es ciencia básica interesante, pero no permite decir que pase lo mismo en personas.
+
+Tradicionalmente se ha asumido que los hábitos de vida del padre antes de la concepción solo aportaban la secuencia estática del ADN cromosómico. Sin embargo, la investigación epigenética reciente ha comenzado a revelar que los factores ambientales paternos —como la nutrición, el estrés y el nivel de actividad física— dejan huellas moleculares transmisibles en los espermatozoides.
 
 En un avance científico publicado en **Cell Metabolism** (2025), **Xin Yin y colaboradores** demuestran por primera vez la causalidad molecular y la vía epigenética mediante la cual el entrenamiento aeróbico paterno confiere a la descendencia una mayor capacidad de resistencia muscular, superior biogénesis mitocondrial y protección frente a la disfunción metabólica.
 
@@ -3876,5 +3878,18 @@ Lo mismo pasa en el hombro y la rodilla: lo cuento en [este artículo](#/articul
     ]
   }
 ];
+
+// Cada categoría tiene un solo nombre y un solo grupo: se toman de CATEGORIES, no de lo que diga cada artículo.
+const CATEGORIA_POR_VALOR = new Map(
+  (Object.entries(CATEGORIES) as [Article['categoryType'], { value: string; label: string }[]][]).flatMap(([tipo, lista]) =>
+    lista.map((c) => [c.value, { tipo, label: c.label }] as const)
+  )
+);
+
+export const STATIC_ARTICLES: Article[] = ARTICULOS_BASE.map((a) => {
+  const c = CATEGORIA_POR_VALOR.get(a.categoryValue);
+  return c ? { ...a, categoryLabel: c.label, categoryType: c.tipo } : a;
+});
+
 
 
