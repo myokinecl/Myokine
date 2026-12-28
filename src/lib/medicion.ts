@@ -9,7 +9,7 @@
  *  - cada vez que alguien toca un botón para compartir por WhatsApp (evento "whatsapp");
  *  - cada descarga de una imagen o PDF (evento "descarga").
  */
-const CODIGO = "";
+const CODIGO = "myokine";
 
 type GC = { count: (v: { path: string; title?: string; event?: boolean }) => void };
 declare global {
