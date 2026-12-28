@@ -51,7 +51,7 @@ const SINONIMOS: Record<string, string[]> = {
   miedo: ["evitar", "moverme", "catastrofizacion"],
   entrenar: ["ejercicio", "fuerza", "carga", "entrenamiento"],
   pesas: ["fuerza", "entrenamiento"],
-  rodilla: ["menisco", "cartilago", "artrosis"],
+  rodilla: ["menisco", "cartilago", "artrosis", "patelofemoral"],
   hombro: ["manguito", "supraespinoso"],
   explicar: ["educacion", "explicarle", "paciente", "conversar"],
   tendinitis: ["tendinopatia", "tendon"],
@@ -70,7 +70,7 @@ const SINONIMOS: Record<string, string[]> = {
   proteina: ["nutricion", "musculo", "creatina"],
   comer: ["nutricion", "alimentacion", "proteina"],
   escaleras: ["patelofemoral", "rodilla"],
-  correr: ["running", "carrera", "trotar"],
+  correr: ["running", "carrera", "trotar", "corredor"],
   trotar: ["correr", "running", "carrera"],
   nervio: ["neuropatico", "nervioso"],
   pinzado: ["nervio", "neuropatico"],
@@ -110,30 +110,59 @@ const SINONIMOS: Record<string, string[]> = {
   doble: ["esguince"],
   torci: ["esguince"],
   torcido: ["esguince"],
+  // Palabras comunes en consulta que antes no encontraban su artículo.
+  saltador: ["tendinopatia rotuliana", "rotuliana", "tendinopatia"],
+  rotula: ["rotuliana", "patelofemoral"],
+  patelar: ["rotuliana", "patelofemoral"],
+  patelofemoral: ["patelofemoral", "rotula"],
+  torticolis: ["cuello", "cervical"],
+  cervicalgia: ["cuello", "cervical"],
+  lumbalgia: ["lumbar", "espalda"],
+  desgarro: ["isquiotibial", "recto femoral", "lesion muscular"],
+  desgarre: ["isquiotibial", "recto femoral", "lesion muscular"],
+  isquiotibiales: ["isquiotibial"],
+  isquiotibial: ["isquiotibial", "desgarro"],
+  muscular: ["lesion muscular", "musculo"],
+  elongar: ["estirar", "estiramiento", "elongacion"],
+  elongacion: ["estirar", "estiramiento"],
+  estirar: ["estirar", "estiramiento", "elongar"],
+  estiramiento: ["estirar", "elongar"],
+  estiramientos: ["estirar", "elongar"],
+  meniscos: ["menisco"],
+  manguito: ["hombro", "manguito"],
+  supraespinoso: ["hombro", "manguito"],
 };
 
-const STOP = new Set(["el", "la", "los", "las", "de", "del", "y", "a", "en", "me", "mi", "que", "por", "con", "un", "una", "es", "se", "al", "lo", "como", "para", "si", "no", "puedo", "tengo", "duele", "duelen", "hacer", "puedo", "hay", "mucho", "muy", "cuando", "porque", "esta", "estoy", "le", "su", "mis", "o"]);
+const STOP = new Set(["el", "la", "los", "las", "de", "del", "y", "a", "en", "me", "mi", "que", "por", "con", "un", "una", "es", "se", "al", "lo", "como", "para", "si", "no", "puedo", "tengo", "duele", "duelen", "hacer", "puedo", "hay", "mucho", "muy", "cuando", "porque", "esta", "estoy", "le", "su", "mis", "o", "mas", "sin", "pero", "son", "ser", "cual", "algo", "sobre", "tan", "mal"]);
 
 /** Palabras que aparecen en casi todo: suman poco y no bastan solas para mostrar un resultado. */
 const DEBILES = new Set(["dolor", "dolore"]);
 
-const NO_RECORTAR = new Set(["codo", "tenista", "embarazo", "mayores", "plantar", "fascitis", "talon", "cuello", "cervical", "ciatica", "ciatico", "esguince", "fibromialgia", "fibro", "migrana", "jaqueca", "cefalea", "corazon", "chequeo", "cardiaco", "cardiovascular", "cardiologo", "infarto", "ecg", "deportologo"]);
+const NO_RECORTAR = new Set(["codo", "tenista", "embarazo", "mayores", "plantar", "fascitis", "talon", "cuello", "cervical", "ciatica", "ciatico", "esguince", "fibromialgia", "fibro", "migrana", "jaqueca", "cefalea", "corazon", "chequeo", "cardiaco", "cardiovascular", "cardiologo", "infarto", "ecg", "deportologo", "muneca", "saltador", "torticolis", "desgarro", "osteoporosis", "osteopenia", "huesos", "elongar", "estirar", "rotula", "patelar", "isquiotibial", "isquiotibiales", "manguito", "menisco", "meniscos"]);
 
 /** Raíz simple: "moverme" encuentra "moverte", "explico" encuentra "explicar". */
 const raiz = (w: string) => (w.length > 5 ? w.slice(0, w.length - 2) : w);
 
+/** Preguntas enteras que las palabras sueltas no resuelven bien: llevan a los artículos que las responden. */
+const FRASES: [RegExp, string[]][] = [
+  [/(entrenar|entreno|ejercicio|correr|corro|trotar|moverme|moverse|jugar|seguir)\s+(\w+\s+)?con dolor/, ["con dolor", "monitoreo del dolor", "ni evitar ni aguantar", "sin que suene la alarma"]],
+  [/saltador/, ["tendinopatia rotuliana", "rotuliana"]],
+];
+
 const terminos = (q: string) => {
-  const palabras = norm(q).split(/\s+/).filter((w) => w.length > 2 && !STOP.has(w));
+  const nq = norm(q);
+  const palabras = nq.split(/\s+/).filter((w) => w.length > 2 && !STOP.has(w));
   const extra = palabras.flatMap((w) => SINONIMOS[w] || []);
+  const fuertes = FRASES.filter(([re]) => re.test(nq)).flatMap(([, x]) => x);
   // Las palabras del vocabulario clínico se buscan tal cual: recortarlas confunde ("plantar" con "plantea").
   const base = palabras.map((w) => (NO_RECORTAR.has(w) ? w : raiz(w)));
-  return { base, todos: Array.from(new Set([...base, ...extra])) };
+  return { base, fuertes, todos: Array.from(new Set([...base, ...extra, ...fuertes])) };
 };
 
-const puntaje = (campos: [string, number][], t: { base: string[]; todos: string[] }) => {
+const puntaje = (campos: [string, number][], t: { base: string[]; fuertes: string[]; todos: string[] }) => {
   let p = 0;
   for (const w of t.todos) {
-    const peso = DEBILES.has(w) ? 0.15 : t.base.includes(w) ? 1 : 0.5;
+    const peso = DEBILES.has(w) ? 0.15 : t.fuertes.includes(w) ? 1.2 : t.base.includes(w) ? 1 : 0.5;
     for (const [texto, f] of campos) if (texto.includes(w)) p += f * peso;
   }
   return p;
