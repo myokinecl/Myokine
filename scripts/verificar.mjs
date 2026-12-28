@@ -22,10 +22,8 @@ for (const a of d.STATIC_ARTICLES) {
   for (const [, s] of a.content.matchAll(/\(#\/articulo\/([^)\s#]+)\)/g)) if (!slugs.has(s)) errores.push(`${a.slug}: enlace a artículo inexistente "${s}"`);
   for (const [, s] of a.content.matchAll(/\(#\/infografias\/([^)\s#]+)\)/g)) if (!infos.has(s)) errores.push(`${a.slug}: enlace a infografía inexistente "${s}"`);
   for (const [, f] of a.content.matchAll(/\[\[figura:([^\]]+)\]\]/g)) if (!d.FIGURAS[f]) errores.push(`${a.slug}: figura inexistente "${f}"`);
-  for (const [, r] of a.content.matchAll(/\[\[repaso:([^\]]+)\]\]/g)) if (!d.REPASOS[r]) errores.push(`${a.slug}: repaso inexistente "${r}"`);
 }
-for (const [id, r] of Object.entries(d.REPASOS))
-  r.preguntas.forEach((p, i) => { if (!(p.correcta >= 0 && p.correcta < p.opciones.length)) errores.push(`Repaso ${id}, pregunta ${i + 1}: respuesta correcta fuera de rango`); });
+
 for (const a of publicados) {
   if (!catsConTema.has(a.categoryValue)) errores.push(`${a.slug}: la categoría "${a.categoryValue}" no está en ningún tema de la portada`);
   if (!a.paraHoy && !PARA_HOY[a.slug]) errores.push(`${a.slug}: falta "Para usar hoy"`);

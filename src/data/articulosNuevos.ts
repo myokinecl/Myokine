@@ -805,11 +805,11 @@ Hay otra idea que me parece clave: el fitness cardiorrespiratorio depende en par
 
 [[figura:fitness-signo-vital]]
 
-Un metaanálisis de Kodama y colaboradores (*JAMA*, 2009), con 33 estudios y más de 100 mil personas, mostró que cada MET adicional de capacidad se asocia a cerca de un **13% menos de mortalidad** por cualquier causa y un 15% menos de eventos cardiovasculares. En adultos, una capacidad bajo unos 5 MET se considera de riesgo alto. En clases del magíster lo planteamos así: idealmente no estar bajo 7 MET, y mejor aún acercarse a 10.
+Un metaanálisis de Kodama y colaboradores (*JAMA*, 2009), con 33 estudios y más de 100 mil personas, mostró que cada MET adicional de capacidad se asocia a cerca de un **13% menos de mortalidad** por cualquier causa y un 15% menos de eventos cardiovasculares. En adultos, una capacidad bajo unos 5 MET se considera de riesgo alto. Una forma práctica de plantearlo: idealmente no estar bajo 7 MET, y mejor aún acercarse a 10.
 
 Para darle una referencia concreta: caminar a paso tranquilo son unos 3 MET, trotar suave unos 7 y correr a buen ritmo 10 o más. Alguien que no puede sostener una caminata rápida probablemente está en la zona de riesgo.
 
-En clases también vimos el ejemplo de mineros chilenos: los turnos rotativos y la hipoxia intermitente de la altura se asociaban a más riesgo cardiovascular. El trabajo y el entorno cambian el riesgo, y una buena condición física es una de las pocas cosas que lo atenúan.
+Un ejemplo chileno son los mineros: los turnos rotativos y la hipoxia intermitente de la altura se asociaban a más riesgo cardiovascular. El trabajo y el entorno cambian el riesgo, y una buena condición física es una de las pocas cosas que lo atenúan.
 
 Lo que más me gusta de este dato es que funciona como un **factor protector**: una buena condición física atenúa el efecto de otros factores de riesgo.
 
@@ -3135,9 +3135,7 @@ Me quedo con que la evaluación preparticipativa no es un trámite para firmar u
 - La guía alemana es para adultos aparentemente sanos y se basa sobre todo en consenso; sus autores piden estudiar si realmente previene eventos graves.
 - Si se debe hacer un ECG a todos los deportistas sigue en discusión, y las sociedades de distintos países no recomiendan lo mismo.
 - Los criterios de ECG de 2017 se pensaron para deportistas de 12 a 35 años; en niños y en mayores de 35 hay que interpretarlos con más cuidado.
-- Esto no reemplaza la evaluación médica. **Si alguien se desmaya o tiene dolor en el pecho que no pasa, llama al 131 de inmediato.**
-
-[[repaso:clase7-riesgo]]`,
+- Esto no reemplaza la evaluación médica. **Si alguien se desmaya o tiene dolor en el pecho que no pasa, llama al 131 de inmediato.**`,
     references: [
       {
         author: 'Joisten C, Hirschmüller A, Bauer P, et al.',
@@ -3170,7 +3168,7 @@ Me quedo con que la evaluación preparticipativa no es un trámite para firmar u
     categoryType: 'tematica',
     categoryValue: 'fisiologia-clinica',
     categoryLabel: 'Fisiología clínica del ejercicio',
-    audience: 'clinico',
+    audience: 'ambos',
     date: '27 de Diciembre, 2026',
     author: 'Lukas · MyoKine',
     readingTime: 6,
@@ -3183,8 +3181,6 @@ Me quedo con que la evaluación preparticipativa no es un trámite para firmar u
     },
     content: `Un niño que entrena fútbol tres veces por semana no necesita "la dieta de un deportista". Necesita, primero, comer bien para su edad. Sobre esa base se suma lo que pide el ejercicio.
 
-Esto lo vimos en la clase de nutrición y ejercicio en niños, niñas y adolescentes (NNA) del magíster, y lo dejo ordenado aquí para repasar. Es parte de mi [repaso del magíster](#/estudio).
-
 ### El contexto en Chile
 
 En un estudio con **1.235 niños de 4 a 14 años** de Santiago, Antofagasta y Concepción, la proporción de sobrepeso y obesidad fue alta y **más de 78 % tenía déficit de vitamina D** en las tres ciudades. El sobrepeso y la obesidad fueron más frecuentes en quienes no tomaban desayuno y en los niveles socioeconómicos más bajos (Castillo-Valenzuela y colaboradores, 2023).
@@ -3193,7 +3189,7 @@ La Organización Mundial de la Salud define la obesidad como una acumulación an
 
 ### Cómo alimentar al niño que hace ejercicio
 
-La regla práctica de la clase: **partir de la alimentación normal según edad y sexo, y sumar lo que exige el ejercicio.**
+La regla práctica: **partir de la alimentación normal según edad y sexo, y sumar lo que exige el ejercicio.**
 
 | Nutriente | Proporción | Lo importante |
 |---|---|---|
@@ -3221,10 +3217,8 @@ Me quedo con que en niños lo deportivo se construye sobre lo cotidiano. Si el d
 
 ### Límites
 
-- Las proporciones y la rutina de competencia vienen de la clase (capítulo de Bueno, *Nutrición en Pediatría*, 2012, y la posición ADA, Dietitians of Canada y ACSM de 2009). No las pude revisar en el original.
-- Son orientaciones generales: un niño con una enfermedad, un trastorno de la conducta alimentaria o un deporte de muy alto volumen necesita un plan individual con nutricionista.
-
-[[repaso:clase3-nna]]`,
+- Las proporciones y la rutina de competencia vienen del capítulo de Bueno (*Nutrición en Pediatría*, 2012) y de la posición de la ADA, Dietitians of Canada y el ACSM de 2009. No las pude revisar en el original.
+- Son orientaciones generales: un niño con una enfermedad, un trastorno de la conducta alimentaria o un deporte de muy alto volumen necesita un plan individual con nutricionista.`,
     references: [
       {
         author: 'Castillo-Valenzuela O, Duarte L, Arredondo M, et al.',
@@ -3255,8 +3249,6 @@ Me quedo con que en niños lo deportivo se construye sobre lo cotidiano. Si el d
       evitar: 'Hacer la sesión con cetonas de 1,5 mmol/L o más, o después de una hipoglicemia severa en las 24 horas previas.',
     },
     content: `El miedo a la hipoglicemia es una de las razones más comunes por las que un niño con diabetes deja el deporte. Y es comprensible: el riesgo de hipoglicemia sigue alto durante el ejercicio y hasta 24 horas después. Pero el ejercicio le da mucho a ese niño, y la guía de la Sociedad Internacional de Diabetes Pediátrica y Adolescente (ISPAD) de 2022 entrega un camino para hacerlo con seguridad.
-
-Esto lo vimos en la clase del magíster; lo ordeno aquí con las tablas de la guía para repasar. Es parte de mi [repaso del magíster](#/estudio).
 
 **Importante:** esto es para profesionales que trabajan junto al equipo de diabetes. Los ajustes de insulina los define el equipo tratante con cada familia.
 
@@ -3306,7 +3298,7 @@ Son **planes de inicio** con evidencia de nivel D, para ajustar después según 
 | **Plan de inicio** | −50 % | −50 % | −20 % por 6 horas |
 | **Menos de 90** | −75 % | −80 % | −40 % por 6 horas |
 
-En el ejercicio mixto y el anaeróbico las reducciones son menores, y en el anaeróbico con glicemia alta puede usarse un pequeño bolo 15 minutos antes. En la clase se resumió como "prandial −25 % con glicemia alta y −75 % con glicemia baja; basal −50 a −80 %".
+En el ejercicio mixto y el anaeróbico las reducciones son menores, y en el anaeróbico con glicemia alta puede usarse un pequeño bolo 15 minutos antes.
 
 ### Riesgos que hay que conversar
 
@@ -3329,9 +3321,7 @@ Me quedo con que el objetivo no es evitar el ejercicio para evitar la hipoglicem
 ### Límites
 
 - Muchas recomendaciones vienen de adultos con DM1 y de estudios hechos sobre todo en hombres. La variabilidad entre personas es grande.
-- Las tablas son planes de inicio con evidencia de nivel D, no reglas fijas.
-
-[[repaso:clase3-dm]]`,
+- Las tablas son planes de inicio con evidencia de nivel D, no reglas fijas.`,
     references: [
       {
         author: 'Adolfsson P, Taplin CE, Zaharieva DP, et al.',
@@ -3350,7 +3340,7 @@ Me quedo con que el objetivo no es evitar el ejercicio para evitar la hipoglicem
     categoryType: 'tematica',
     categoryValue: 'fisiologia-clinica',
     categoryLabel: 'Fisiología clínica del ejercicio',
-    audience: 'clinico',
+    audience: 'ambos',
     date: '27 de Diciembre, 2026',
     author: 'Lukas · MyoKine',
     readingTime: 11,
@@ -3361,13 +3351,13 @@ Me quedo con que el objetivo no es evitar el ejercicio para evitar la hipoglicem
       hacer: 'Medir fuerza y función (dinamometría, levantarse de la silla) además del peso, y preguntar por vómitos, líquidos y síntomas en personas operadas.',
       evitar: 'Atribuir la fatiga de alguien recién operado a "falta de entrenamiento" sin evaluar ingesta, vómitos y posibles déficits.',
     },
-    content: `Una persona baja 8 kilos en tres meses, pero ahora se cansa al subir una escalera. ¿Mejoró? La clase de obesidad y cirugía bariátrica del magíster partió con esa pregunta, y la respuesta corta es: depende de qué mires. Lo dejo ordenado aquí para repasar; es parte de mi [repaso del magíster](#/estudio).
+    content: `Una persona baja 8 kilos en tres meses, pero ahora se cansa al subir una escalera. ¿Mejoró? La respuesta corta es: depende de qué mires.
 
 ### Diagnosticar no es solo pesar
 
 El IMC sirve para pesquisar, pero puede subestimar o sobrestimar la grasa corporal y dice poco de la salud de cada persona. La Comisión de *The Lancet Diabetes & Endocrinology* de 2025 define la **obesidad clínica** como una enfermedad crónica en que el exceso de grasa altera la función de órganos, tejidos o de la persona completa, y la distingue de la **obesidad preclínica**, en que hay exceso de grasa sin esa alteración (Rubino y colaboradores, 2025).
 
-En la clase se ordenó en cuatro pasos: pesquisa con el IMC y la trayectoria de peso, confirmación con una medida de grasa, evaluación de la función de los órganos y de las actividades diarias, y decisión del tratamiento.
+En la práctica se ordena en cuatro pasos: pesquisa con el IMC y la trayectoria de peso, confirmación con una medida de grasa, evaluación de la función de los órganos y de las actividades diarias, y decisión del tratamiento.
 
 El **Sistema de Estadificación de la Obesidad de Edmonton (EOSS)** responde otra pregunta: qué tan grave es el impacto clínico (Sharma y Kushner, 2009).
 
@@ -3393,7 +3383,7 @@ La ecuación de **Mifflin-St Jeor** estima el gasto en reposo (Mifflin y colabor
 - Mujer: 10 × peso (kg) + 6,25 × talla (cm) − 5 × edad − 161
 - Hombre: 10 × peso (kg) + 6,25 × talla (cm) − 5 × edad + 5
 
-**Ejemplo de la clase:** mujer de 99 kg, 165 cm y 45 años → 10 × 99 + 6,25 × 165 − 5 × 45 − 161 = **1.635 kcal/día** en reposo. Con un factor de actividad de 1,3, el gasto total estimado es **≈2.126 kcal/día**.
+**Ejemplo:** mujer de 99 kg, 165 cm y 45 años → 10 × 99 + 6,25 × 165 − 5 × 45 − 161 = **1.635 kcal/día** en reposo. Con un factor de actividad de 1,3, el gasto total estimado es **≈2.126 kcal/día**.
 
 Ese número inicia una prueba clínica, no una sentencia: se acuerda una ingesta (por ejemplo, con un déficit de 400–425 kcal) y se revisan hambre, síntomas, rendimiento e ingesta en 2–4 semanas antes de reducir más. El déficit cambia con el tiempo, porque baja el gasto junto con la masa corporal y aparecen adaptaciones.
 
@@ -3427,7 +3417,7 @@ Con los fármacos incretínicos (los "GLP-1"), el apetito baja y el peso cambia 
 | **35 o más** | Con al menos una enfermedad relacionada | Recomienda cirugía, con o sin enfermedades |
 | **30–34,9** | DM2 mal controlada pese a tratamiento óptimo, u otros casos | Con enfermedad metabólica o respuesta insuficiente al tratamiento no quirúrgico |
 
-La clase también revisó los criterios del bono PAD de Fonasa (tramos B, C y D, de 18 a 65 años).
+En Fonasa, el bono PAD tiene sus propios criterios para personas de los tramos B, C y D, de 18 a 65 años.
 
 ### La técnica cambia el riesgo
 
@@ -3444,7 +3434,7 @@ La alimentación avanza de líquida a papilla, blanda y sólida, según toleranc
 - **Suplementos:** hierro, calcio, vitamina D, B12 y un multivitamínico bariátrico que incluya tiamina, según las guías de micronutrientes de la ASMBS (Parrott y colaboradores, 2017).
 - **Seguimiento de por vida.**
 
-**Caso de la clase:** mujer de 38 años con bypass hace 6 semanas, 40 g de proteína al día, vómitos hace 4 días y debilidad. **Primero seguridad**: evaluar vómitos, hidratación y la causa de la baja ingesta, y sospechar un **déficit de tiamina**, que se deriva y trata sin esperar el laboratorio. Después, ajustar textura, proteína y suplementos.
+**Ejemplo:** mujer de 38 años con bypass hace 6 semanas, 40 g de proteína al día, vómitos hace 4 días y debilidad. **Primero seguridad**: evaluar vómitos, hidratación y la causa de la baja ingesta, y sospechar un **déficit de tiamina**, que se deriva y trata sin esperar el laboratorio. Después, ajustar textura, proteína y suplementos.
 
 ### Ejercicio después de la cirugía, por etapas
 
@@ -3465,10 +3455,8 @@ Me quedo con la pregunta del inicio. Bajar de peso y perder fuerza no es una mej
 
 ### Límites
 
-- Los criterios chilenos (guía 2022 y bono PAD), las cifras de NICE y el consenso latinoamericano de ejercicio posbariátrico vienen de la clase; no los revisé en el original.
-- Las dosis de suplementos y los tiempos posoperatorios se definen con el equipo tratante para cada persona.
-
-[[repaso:clase3-obesidad]]`,
+- Los criterios chilenos (guía 2022 y bono PAD), las cifras de NICE y las etapas del ejercicio posbariátrico no los revisé en el documento original.
+- Las dosis de suplementos y los tiempos posoperatorios se definen con el equipo tratante para cada persona.`,
     references: [
       {
         author: 'Rubino F, Cummings DE, Eckel RH, et al.',
@@ -3529,7 +3517,7 @@ Me quedo con la pregunta del inicio. Bajar de peso y perder fuerza no es una mej
     categoryType: 'tematica',
     categoryValue: 'fisiologia-clinica',
     categoryLabel: 'Fisiología clínica del ejercicio',
-    audience: 'clinico',
+    audience: 'ambos',
     date: '27 de Diciembre, 2026',
     author: 'Lukas · MyoKine',
     readingTime: 10,
@@ -3540,11 +3528,11 @@ Me quedo con la pregunta del inicio. Bajar de peso y perder fuerza no es una mej
       hacer: 'Medir fuerza de agarre y circunferencia de pantorrilla, preguntar por baja de peso involuntaria, y revisar que la proteína se reparta en las tres comidas.',
       evitar: 'Fijarse solo en el IMC o indicar dietas restrictivas sin evaluar fuerza, función y riesgo de desnutrición.',
     },
-    content: `En la persona mayor, el objetivo no es un número en la balanza: es **mantener la funcionalidad**. Comer bien, con suficiente proteína y moviéndose, es una de las pocas cosas que protegen a la vez el músculo, la autonomía y la independencia. Esto lo vimos en la clase de manejo nutricional en la persona mayor del magíster, y lo ordeno aquí para repasar; es parte de mi [repaso del magíster](#/estudio).
+    content: `En la persona mayor, el objetivo no es un número en la balanza: es **mantener la funcionalidad**. Comer bien, con suficiente proteína y moviéndose, es una de las pocas cosas que protegen a la vez el músculo, la autonomía y la independencia.
 
 ### Chile envejece
 
-Según las proyecciones del INE con base en el Censo 2024 que se mostraron en clase, las personas de 60 años y más pasarían del 21 % en 2026 al 36,5 % en 2050. Y entre los años que se viven y los que se viven con salud hay una brecha de unos 11 años: ahí se concentran la dependencia, los cuidados y la desnutrición.
+Según las proyecciones del INE con base en el Censo 2024, las personas de 60 años y más pasarían del 21 % en 2026 al 36,5 % en 2050. Y entre los años que se viven y los que se viven con salud hay una brecha de unos 11 años: ahí se concentran la dependencia, los cuidados y la desnutrición.
 
 ### Cambios del envejecimiento que afectan la nutrición
 
@@ -3567,7 +3555,7 @@ La guía ESPEN de 2022 recomienda **tamizar a todas las personas mayores de form
 
 El MNA-SF, en sus dos versiones, se validó en **5.722 personas mayores de cinco ciudades de Latinoamérica** (incluida Santiago), con buena precisión (0,88). El corte de **31 cm de circunferencia de pantorrilla** mostró buena sensibilidad y especificidad para reemplazar al IMC (Lera y colaboradores, 2016).
 
-Frecuencia sugerida en clase: semanal en hospitalizados, mensual en institucionalizados y al menos anual en la comunidad.
+Frecuencia sugerida: semanal en hospitalizados, mensual en institucionalizados y al menos anual en la comunidad.
 
 ### Medir el cuerpo cuando cambia con la edad
 
@@ -3582,7 +3570,7 @@ Frecuencia sugerida en clase: semanal en hospitalizados, mensual en instituciona
 
 - **Dinamometría:** fuerza de agarre, barata y no invasiva. El dinamómetro Jamar es el más usado. La mano dominante tiene alrededor de 10 % más de fuerza.
 - **SPPB:** marcha de 3 metros, equilibrio y 5 sentadillas desde una silla; de 0 a 12 puntos. Un puntaje de 8 o menos indica bajo rendimiento físico (EWGSOP2).
-- **Timed Up and Go (TUG):** levantarse, caminar 3 metros, volver y sentarse. En clase: 10 segundos o menos es normal, 11–20 es riesgo leve de caídas y más de 20 es riesgo alto.
+- **Timed Up and Go (TUG):** levantarse, caminar 3 metros, volver y sentarse. Una clasificación usada en clínica: 10 segundos o menos es normal, 11–20 es riesgo leve de caídas y más de 20 es riesgo alto.
 
 ### Sarcopenia y fragilidad
 
@@ -3608,7 +3596,7 @@ Es más frecuente en personas con enfermedades neurológicas o institucionalizad
 
 ### Cuánto necesita comer una persona mayor
 
-Así lo mostró la clase, a partir de la guía ESPEN 2022 (Volkert y colaboradores, 2022):
+Una forma de resumirlo, a partir de la guía ESPEN 2022 (Volkert y colaboradores, 2022):
 
 | Nutriente | Recomendación | Situación |
 |---|---|---|
@@ -3621,7 +3609,7 @@ Así lo mostró la clase, a partir de la guía ESPEN 2022 (Volkert y colaborador
 
 **Resistencia anabólica:** el músculo envejecido necesita más estímulo para fabricar proteína. Un adulto joven responde con unos 20 g de proteína de buena calidad (1,5–2 g de leucina); una persona mayor necesita 25–35 g por comida (2,5–3 g de leucina). La inflamación crónica y el sedentarismo empeoran esta resistencia, y **el ejercicio la mejora**: la nutrición sola no alcanza.
 
-Micronutrientes críticos: **vitamina D**, B12, ácido fólico, calcio, hierro y zinc. La clase mencionó suplementar calcio (1.200 mg/día) y vitamina D para reducir la pérdida ósea y las fracturas.
+Micronutrientes críticos: **vitamina D**, B12, ácido fólico, calcio, hierro y zinc. Se suele indicar calcio (1.200 mg/día) y vitamina D para reducir la pérdida ósea y las fracturas.
 
 ### Patrones alimentarios
 
@@ -3633,10 +3621,8 @@ Me quedo con que en la persona mayor la nutrición y el ejercicio son la misma i
 
 ### Límites
 
-- Los cortes del MNA, del TUG, la tabla de requerimientos y los datos de envejecimiento en Chile vienen de la clase; algunos no los pude revisar en el original.
-- La tabla de proteína no aplica igual en enfermedad renal: se ajusta con el equipo según la etapa.
-
-[[repaso:clase5-mayor]]`,
+- Los cortes del MNA y del TUG, la tabla de requerimientos y los datos de envejecimiento en Chile no los pude revisar todos en el documento original.
+- La tabla de proteína no aplica igual en enfermedad renal: se ajusta con el equipo según la etapa.`,
     references: [
       {
         author: 'Volkert D, Beck AM, Cederholm T, et al.',

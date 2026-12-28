@@ -41,7 +41,7 @@ const Pizarra = lazy(() => import("./components/Pizarra").then((m) => ({ default
 import { ARTICULOS_OCULTOS, REDIRECCIONES } from "./data/revision";
 import exercisePolypillImg from "./assets/images/exercise_polypill_1781741842587.jpg";
 
-type TabType = "journal" | "infografias" | "sobre-mi" | "biblioteca" | "pizarra" | "borradores" | "kit" | "estudio";
+type TabType = "journal" | "infografias" | "sobre-mi" | "biblioteca" | "pizarra" | "borradores" | "kit";
 type AudienceFilter = "todos" | "paciente" | "clinico";
 
 const SPANISH_MONTHS: Record<string, number> = {
@@ -81,24 +81,6 @@ const SORTED_ARTICLES: Article[] = STATIC_ARTICLES.filter((a) => !ARTICULOS_OCUL
   .sort((a, b) => parseSpanishDate(b.date) - parseSpanishDate(a.date));
 
 
-// Repaso del magíster (#/estudio): artículos agrupados por clase. No aparece en el menú.
-const ESTUDIO: { titulo: string; bajada: string; slugs: string[] }[] = [
-  {
-    titulo: "Clase 3 · Nutrición, ejercicio y enfermedad",
-    bajada: "Niños y adolescentes, diabetes pediátrica y obesidad con cirugía bariátrica.",
-    slugs: ["nutricion-ejercicio-ninos-adolescentes", "ejercicio-ninos-adolescentes-diabetes", "obesidad-cirugia-bariatrica-ejercicio"],
-  },
-  {
-    titulo: "Clase 5 · Manejo nutricional en la persona mayor",
-    bajada: "Pesquisa de desnutrición, antropometría, sarcopenia, disfagia y requerimientos.",
-    slugs: ["nutricion-persona-mayor"],
-  },
-  {
-    titulo: "Clase 7 · Riesgo cardiovascular y ejercicio",
-    bajada: "Calculadoras de riesgo, algoritmo ACSM, evaluación preparticipativa y ECG del deportista.",
-    slugs: ["chequeo-cardiovascular-antes-de-entrenar", "evaluacion-preparticipativa-ecg-deportista"],
-  },
-];
 
 // Borradores: no salen en el journal, solo en #/borradores (para revisión de Lukas).
 // Solo existen en desarrollo y en la vista previa (VITE_BORRADORES=1); nunca en myokine.web.app.
@@ -253,14 +235,6 @@ export default function App() {
         return;
       }
 
-      if (clean === "estudio") {
-        setActiveTab("estudio");
-        setSelectedArticle(null);
-        setSelectedInfografia(null);
-        window.scrollTo({ top: 0 });
-        return;
-      }
-
       if (clean === "pizarra") {
         setActiveTab("pizarra");
         setSelectedArticle(null);
@@ -325,7 +299,6 @@ export default function App() {
       biblioteca: "#/biblioteca",
       pizarra: "#/pizarra",
       borradores: "#/borradores",
-      estudio: "#/estudio",
       kit: "#/kit/espalda",
     };
     window.location.hash = hashMap[tab];
@@ -1670,39 +1643,6 @@ Lee el artículo completo en MyoKine (@myokinecl)
           <Suspense fallback={<p className="py-24 text-center text-[#5A6170]">Abriendo la Pizarra…</p>}>
             <Pizarra />
           </Suspense>
-        )}
-
-        {activeTab === "estudio" && !selectedArticle && (
-          <section className="max-w-3xl mx-auto">
-            <h1 className="font-display text-3xl sm:text-4xl font-bold text-[#1D2433] mb-3">Repaso del magíster</h1>
-            <p className="text-[#5A6170] mb-8 text-[17px]">
-              Lo que voy estudiando en el Magíster en Fisiología Clínica del Ejercicio, ordenado por clase. Cada artículo
-              termina con preguntas de alternativas para repasar.
-            </p>
-            {ESTUDIO.map((grupo) => (
-              <div key={grupo.titulo} className="mb-10">
-                <h2 className="font-display text-2xl font-bold text-[#1D2433] mb-1">{grupo.titulo}</h2>
-                <p className="text-[#5A6170] text-[15px] mb-4">{grupo.bajada}</p>
-                <ul className="space-y-3">
-                  {grupo.slugs
-                    .map((sl) => SORTED_ARTICLES.find((a) => a.slug === sl))
-                    .filter((a): a is Article => Boolean(a))
-                    .map((a) => (
-                      <li key={a.slug}>
-                        <a
-                          href={`#/articulo/${a.slug}`}
-                          className="block rounded-xl border border-[#E3E5E8] bg-white p-5 hover:border-[#0F5C4D] transition-colors"
-                        >
-                          <div className="text-xs font-semibold text-[#0F5C4D] mb-1">{a.readingTime} min de lectura</div>
-                          <div className="font-display text-lg font-bold text-[#1D2433]">{a.title}</div>
-                          <div className="text-sm text-[#5A6170] mt-1">{a.summary}</div>
-                        </a>
-                      </li>
-                    ))}
-                </ul>
-              </div>
-            ))}
-          </section>
         )}
 
         {activeTab === "borradores" && !selectedArticle && (
