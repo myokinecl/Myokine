@@ -3541,8 +3541,8 @@ No inventes explicaciones mecánicas fantásticas sobre liberar fascias pegadas,
   {
     id: '4',
     slug: 'mitos-cartilago-rodilla-neumaticos',
-    title: 'La verdad sobre el "desgaste de rodilla": Por qué tus cartílagos no son neumáticos',
-    subtitle: 'Hablar de "desgaste" ha generado mucho miedo. Qué dice la biología sobre el cartílago y la carga.',
+    title: 'La verdad sobre el "desgaste de rodilla": tu cartílago no es un neumático',
+    subtitle: 'Hablar de "desgaste" ha generado mucho miedo. Qué dicen los estudios sobre el cartílago, la carga y correr.',
     categoryType: 'paciente',
     categoryValue: 'evidencia-dolor',
     categoryLabel: 'Para el paciente',
@@ -3550,35 +3550,44 @@ No inventes explicaciones mecánicas fantásticas sobre liberar fascias pegadas,
     date: '20 de Abril, 2026',
     author: 'Lukas · MyoKine',
     readingTime: 4,
-    summary: '¿Te dijeron que tienes desgaste o que "ya no tienes cartílago"? El cartílago es tejido vivo que se adapta a la carga mecánica y no goma inerte.',
-    pullQuote: 'Dile a un paciente que su rodilla está "desgastada por el uso" y probablemente dejará de caminar para cuidarla. Explícale que su rodilla necesita carga para nutrir su cartílago y verás cómo reanuda su vida activa.',
-    content: `Si acudes a una consulta por molestias en la rodilla y el profesional te explica que tus articulaciones están *"gastadas"* o que *"tus cartílagos se están borrando debido al uso"*, es natural que sientas una enorme preocupación. Esa metáfora visual es letal: asocia inmediatamente tu cuerpo con una máquina inerte cuyos componentes se rompen inevitablemente por el roce continuo. Imaginas tus articulaciones rozando hueso con hueso como metales oxidados sin aceite.
+    summary: '¿Te dijeron que tienes "desgaste" o que "ya no tienes cartílago"? El cartílago es tejido vivo, cambios en la resonancia son frecuentes en rodillas sin dolor y cargar la rodilla con ejercicio no parece dañarla.',
+    pullQuote: 'Si te dicen que tu rodilla está "gastada por el uso", lo lógico es dejar de usarla. Si entiendes que el cartílago es tejido vivo y que tolera bien la carga del ejercicio, lo lógico es seguir moviéndote.',
+    content: `Si consultas por dolor de rodilla y te explican que tus articulaciones están *"gastadas"* o que *"el cartílago se está borrando por el uso"*, es natural que te preocupes. La imagen que queda es la de una máquina: piezas que se rozan y que cada paso deja un poco peor. Y si la rodilla funciona así, lo lógico parece ser moverla lo menos posible.
 
-Pero hay un problema gigante con esta metáfora: **tú no eres una máquina inerte. Eres un organismo biológico vivo.**
+Esa imagen tiene un problema: tu rodilla no es una máquina. Es tejido vivo, y el tejido vivo responde a lo que le pides.
 
-Las máquinas acumulan daño con el uso y se desgastan de forma lineal. Los organismos vivos, en cambio, poseen una capacidad de autorregulación y remodelación tisular asombrosa. Tu cartílago articular no es un trozo de goma inerte como el neumático de un automóvil; es un tejido vivo dinámico que requiere de estímulos mecánicos continuos para mantener su viabilidad fisiológica.
+### El cartílago es tejido vivo
 
-### El cartílago articular se nutre de la carga
+El cartílago articular no tiene vasos sanguíneos propios. Recibe nutrientes desde el líquido que hay dentro de la articulación, y el movimiento ayuda a que ese líquido circule: al cargar y descargar la rodilla, el cartílago se comprime y se vuelve a expandir. Por eso, más que "gastarse" con el uso, el cartílago depende del movimiento.
 
-El cartílago articular es un tejido avascular (no tiene vasos sanguíneos directos) e aneural (no contiene terminaciones nerviosas). ¿Cómo se alimenta y elimina sus desechos metabólicos entonces? A través de un proceso físico de bombeo de fluido mecánico llamado **difusión hidrodinámica**, el cual ocurre de forma exclusiva mediante ciclos repetitivos de compresión y descompresión.
+¿Y qué pasa cuando se prueba de verdad? Alessio Bricca y su equipo (2019) revisaron 9 ensayos clínicos que midieron el cartílago con resonancia antes y después de programas de ejercicio con carga, en personas con artrosis de rodilla o con más riesgo de tenerla. La conclusión: **el ejercicio con carga no parece dañar el cartílago**. En la mayoría de las comparaciones no hubo cambios, en algunas hubo mejoras en la composición del cartílago y en una hubo un resultado negativo. La calidad de la evidencia es baja, pero apunta en una dirección tranquilizadora.
 
-Cuando caminas, corres o doblas la rodilla bajo carga, la presión empuja el líquido sinovial cargado de nutrientes hacia el interior de la matriz del cartílago. Al liberar la carga, los desechos de desecho celular celular se expulsan hacia la cavidad articular para su filtración biológica ordinaria. 
+### Lo que dice la resonancia no siempre explica el dolor
 
-Si dejas de moverte o reduces drásticamente la actividad diaria por miedo al "roce", detienes este bombeo biológico saludable. El cartílago, privado de su nutrición regular, comienza a ablandarse e inhibe su capacidad protectora. El reposo no recupera tu cartílago: la inactividad lo desnutre.
+Adam Culvenor y su equipo (2019) juntaron 63 estudios con resonancias de rodilla de 4.751 adultos **sin dolor y sin lesiones previas**. Esto encontraron:
 
-### ¿Qué dice la ciencia sobre correr y la artrosis?
+- **Defectos del cartílago:** en el 11% de los menores de 40 años y en el 43% de los de 40 años o más.
+- **Lesiones de menisco:** en el 4% de los menores de 40 y en el 19% de los de 40 o más.
 
-Durante mucho tiempo se pensó que correr largas distancias arruinaba las rodillas de por vida. Sin embargo, estudios epidemiológicos amplios (como el metanálisis de Alentorn-Geli et al., 2017) demuestran que los corredores recreativos habituales presentan de hecho **tasas significativamente menores** de artrosis de rodilla e inflamación sinovial en comparación con sujetos sedentarios emparejados por edad.
+Es decir, muchas rodillas que no duelen tienen hallazgos parecidos a los que aparecen en un informe. Los autores concluyen que estos hallazgos deben interpretarse junto con lo que le pasa a la persona, no por sí solos.
 
-Los datos apuntan a que los ciclos rítmicos de carga mecánica asociados a la marcha o el trote recreativo actúan como un estímulo anabólico potente, estimulando la diferenciación celular de los condrocitos y fortaleciendo la calidad estructural de la matriz de colágeno articular y del hueso subcondral subyacente.
+### ¿Correr arruina las rodillas?
+
+Es una de las dudas más frecuentes. Eduard Alentorn-Geli y su equipo (2017) analizaron 17 estudios con más de 114.000 personas y compararon cuántas tenían artrosis de cadera o rodilla.
+
+[[figura:rodilla-correr-artrosis]]
+
+Los corredores recreativos tuvieron **menos artrosis** (3,5%) que las personas sedentarias (10,2%) y que los corredores de competencia (13,3%). Cuando se compara el riesgo directamente (con *odds ratio*), la diferencia entre corredores recreativos y sedentarios no fue estadísticamente significativa. Aun así, en este análisis correr por gusto no se asoció a más artrosis.
+
+Ojo con lo que este estudio puede y no puede decir. Es una asociación: no prueba que correr proteja la rodilla. Puede que las personas que corren sean distintas en otras cosas (peso, lesiones previas, otros hábitos). Lo que sí muestra es que la idea de que correr de forma recreativa "gasta" las rodillas no tiene respaldo en estos datos. Los propios autores plantean que tanto una vida sedentaria como muchos años de volumen muy alto de carrera se asocian a más artrosis.
 
 ### Toma las riendas de tu proceso
 
-Si tienes un diagnóstico de artrosis en tu rodilla, no asumas que tu cuerpo se está averiando irremediablemente. Tu rodilla sigue siendo una estructura asombrosamente fuerte. La clave clínica para restaurar tu salud articular radica en dosificar la carga:
+Si te diagnosticaron artrosis de rodilla, no significa que tu rodilla se esté desarmando. Sigue siendo una estructura fuerte que puede adaptarse:
 
-- **Movimiento progresivo adaptado:** Realiza actividades mecánicas que desafíen tus músculos de forma cómoda y tolerable.
-- **Evita la inmovilización defensiva prolongada:** El movimiento en rangos libres irriga tus tejidos y reprograma las alertas de peligro de tu cerebro.
-- **Busca un profesional de la kinesiología actualizado:** Alguien que entienda que tu cuerpo se adapta a la carga y te ayude a programar la dosificación ideal en lugar de prohibirte mover el cuerpo.`,
+- **Muévete y carga de forma progresiva:** ejercicios que desafíen tus músculos y que puedas tolerar. Una molestia leve durante el ejercicio no significa que estés haciendo daño.
+- **Evita dejar de moverte por miedo:** el reposo prolongado no protege el cartílago ni baja el dolor a la larga.
+- **Busca un profesional que te ayude a dosificar:** alguien que ajuste la carga a cómo responde tu rodilla, en vez de prohibirte moverte.`,
     references: [
       {
         author: 'Alentorn-Geli E, Samuelsson K, Musahl V, et al.',
@@ -3593,6 +3602,13 @@ Si tienes un diagnóstico de artrosis en tu rodilla, no asumas que tu cuerpo se 
         journal: 'British Journal of Sports Medicine',
         doi: '10.1136/bjsports-2018-099257',
         title: 'Prevalence of knee osteoarthritis features on magnetic resonance imaging in asymptomatic uninjured adults: a systematic review and meta-analysis'
+      },
+      {
+        author: 'Bricca A, Juhl CB, Steultjens M, Wirth W, Roos EM.',
+        year: '2019',
+        journal: 'British Journal of Sports Medicine',
+        doi: '10.1136/bjsports-2017-098661',
+        title: 'Impact of exercise on articular cartilage in people at risk of, or with established, knee osteoarthritis: a systematic review of randomised controlled trials'
       }
     ]
   },
