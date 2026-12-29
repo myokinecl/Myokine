@@ -1115,6 +1115,20 @@ const LISTA: Figura[] = [
       { titulo: "Siempre se estudian", tono: "gris", puntos: ["Onda T invertida", "Depresión del ST", "Ondas Q patológicas", "Preexcitación o QT prolongado", "Dos o más extrasístoles ventriculares"] },
     ],
   },
+  {
+    id: "rodilla-correr-artrosis",
+    tipo: "barras",
+    titulo: "¿Correr por gusto se asocia a más artrosis?",
+    bajada: "Porcentaje de personas con artrosis de cadera o rodilla, según si corren y a qué nivel.",
+    fuente: "Alentorn-Geli et al. JOSPT 2017 · 17 estudios, 114.829 personas · estudio de asociación",
+    unidad: "%",
+    max: 15,
+    items: [
+      { label: "Corredores recreativos", valores: [3.5] },
+      { label: "Personas sedentarias", valores: [10.2] },
+      { label: "Corredores de competencia", valores: [13.3] },
+    ],
+  },
 ];
 
 export const FIGURAS: Record<string, Figura> = Object.fromEntries(LISTA.map((f) => [f.id, f]));
