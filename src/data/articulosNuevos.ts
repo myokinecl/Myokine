@@ -3700,6 +3700,8 @@ Una aclaración honesta: estas señales **no son un diagnóstico**. Son pistas p
 - **Pierdes fuerza** en un brazo o una pierna, o el adormecimiento se extiende.
 - **Usas corticoides por mucho tiempo, tienes osteoporosis** o el sistema inmune debilitado, y apareció un dolor fuerte en la espalda.
 
+[[figura:senales-alarma]]
+
 ### Por zona
 
 **Espalda baja.** El marco internacional de señales de alarma de la columna agrupa cuatro situaciones graves y poco frecuentes: compresión de los nervios al final de la columna (cambios al orinar o en las deposiciones, adormecimiento entre las piernas, dolor o debilidad en ambas piernas), cáncer (antecedente de cáncer, baja de peso, dolor nocturno), fractura (osteoporosis, golpe fuerte, dolor muy intenso o que empeora) e infección (fiebre, sistema inmune debilitado, uso de corticoides) (Finucane y colaboradores, 2020).

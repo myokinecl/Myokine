@@ -1129,6 +1129,36 @@ const LISTA: Figura[] = [
       { label: "Corredores de competencia", valores: [13.3] },
     ],
   },
+  {
+    id: "senales-alarma",
+    tipo: "lista",
+    titulo: "¿Cuándo consultar por un dolor?",
+    bajada: "La mayoría de los dolores no son graves. Estas señales son la excepción.",
+    fuente: "Finucane 2020 · Rushton 2023 · Do 2019 (SNNOOP10) · No reemplaza una evaluación",
+    columnas: [
+      {
+        titulo: "Urgencias hoy (o llama al 131)",
+        tono: "verde",
+        puntos: [
+          "Cambios al orinar o en las deposiciones, o adormecimiento entre las piernas",
+          "Dolor de cabeza repentino, el peor de tu vida",
+          "Visión doble, dificultad para hablar o debilidad de un lado",
+          "Tras un golpe, no puedes apoyar ni mover la zona",
+          "Dolor en el pecho, falta de aire o desmayo",
+        ],
+      },
+      {
+        titulo: "Consulta en días, no semanas",
+        tono: "gris",
+        puntos: [
+          "Fiebre, o una articulación roja, caliente e hinchada",
+          "Bajaste de peso sin querer o tuviste cáncer",
+          "Dolor que no cambia con nada y te despierta cada noche",
+          "Pierdes fuerza o el adormecimiento avanza",
+        ],
+      },
+    ],
+  },
 ];
 
 export const FIGURAS: Record<string, Figura> = Object.fromEntries(LISTA.map((f) => [f.id, f]));
