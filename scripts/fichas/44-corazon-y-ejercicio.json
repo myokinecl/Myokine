@@ -22,7 +22,7 @@
     {"titulo": "Chequeo antes si", "icono": "si", "items": ["Tienes una enfermedad del corazón, diabetes o de los riñones y no entrenas", "Quieres pasar a ejercicio intenso con una de ellas", "Un familiar murió de forma súbita y joven"]},
     {"titulo": "Detente y consulta si", "icono": "no", "items": ["Dolor o presión en el pecho", "Falta de aire que no calza con el esfuerzo", "Mareo, desmayo o palpitaciones"]}
   ],
-  "recuerda": "Si tienes dolor en el pecho que no pasa, mucha falta de aire o te desmayas, llama al 131 de inmediato.",
+  "recuerda": "Si tienes dolor en el pecho que no pasa, mucha falta de aire o te desmayas, ve a urgencias de inmediato.",
   "fuentes": "Riebe D et al. Med Sci Sports Exerc 2015 · Albert CM et al. N Engl J Med 2000 · Kim JH et al. N Engl J Med 2012",
   "pie": "Material educativo. No reemplaza la evaluación médica."
 }
