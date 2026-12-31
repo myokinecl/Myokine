@@ -108,9 +108,9 @@ function Pregunta({ item, valor, onChange }: { item: Item; valor: Respuestas[str
   }
   if (item.tipo === "sino") {
     return (
-      <div className="flex items-center justify-between gap-4">
+      <div role="group" aria-label={item.texto} className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
         <span className="font-display text-[19px] font-semibold text-[#1D2433]">{item.texto}</span>
-        <div className="flex gap-2 shrink-0">
+        <div className="grid grid-cols-2 gap-2 shrink-0 sm:flex">
           {[
             [true, item.si_texto ?? "Sí"],
             [false, item.no_texto ?? "No"],
@@ -118,8 +118,9 @@ function Pregunta({ item, valor, onChange }: { item: Item; valor: Respuestas[str
             <button
               key={String(v)}
               type="button"
+              aria-pressed={valor === v}
               onClick={() => onChange(v as boolean)}
-              className={`min-w-[64px] rounded-[10px] px-4 py-2.5 text-[17px] font-semibold border ${
+              className={`min-h-[48px] sm:min-w-[64px] rounded-[10px] px-4 py-2.5 text-[17px] font-semibold border ${
                 valor === v ? "bg-[#1D2433] text-white border-[#1D2433]" : "bg-white text-[#1D2433] border-[#E3E5E8]"
               }`}
             >
@@ -139,8 +140,9 @@ function Pregunta({ item, valor, onChange }: { item: Item; valor: Respuestas[str
             <button
               key={o.valor}
               type="button"
+              aria-pressed={valor === o.valor}
               onClick={() => onChange(o.valor)}
-              className={`text-left rounded-[10px] px-4 py-3 text-[17px] border ${
+              className={`text-left min-h-[48px] rounded-[10px] px-4 py-3 text-[17px] border ${
                 valor === o.valor ? "bg-[#1D2433] text-white border-[#1D2433]" : "bg-white text-[#1D2433] border-[#E3E5E8]"
               }`}
             >
@@ -193,14 +195,15 @@ function Pregunta({ item, valor, onChange }: { item: Item; valor: Respuestas[str
         {item.texto}
         {item.opcional && <span className="text-[#5A6170] font-normal text-[15px]"> (opcional)</span>}
       </legend>
-      <div className="grid gap-1.5" style={{ gridTemplateColumns: `repeat(${n}, minmax(0, 1fr))` }}>
+      <div className="grid gap-1 sm:gap-1.5" style={{ gridTemplateColumns: `repeat(${n}, minmax(0, 1fr))` }}>
         {Array.from({ length: n }, (_, i) => item.min + i).map((v) => (
           <button
             key={v}
             type="button"
             aria-label={String(v)}
+            aria-pressed={valor === v}
             onClick={() => onChange(v)}
-            className={`aspect-square rounded-[8px] text-[16px] font-semibold border ${
+            className={`h-12 sm:h-auto sm:aspect-square rounded-[8px] text-[clamp(14px,4.4vw,17px)] font-semibold border tabular-nums ${
               valor === v ? "bg-[#1D2433] text-white border-[#1D2433]" : "bg-white text-[#1D2433] border-[#E3E5E8]"
             }`}
           >
