@@ -3019,7 +3019,7 @@ Me quedo con que el chequeo no es para dar permiso a moverse, sino para que quie
 
 - El estudio de Albert incluyó solo hombres médicos de Estados Unidos, y el de Kim solo carreras de larga distancia.
 - El algoritmo del ACSM es para adultos que quieren empezar o progresar en ejercicio. La evaluación de deportistas jóvenes que compiten tiene sus propias recomendaciones, que pueden incluir un electrocardiograma.
-- Esto no reemplaza la evaluación de un médico cuando hay síntomas. **Si tienes dolor en el pecho que no pasa, mucha falta de aire o te desmayas, llama al 131 de inmediato.**`,
+- Esto no reemplaza la evaluación de un médico cuando hay síntomas. **Si tienes dolor en el pecho que no pasa, mucha falta de aire o te desmayas, ve a urgencias de inmediato.**`,
     references: [
       {
         author: 'Riebe D, Franklin BA, Thompson PD, et al.',
@@ -3135,7 +3135,7 @@ Me quedo con que la evaluación preparticipativa no es un trámite para firmar u
 - La guía alemana es para adultos aparentemente sanos y se basa sobre todo en consenso; sus autores piden estudiar si realmente previene eventos graves.
 - Si se debe hacer un ECG a todos los deportistas sigue en discusión, y las sociedades de distintos países no recomiendan lo mismo.
 - Los criterios de ECG de 2017 se pensaron para deportistas de 12 a 35 años; en niños y en mayores de 35 hay que interpretarlos con más cuidado.
-- Esto no reemplaza la evaluación médica. **Si alguien se desmaya o tiene dolor en el pecho que no pasa, llama al 131 de inmediato.**`,
+- Esto no reemplaza la evaluación médica. **Si alguien se desmaya o tiene dolor en el pecho que no pasa, hay que ir a urgencias de inmediato.**`,
     references: [
       {
         author: 'Joisten C, Hirschmüller A, Bauer P, et al.',
@@ -3684,7 +3684,7 @@ Me quedo con que en la persona mayor la nutrición y el ejercicio son la misma i
 
 Una aclaración honesta: estas señales **no son un diagnóstico**. Son pistas para consultar. La evidencia sobre qué tan bien predice cada una es limitada, por eso se usan junto con la historia y el examen de un profesional (Finucane y colaboradores, 2020).
 
-### Ve a urgencias o llama al 131 si…
+### Ve a urgencias si…
 
 - **Te cuesta orinar, no controlas la orina o las deposiciones, o sientes adormecida la zona entre las piernas** (la que tocaría un asiento de bicicleta), sobre todo si además duele la espalda o ambas piernas. Puede ser una compresión de los nervios al final de la columna, que necesita atención el mismo día.
 - **Tienes un dolor de cabeza repentino y muy intenso**, el peor de tu vida, que llega a su máximo en segundos o minutos.
@@ -3729,7 +3729,7 @@ Me quedo con que conocer las señales de alarma no es para asustarse, sino para 
 ### Límites
 
 - La mayoría de las señales de alarma tiene poca evidencia sobre qué tan bien predice una enfermedad grave por sí sola; se interpretan en conjunto.
-- Esta guía no reemplaza la evaluación de un profesional. **Ante una emergencia, llama al 131.**`,
+- Esta guía no reemplaza la evaluación de un profesional. **Ante una emergencia, ve a urgencias.**`,
     references: [
       {
         author: 'Finucane LM, Downie A, Mercer C, et al.',

@@ -1137,7 +1137,7 @@ const LISTA: Figura[] = [
     fuente: "Finucane 2020 · Rushton 2023 · Do 2019 (SNNOOP10) · No reemplaza una evaluación",
     columnas: [
       {
-        titulo: "Urgencias hoy (o llama al 131)",
+        titulo: "Urgencias hoy",
         tono: "verde",
         puntos: [
           "Cambios al orinar o en las deposiciones, o adormecimiento entre las piernas",
