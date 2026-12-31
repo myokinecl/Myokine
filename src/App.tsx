@@ -407,7 +407,7 @@ export default function App() {
             : activeTab === "pizarra"
             ? `Pizarra de consulta · ${base}`
             : activeTab === "cuestionarios"
-            ? `Cuestionarios para pacientes · ${base}`
+            ? `Cuestionarios · ${base}`
             : activeTab === "cuestionario"
             ? `Cuestionario · ${base}`
             : activeTab === "sobre-mi"
@@ -1366,7 +1366,7 @@ Lee el artículo completo en MyoKine (@myokinecl)
                 },
                 {
                   tab: "cuestionarios" as TabType,
-                  title: "Cuestionarios por WhatsApp",
+                  title: "Cuestionarios",
                   text: "Manda el link, el paciente responde en su celular y te llega el resultado por WhatsApp.",
                   cta: "Ver cuestionarios",
                   img: (

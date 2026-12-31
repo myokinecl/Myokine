@@ -26,7 +26,7 @@ export function ListaCuestionarios() {
   return (
     <div className="max-w-[860px] mx-auto px-5 md:px-8 py-10 md:py-14">
       <h1 className="font-display text-[34px] md:text-[44px] leading-[1.08] font-bold tracking-tight text-[#1D2433]">
-        Cuestionarios para pacientes
+        Cuestionarios
       </h1>
       <p className="font-serif text-[18px] leading-relaxed text-[#5A6170] mt-4 max-w-[640px]">
         Manda el link por WhatsApp. El paciente responde en su celular y, al terminar, te envía el resultado por WhatsApp con un botón.
@@ -112,8 +112,8 @@ function Pregunta({ item, valor, onChange }: { item: Item; valor: Respuestas[str
         <span className="font-display text-[19px] font-semibold text-[#1D2433]">{item.texto}</span>
         <div className="flex gap-2 shrink-0">
           {[
-            [true, "Sí"],
-            [false, "No"],
+            [true, item.si_texto ?? "Sí"],
+            [false, item.no_texto ?? "No"],
           ].map(([v, t]) => (
             <button
               key={String(v)}
@@ -148,6 +148,41 @@ function Pregunta({ item, valor, onChange }: { item: Item; valor: Respuestas[str
             </button>
           ))}
         </div>
+      </fieldset>
+    );
+  }
+  if (item.tipo === "deslizador") {
+    const tocado = typeof valor === "number";
+    return (
+      <fieldset>
+        <legend className="font-display text-[19px] font-semibold text-[#1D2433] mb-3">{item.texto}</legend>
+        <input
+          type="range"
+          min={0}
+          max={100}
+          step={1}
+          value={tocado ? (valor as number) : 50}
+          onChange={(e) => onChange(Number(e.target.value))}
+          onClick={(e) => onChange(Number((e.target as HTMLInputElement).value))}
+          className={`w-full accent-[#0F5C4D] ${tocado ? "" : "opacity-40"}`}
+          aria-label={item.texto}
+        />
+        <div className="flex justify-between font-serif text-[14px] text-[#5A6170] mt-1.5">
+          <span>{item.izq}</span>
+          <span className="text-right">{item.der}</span>
+        </div>
+        <p className="font-serif text-[14px] text-[#5A6170] mt-1">
+          {tocado ? `Marcaste ${valor} de 100` : valor === "na" ? "Marcaste que no aplica" : "Toca o desliza en la línea"}
+        </p>
+        {item.noAplica && (
+          <button
+            type="button"
+            onClick={() => onChange("na")}
+            className={`mt-2 rounded-[10px] px-4 py-2 text-[15px] border ${valor === "na" ? "bg-[#1D2433] text-white border-[#1D2433]" : "bg-white text-[#1D2433] border-[#E3E5E8]"}`}
+          >
+            {item.noAplica}
+          </button>
+        )}
       </fieldset>
     );
   }
@@ -188,15 +223,16 @@ export function ResponderCuestionario({ id }: { id: string; key?: string }) {
   const [r, setR] = useState<Respuestas>({});
   const [listo, setListo] = useState(false);
 
+  const visibles = useMemo(() => (c ? c.items.filter((it) => !it.si || it.si(r)) : []), [c, r]);
   const faltan = useMemo(
     () =>
       c
-        ? c.items.filter((it) => {
+        ? visibles.filter((it) => {
             if ("opcional" in it && it.opcional) return false;
             return r[it.id] === undefined || r[it.id] === "";
           }).length
         : 0,
-    [c, r]
+    [c, r, visibles]
   );
 
   if (!c) {
@@ -210,11 +246,28 @@ export function ResponderCuestionario({ id }: { id: string; key?: string }) {
 
   const res = c.resultado(r);
   const fecha = new Date().toLocaleDateString("es-CL");
+  const detalle = c.items
+    .map((it, i) => {
+      if (!visibles.includes(it)) return "";
+      const v = r[it.id];
+      if (v === undefined || v === "") return "";
+      let txt: string;
+      if (it.tipo === "sino") txt = v === true ? "Sí" : "No";
+      else if (it.tipo === "opciones") txt = it.opciones.find((o) => o.valor === v)?.texto ?? String(v);
+      else if (it.tipo === "deslizador") txt = v === "na" ? "No aplica" : `${v}/100`;
+      else txt = String(v);
+      return `${i + 1}. ${it.texto}: ${txt}`;
+    })
+    .filter(Boolean);
   const mensaje = [
     `Hola Lukas, ${nombre.trim() ? `soy ${nombre.trim().replace(/\.$/, "")}. ` : ""}Respondí el cuestionario "${c.nombreCorto}" (${fecha}).`,
     "",
+    "RESULTADO",
     ...res.lineas,
     res.nota ? `Nota: ${res.nota}` : "",
+    "",
+    "RESPUESTAS",
+    ...detalle,
   ]
     .filter((l, i, a) => !(l === "" && a[i - 1] === ""))
     .join("\n");
@@ -248,9 +301,9 @@ export function ResponderCuestionario({ id }: { id: string; key?: string }) {
               className="mt-2 w-full rounded-[10px] border border-[#E3E5E8] px-4 py-3 text-[17px] focus:outline-none focus:border-[#0F5C4D]"
             />
           </label>
-          {c.items.map((it) => {
-            const g = it.tipo === "sino" && it.grupo && it.grupo !== grupoPrevio ? it.grupo : "";
-            if (it.tipo === "sino" && it.grupo) grupoPrevio = it.grupo;
+          {visibles.map((it) => {
+            const g = it.grupo && it.grupo !== grupoPrevio ? it.grupo : "";
+            if (it.grupo) grupoPrevio = it.grupo;
             return (
               <div key={it.id}>
                 {g && <p className="font-serif text-[18px] text-[#1D2433] mb-4 pt-2 border-t border-[#E3E5E8]">{g}</p>}
