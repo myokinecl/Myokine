@@ -611,10 +611,49 @@ export const CUESTIONARIOS: Cuestionario[] = [
       "Sullivan MJL, Bishop SR, Pivik J. Psychol Assess. 1995;7(4):524-32. Versión española en deportistas: Olmedilla Zafra A, et al. Cuadernos de Psicología del Deporte. 2013;13(1):83-93.",
     estado: "listo",
   },
+  {
+    id: "tsk11",
+    titulo: "Escala Tampa de kinesiofobia (TSK-11)",
+    nombreCorto: "TSK-11",
+    categoria: "creencias",
+    paraQue:
+      "Miedo al movimiento y a lesionarse. 11 afirmaciones de 1 (totalmente en desacuerdo) a 4 (totalmente de acuerdo); total 11 a 44, más alto = más miedo. Versión española TSK-11SV (Gómez-Pérez 2011), con dos factores: evitación de la actividad y daño.",
+    intro:
+      "A continuación se enumeran una serie de afirmaciones. Lo que usted ha de hacer es indicar hasta qué punto eso ocurre en su caso según la siguiente escala: 1 = totalmente en desacuerdo, 4 = totalmente de acuerdo.",
+    items: [
+      "Tengo miedo de lesionarme si hago ejercicio físico.",
+      "Si me dejara vencer por el dolor, el dolor aumentaría.",
+      "Mi cuerpo me está diciendo que tengo algo serio.",
+      "Tener dolor siempre quiere decir que en el cuerpo hay una lesión.",
+      "Tengo miedo a lesionarme sin querer.",
+      "Lo más seguro para evitar que aumente el dolor es tener cuidado y no hacer movimientos innecesarios.",
+      "No me dolería tanto si no tuviese algo serio en mi cuerpo.",
+      "El dolor me dice cuándo debo parar la actividad para no lesionarme.",
+      "No es seguro para una persona con mi enfermedad hacer actividades físicas.",
+      "No puedo hacer todo lo que la gente normal hace porque me podría lesionar con facilidad.",
+      "Nadie debería hacer actividades físicas cuando tiene dolor.",
+    ].map(
+      (texto, i): Item => ({
+        id: `q${i + 1}`,
+        tipo: "escala",
+        texto: `${i + 1}. ${texto}`,
+        min: 1,
+        max: 4,
+        izq: "Totalmente en desacuerdo",
+        der: "Totalmente de acuerdo",
+      })
+    ),
+    resultado: (r) => {
+      const total = Array.from({ length: 11 }, (_, i) => num(r[`q${i + 1}`]) ?? 0).reduce((a, b) => a + b, 0);
+      return { lineas: [`TSK-11: ${total}/44`] };
+    },
+    fuente:
+      "Gómez-Pérez L, López-Martínez AE, Ruiz-Párraga GT. J Pain. 2011;12(4):425-35. Texto del formulario TSK-11SV publicado por Pain in Motion.",
+    estado: "listo",
+  },
   // Pendientes: se activan cuando tengamos el texto exacto de la versión validada en español.
   ...(
     [
-      ["tsk11", "Escala Tampa de kinesiofobia (TSK-11)", "TSK-11", "creencias", "Miedo al movimiento y a volver a lesionarse."],
       ["visap", "VISA-P", "VISA-P", "tendon", "Tendinopatía rotuliana."],
     ] as const
   ).map(
