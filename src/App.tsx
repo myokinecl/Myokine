@@ -29,6 +29,7 @@ import { calcularNuevos } from "./lib/nuevos";
 import { STATIC_ARTICLES, CATEGORIES, Article, BORRADORES } from "./data";
 import { INFOGRAFIAS, Infografia } from "./data/infografias";
 import Kits, { buscarKit } from "./components/Kits";
+import { ListaCuestionarios, ResponderCuestionario } from "./components/Cuestionarios";
 import Camino, { CaminosPortada, CAMINOS_IDS, type CaminoId } from "./components/Caminos";
 import TresMinutos from "./components/TresMinutos";
 import InstalarApp from "./components/InstalarApp";
@@ -42,7 +43,7 @@ const Pizarra = lazy(() => import("./components/Pizarra").then((m) => ({ default
 import { ARTICULOS_OCULTOS, REDIRECCIONES } from "./data/revision";
 import exercisePolypillImg from "./assets/images/exercise_polypill_1781741842587.jpg";
 
-type TabType = "journal" | "infografias" | "sobre-mi" | "biblioteca" | "pizarra" | "borradores" | "kit" | "camino";
+type TabType = "journal" | "infografias" | "sobre-mi" | "biblioteca" | "pizarra" | "borradores" | "kit" | "camino" | "cuestionarios" | "cuestionario";
 type AudienceFilter = "todos" | "paciente" | "clinico";
 
 const SPANISH_MONTHS: Record<string, number> = {
@@ -119,6 +120,7 @@ export default function App() {
   const [selectedTopic, setSelectedTopic] = useState<string | null>(null);
   const [kitSlug, setKitSlug] = useState<string | null>(null);
   const [caminoId, setCaminoId] = useState<CaminoId>("dolor");
+  const [cuestionarioId, setCuestionarioId] = useState<string>("");
   const [kitId, setKitId] = useState<string | null>(null);
   /** null = portada; "todos" = todos los artículos; otro = id de un tema. */
   const [grupo, setGrupo] = useState<string | null>(null);
@@ -249,6 +251,23 @@ export default function App() {
         return;
       }
 
+      if (clean === "cuestionarios") {
+        setActiveTab("cuestionarios");
+        setSelectedArticle(null);
+        setSelectedInfografia(null);
+        window.scrollTo({ top: 0 });
+        return;
+      }
+
+      if (clean.startsWith("c/")) {
+        setActiveTab("cuestionario");
+        setCuestionarioId(decodeURIComponent(clean.slice(2)));
+        setSelectedArticle(null);
+        setSelectedInfografia(null);
+        window.scrollTo({ top: 0 });
+        return;
+      }
+
       if (clean === "pizarra") {
         setActiveTab("pizarra");
         setSelectedArticle(null);
@@ -315,6 +334,8 @@ export default function App() {
       borradores: "#/borradores",
       kit: "#/kit/espalda",
       camino: "#/para/dolor",
+      cuestionarios: "#/cuestionarios",
+      cuestionario: "#/cuestionarios",
     };
     window.location.hash = hashMap[tab];
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -385,6 +406,10 @@ export default function App() {
             ? `${caminoId === "dolor" ? "Tengo dolor" : caminoId === "clinicos" ? "Atiendo pacientes" : "Estoy estudiando"} · ${base}`
             : activeTab === "pizarra"
             ? `Pizarra de consulta · ${base}`
+            : activeTab === "cuestionarios"
+            ? `Cuestionarios · ${base}`
+            : activeTab === "cuestionario"
+            ? `Cuestionario · ${base}`
             : activeTab === "sobre-mi"
               ? `Sobre mí · ${base}`
               : tema
@@ -1339,6 +1364,24 @@ Lee el artículo completo en MyoKine (@myokinecl)
                     </svg>
                   ),
                 },
+                {
+                  tab: "cuestionarios" as TabType,
+                  title: "Cuestionarios",
+                  text: "Manda el link, el paciente responde en su celular y te llega el resultado por WhatsApp.",
+                  cta: "Ver cuestionarios",
+                  img: (
+                    <svg viewBox="0 0 80 100" className="w-[70%] h-[80%]" aria-hidden="true">
+                      <rect x="12" y="8" width="56" height="84" rx="8" fill="#fff" stroke="#1D2433" strokeWidth="1.4" />
+                      <rect x="20" y="20" width="30" height="5" rx="2" fill="#1D2433" />
+                      {[34, 50, 66].map((y) => (
+                        <g key={y}>
+                          <rect x="20" y={y} width="8" height="8" rx="2" fill={y === 50 ? "#F5E663" : "#F6F7F8"} stroke="#1D2433" strokeWidth="1" />
+                          <rect x="32" y={y + 2} width="26" height="4" fill="#5A6170" opacity=".5" />
+                        </g>
+                      ))}
+                    </svg>
+                  ),
+                },
               ].map((t) => (
                 <button
                   key={t.tab}
@@ -1675,6 +1718,9 @@ Lee el artículo completo en MyoKine (@myokinecl)
         )}
 
         {/* VIEW 3: ACADEMIA (Fixed 6-question Quiz only) */}
+        {activeTab === "cuestionarios" && !selectedArticle && <ListaCuestionarios />}
+        {activeTab === "cuestionario" && !selectedArticle && <ResponderCuestionario key={cuestionarioId} id={cuestionarioId} />}
+
         {activeTab === "pizarra" && !selectedArticle && (
           <Suspense fallback={<p className="py-24 text-center text-[#5A6170]">Abriendo la Pizarra…</p>}>
             <Pizarra />

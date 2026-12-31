@@ -3767,5 +3767,242 @@ Me quedo con que conocer las señales de alarma no es para asustarse, sino para 
         title: 'Management of shoulder pain in primary care: a review'
       }
     ]
+  },
+  {
+    id: '98',
+    slug: 'nocicepcion-necesaria-para-el-dolor-weisman-2026',
+    title: '¿Puede haber dolor sin nocicepción? La propuesta de cambiar un aforismo clásico',
+    subtitle: 'Tres autores revisaron de dónde viene la frase "la nocicepción no es necesaria ni suficiente para el dolor" y proponen reemplazarla por "es necesaria, pero no suficiente". Qué argumentan, qué cambia en la consulta y qué queda en discusión.',
+    categoryType: 'tematica',
+    categoryValue: 'dolor-persistente',
+    categoryLabel: 'Dolor persistente y neurociencia',
+    audience: 'clinico',
+    date: '30 de Diciembre, 2026',
+    author: 'Lukas · MyoKine',
+    readingTime: 8,
+    summary: 'Weisman, Quintner y Cohen (Brain, 2026) revisan la evidencia citada para decir que puede haber dolor sin nocicepción (dolor fantasma, ilusiones, nocebo, estimulación cerebral) y concluyen que no se sostiene. Proponen que la nocicepción es necesaria pero no suficiente, sin restarle peso a lo psicológico y lo social.',
+    pullQuote: 'Que la nocicepción sea necesaria no significa que el dolor mida el daño. Significa que el dolor de tu paciente tiene una base biológica, aunque la imagen salga normal.',
+    paraHoy: {
+      decir: 'Tu dolor es real y tiene una explicación en cómo está funcionando tu sistema nervioso, aunque la resonancia no muestre una lesión.',
+      hacer: 'Evaluar la parte somática del dolor (qué lo provoca, qué lo alivia, signos de sensibilización) con el mismo cuidado que el sueño, el estrés y el contexto.',
+      evitar: 'Decirle a un paciente que su dolor "está en la cabeza" o que "no hay nada", y usar el aforismo antiguo como si fuera un hecho demostrado.',
+    },
+    content: `En cursos y libros de dolor se repite mucho una frase: **"la nocicepción no es necesaria ni suficiente para el dolor"**. Asaf Weisman, John Quintner y Milton Cohen publicaron en *Brain* (2026) una revisión crítica que cuestiona la primera mitad de esa frase. Proponen cambiarla por **"la nocicepción es necesaria, pero no suficiente"**.
+
+La segunda mitad nadie la discute: hay daño en los tejidos sin dolor, como en los soldados heridos que describió Beecher o en personas con neuropatía diabética. Lo que está en juego es si puede existir dolor sin ninguna forma de nocicepción.
+
+### Primero, los términos
+
+La IASP define la **nocicepción** como el proceso neural de codificar estímulos nocivos, es decir, la señal de que hay o puede haber daño. El **dolor** es la experiencia: sensorial y emocional, desagradable, asociada o parecida a la asociada con daño real o potencial.
+
+Los autores parten de un argumento lógico. Si la definición de dolor lo conecta con el daño, y la señal de daño es la nocicepción, entonces cuando hay dolor tiene que haber ocurrido algún tipo de nocicepción. Quien diga lo contrario tendría que demostrar que, en un caso concreto, no la hubo.
+
+### De dónde salió la frase
+
+Buscaron publicaciones que afirmaran que puede haber dolor sin nocicepción y encontraron 21. **Solo 8 citaban alguna fuente**, y varias de esas fuentes no respaldaban claramente la idea. La primera mención que rastrearon es de John Loeser, en 1980, cuando ponía como ejemplo el dolor del miembro fantasma. En ese momento no se conocía bien su fisiopatología y ni siquiera existía una definición formal de nocicepción.
+
+### La evidencia que revisaron
+
+**Dolor del miembro fantasma.** Hoy se sabe que después de una amputación hay actividad anormal en los nervios del muñón, neuromas, actividad espontánea en los ganglios de la raíz dorsal y cambios en la médula. Ensayos aleatorizados muestran que bloquear los nervios periféricos puede disminuir el dolor fantasma. En personas que nacieron sin una extremidad, los autores no encontraron ningún caso bien documentado de dolor fantasma espontáneo.
+
+**Ilusiones en el laboratorio.** En la ilusión de la mano de goma, los estudios no han controlado bien las "características de la demanda": las señales sutiles que llevan a los participantes a responder lo que creen que el investigador espera. En la ilusión de la parrilla térmica (barras tibias y frías intercaladas que pueden producir una sensación de quemazón), el efecto aparece solo en el 20 % al 60 % de las personas, y un estudio reciente sugiere que sí activa nociceptores y puede producir sensibilización central.
+
+**Dolor por nocebo y condicionamiento.** En dos experimentos les dijeron a los participantes que recibirían corriente en las sienes, pero no se aplicó ninguna, en un ambiente diseñado para ser estresante. Algunos reportaron dolor de cabeza. Los autores señalan dos problemas: no se controlaron las características de la demanda, y el estrés por sí mismo puede liberar sustancias que activan nociceptores. Sobre el dolor "condicionado", plantean que la respuesta aprendida ante un estímulo que parece dañino es el miedo, no el dolor.
+
+**Alodinia.** Que duela un roce en una zona sensibilizada no es dolor sin nocicepción. Lo que hay detrás es la sensibilización de neuronas nociceptivas periféricas o centrales.
+
+**Estimulación cerebral e imágenes.** Estimular eléctricamente el cerebro durante una cirugía puede producir dolor, pero eso puede ser la activación artificial del mismo sistema nociceptivo. Y ni la resonancia de la columna ni la resonancia funcional del cerebro pueden mostrar si hubo nocicepción o no.
+
+**El clavo en la bota.** Es el caso más citado: un obrero con un clavo que atravesó su bota, con un dolor tan fuerte que recibió analgésicos, y el clavo había pasado entre los dedos sin tocarlo. Para los autores fue una experiencia que se *parecía* a la de un daño potencial, pero no sirve como modelo del dolor persistente de un paciente.
+
+Su conclusión: **no hay evidencia clínica ni experimental que muestre con confianza dolor sin activación de alguna forma de nocicepción**.
+
+### Qué cambiaría en la consulta
+
+Los autores sacan tres consecuencias:
+
+1. **Todo dolor tiene, en principio, una explicación biológica.** Según ellos, los factores psicológicos y sociales no causan el dolor por sí solos, pero sí lo modulan, y hay que evaluarlos con el mismo peso que lo biológico dentro del modelo biopsicosocial.
+2. **Hay que distinguir dolor de sufrimiento.** No todo dolor viene con sufrimiento, y no todo el sufrimiento de una persona con dolor se explica por la nocicepción. Saber de dónde viene cada cosa cambia lo que se trata.
+3. **El dolor nociplástico encaja en esta idea.** No es un diagnóstico "por descarte" ni un dolor sin base: describe una nocicepción que está funcionando de forma alterada. Para quienes reciben la etiqueta de "síntomas médicamente no explicados", eso es una validación importante.
+
+Para profundizar en los mecanismos, la [serie de neurociencia del dolor en la práctica](#/articulo/neurociencia-dolor-practica-parte-1-transduccion-transmision-percepcion-hoegh-2022) explica la sensibilización periférica y central, y la [parte 8](#/articulo/neurociencia-dolor-practica-parte-8-dolor-nociceptivo-neuropatico-nociplastico-hoegh-2025) los tres tipos de dolor.
+
+### ¿Contradice la educación en dolor?
+
+No necesariamente. Que la nocicepción sea necesaria no quiere decir que el dolor mida el daño, ni que haya una lesión que buscar en la imagen. Un sistema nociceptivo sensibilizado puede mantener el dolor con muy poco daño, o sin daño visible. Lo que propone este artículo es dejar de decir que "el dolor puede existir sin nada en el cuerpo", porque esa frase puede sonarle al paciente a que su dolor es imaginario.
+
+### Lo que queda en discusión
+
+- Es una **revisión crítica de tres autores**, no un consenso. La búsqueda la hizo un solo revisor y no siguió un protocolo de revisión sistemática.
+- La propia IASP aclara que dolor y nocicepción son fenómenos distintos y que el dolor no se puede inferir solo de la actividad de las neuronas sensitivas.
+- Para que su idea funcione, los autores proponen **ampliar el concepto de nocicepción** a un "aparato nociceptivo" que incluye la interacción con el sistema inmune. Hay quienes podrían ver en eso un cambio de definición más que un hallazgo nuevo.
+- Varios de los fenómenos que discuten, como el nocebo o el dolor aprendido, siguen investigándose con diseños mejores.
+
+### Lo que me llevo
+
+Me quedo con la parte práctica: el dolor persistente de un paciente siempre merece una explicación biológica, aunque la imagen salga normal. Y eso no compite con mirar el sueño, el miedo o el estrés. Los suma.`,
+    references: [
+      {
+        author: 'Weisman A, Quintner J, Cohen M.',
+        year: '2026',
+        journal: 'Brain, 149(2):422-431',
+        doi: '10.1093/brain/awaf387',
+        title: 'Adieu to an aphorism: why nociception is necessary for pain'
+      }
+    ]
+  },
+  {
+    id: '99',
+    slug: 'curvas-dolor-a-lo-largo-de-la-vida-118-paises-2026',
+    title: 'El dolor a lo largo de la vida: lo que muestran 6 millones de personas en 118 países',
+    subtitle: 'Un estudio en Nature Medicine juntó encuestas de dolor de todo el mundo y armó curvas de referencia por edad, sexo y zona del cuerpo. La espalda es la zona más frecuente, las mujeres reportan más dolor en todas las zonas y la mayor parte aparece antes de los 55 años.',
+    categoryType: 'paciente',
+    categoryValue: 'evidencia-dolor',
+    categoryLabel: '¿Qué dice la evidencia sobre mi dolor?',
+    audience: 'ambos',
+    date: '30 de Diciembre, 2026',
+    author: 'Lukas · MyoKine',
+    readingTime: 7,
+    summary: 'Fillingim y colaboradores (Nature Medicine, 2026) analizaron el dolor reportado por 6.125.459 personas de 118 países. El dolor de espalda llegó al 40 %, las mujeres reportaron más dolor en las 11 zonas estudiadas y la mayor parte aparece antes de los 55 años. En países con menor desarrollo, el dolor en la vejez fue mucho más frecuente.',
+    pullQuote: 'Tener dolor de espalda en algún momento es de lo más común que hay. Saberlo no le quita importancia a tu dolor, pero sí le quita una parte del miedo.',
+    paraHoy: {
+      decir: 'El dolor de espalda es lo más frecuente que existe: cerca de 4 de cada 10 personas lo reportan. No eres un caso raro y hay mucho que se puede hacer.',
+      hacer: 'Preguntar por dolor en otras zonas del cuerpo, no solo en la que consulta, y considerar el peso corporal, el tabaco y la situación económica como parte del cuadro.',
+      evitar: 'Asumir que el dolor siempre aumenta con la edad o que es "normal" tener dolor por ser mayor.',
+    },
+    content: `¿Qué tan común es tener dolor? ¿A qué edad aparece? ¿Es igual en todo el mundo? Hasta ahora, las cifras variaban muchísimo entre estudios, de 8 % a 64 %, en parte porque cada encuesta preguntaba distinto. Un equipo internacional publicó en *Nature Medicine* (2026) el intento más grande hasta ahora de ordenarlas.
+
+### Qué hicieron
+
+Juntaron los datos individuales de **6.125.459 personas** de **118 países**, de 902 encuestas y cohortes hechas entre 1990 y 2025. Las edades iban de los 5 a más de 100 años. Igualaron las preguntas de cada estudio para comparar el dolor en **11 zonas del cuerpo**: cabeza, cara, cuello u hombro, mano o muñeca, codo, pecho, espalda, abdomen, cadera, rodilla y pie o tobillo.
+
+Todo es **dolor reportado por las personas**, no diagnósticos médicos. Eso permite incluir a quienes nunca llegaron a una consulta.
+
+### Lo que encontraron
+
+**La espalda es la zona más frecuente.** El dolor varió desde un 2 % en la cara hasta un **40 % en la espalda**.
+
+**Las mujeres reportaron más dolor en las 11 zonas.** La diferencia fue mayor en la cara, la cabeza y el abdomen. También reportaron más dolor intenso (7 o más de 10) y más dolor generalizado, cerca de 1,5 veces más que los hombres.
+
+**La mayor parte del dolor aparece antes de los 55 años.** En casi todas las zonas, el aumento más rápido ocurrió en la adultez joven y media. En la espalda, la cadera y la rodilla subió sobre todo entre los 20 y los 55 años.
+
+**No siempre aumenta con la edad.** En 7 de las 11 zonas, el dolor llega a un máximo y después baja. El dolor de cabeza fue más frecuente alrededor de los 34 años, y el de cuello u hombro cerca de los 62. El dolor intenso llegó a su máximo cerca de los 50 años y el dolor generalizado cerca de los 70. Lo que sí sube durante toda la vida es tener dolor en alguna parte del cuerpo: de cerca de 30 % a los 5 años a 70 % pasados los 100.
+
+**El lugar donde vives importa.** Hasta la adultez, las cifras se parecen entre regiones. Después de los 65 se separan: en los países con menor desarrollo humano, a los 80 años o más, el dolor en alguna parte del cuerpo fue **30,6 puntos porcentuales más frecuente** que en los países con mayor desarrollo. El dolor lumbar llegó casi al doble.
+
+### Tres factores que se pueden cambiar
+
+- **Obesidad.** Se asoció a más dolor en las zonas que cargan peso: pie o tobillo (1,9 veces más), rodilla (1,9) y cadera (1,6).
+- **Tabaco.** Fumar se asoció a algo más de dolor en todas las zonas hasta los 65 años.
+- **Ingresos.** Hubo un gradiente en todas las zonas: menos ingresos, más dolor. En el dolor de pecho, el grupo de menores ingresos tuvo el doble que el de mayores ingresos.
+
+En el mundo, estos tres factores explicaron en conjunto el **18,3 %** del dolor, con diferencias grandes entre regiones: 12,6 % en África subsahariana y 27,1 % en Europa del Este. En las regiones con menos desarrollo, lo que explica la mayor parte del dolor todavía no se conoce bien.
+
+### Qué significa para ti
+
+- Si tienes dolor de espalda, **estás en la situación más común que existe**. Eso no le quita importancia, pero sí debería quitarle parte del miedo.
+- El dolor no tiene por qué ir empeorando con los años. Para muchas zonas, lo esperable es que tenga un máximo y después disminuya.
+- Moverse, mantener un peso que te acomode y no fumar son cosas que se asocian a menos dolor.
+
+### Si eres clínico
+
+- Las curvas están disponibles en una herramienta abierta, el Global Pain Benchmarking Tool, para comparar una cohorte o un grupo de pacientes con la referencia mundial.
+- El dolor en varias zonas aumenta durante la adultez. Vale la pena preguntar por todo el cuerpo y no solo por la zona de consulta.
+- La situación económica no es un detalle. Se asocia al dolor en todas las zonas del cuerpo.
+
+### Límites
+
+- Casi todos los datos son **transversales**: muestran cómo cambia el dolor entre grupos de distintas edades, no cómo cambia en una misma persona con los años.
+- Las preguntas eran distintas entre estudios (dolor actual, del último mes o del último año), y aunque se ajustaron, puede quedar algo de diferencia.
+- Son **asociaciones**: que la obesidad o los ingresos se asocien al dolor no prueba que lo causen.
+- El estudio mide si hay dolor en un momento, no si es persistente.`,
+    references: [
+      {
+        author: 'Fillingim M, Tanguay-Sabourin C, Neuert L, et al.',
+        year: '2026',
+        journal: 'Nature Medicine, 32(11):4298-4306',
+        doi: '10.1038/s41591-026-04696-w',
+        title: 'Global and regional reference curves for pain across the lifespan in 6.1 million individuals in 118 countries'
+      }
+    ]
+  },
+  {
+    id: '100',
+    slug: 'ejercicio-artrosis-revision-de-revisiones-schleimer-2026',
+    title: 'Ejercicio en artrosis: ¿qué tan grande es realmente el efecto?',
+    subtitle: 'Una revisión de revisiones en RMD Open (2026) reanalizó la evidencia del ejercicio en artrosis de rodilla, cadera y mano. Los efectos fueron pequeños o mínimos, de corta duración y con certeza baja. Qué significa eso para cómo lo indicamos.',
+    categoryType: 'tematica',
+    categoryValue: 'rehabilitacion-razonamiento',
+    categoryLabel: 'Razonamiento clínico',
+    audience: 'clinico',
+    date: '30 de Diciembre, 2026',
+    author: 'Lukas · MyoKine',
+    readingTime: 8,
+    summary: 'Schleimer y colaboradores (RMD Open, 2026) reunieron 5 revisiones y 28 ensayos adicionales. Frente a placebo o a no tratar, el ejercicio tuvo efectos pequeños en el dolor de rodilla y mano, y casi nulos en cadera, con certeza baja o muy baja. Fue comparable a otros tratamientos conservadores y menos efectivo que la cirugía en casos seleccionados.',
+    pullQuote: 'El ejercicio sigue siendo una buena primera opción en artrosis, pero no por los motivos que solemos repetir. Conviene prometer menos y conversar más.',
+    paraHoy: {
+      decir: 'El ejercicio puede ayudarte con el dolor y a moverte mejor, aunque el efecto suele ser moderado. Vamos a ver juntos si te sirve a ti y cómo lo mantenemos en el tiempo.',
+      hacer: 'Medir el dolor y la función al inicio y a las 6 a 12 semanas, y conversar las opciones (ejercicio, educación, fármacos, cirugía) según las preferencias de la persona.',
+      evitar: 'Presentar el ejercicio como la solución que funciona para todos, o culpar al paciente si no mejora.',
+    },
+    content: `Todas las guías recomiendan el ejercicio como primera línea en artrosis. Lo repetimos en cursos, en redes y en la consulta. Pero, ¿cuánto ayuda realmente? Tobias Schleimer y su equipo publicaron en *RMD Open* (2026) una revisión de revisiones que intenta responderlo con números.
+
+### Qué hicieron
+
+Buscaron revisiones sistemáticas que compararan el ejercicio con placebo, con no tratar o con otros tratamientos, en artrosis de rodilla, cadera, mano, hombro y tobillo. Eligieron las mejores y más actuales, **volvieron a analizar sus datos** y, cuando la evidencia no era concluyente, sumaron ensayos más recientes.
+
+En total: **5 revisiones** (100 ensayos, 8.631 personas) y **28 ensayos adicionales** (4.360 personas). Pasaron el dolor y la función a una escala de 0 a 100 y definieron como mínimo relevante para el paciente **una diferencia de 8 puntos**. Desde ahí: menos de 8, irrelevante; de 8 a 12,5, pequeño; de 12,5 a 20, moderado; 20 o más, grande.
+
+### Lo que encontraron
+
+**Rodilla, frente a placebo.** El ejercicio redujo el dolor en 10,8 puntos, un efecto pequeño, con **certeza muy baja**. Al quedarse solo con los ensayos más grandes y mejor hechos, el efecto se achicó.
+
+**Rodilla, frente a no tratar.** Una reducción de 12,4 puntos en el corto plazo, también con certeza muy baja. En los ensayos más grandes y en los seguimientos más largos, el efecto fue menor.
+
+**Cadera.** Frente a no tratar, 6,7 puntos: un efecto **casi nulo**, con certeza moderada.
+
+**Mano.** Frente a no tratar, 10,0 puntos: un efecto **pequeño**, con certeza moderada.
+
+**Frente a otros tratamientos.** En rodilla, el ejercicio tuvo resultados parecidos a la educación, la terapia manual, los analgésicos, las infiltraciones y la artroscopía, con certeza variable.
+
+**Frente a la cirugía.** En pacientes seleccionados y a más largo plazo, el ejercicio fue menos efectivo que la osteotomía de rodilla (12,4 puntos de diferencia) y que el reemplazo articular (17,1 en rodilla y 24,2 en cadera).
+
+### Por qué los efectos pueden verse más grandes de lo que son
+
+- Muchos ensayos son **pequeños**, y los ensayos pequeños tienden a exagerar los efectos.
+- Comparar con "no hacer nada" no controla las expectativas ni la atención que recibe el paciente.
+- Se mezclan ejercicios muy distintos (fuerza, aeróbico, en el agua, en casa) y personas con síntomas muy diferentes.
+- La mayoría de los programas están pensados para el corto plazo. Con el tiempo baja la adherencia, y los síntomas de la artrosis van y vienen.
+
+### Qué hago con esto en la consulta
+
+Esto no quiere decir que el ejercicio no sirva. Es barato, seguro y tiene beneficios que van más allá de la articulación: en el corazón, el ánimo, el sueño y la fuerza para el día a día. Lo que cambia es la forma de presentarlo.
+
+1. **Prometer menos.** Un efecto pequeño puede ser suficiente para alguien y no para otro. Mejor decirlo desde el principio.
+2. **Medir.** Registra el dolor y la función al inicio y a las 6 a 12 semanas. Si no hay cambio, ajusta la dosis, el tipo de ejercicio o el plan.
+3. **Conversar las opciones.** Los autores recomiendan hablar con el paciente sobre si vale la pena el ejercicio frente a otras alternativas, considerando sus preferencias, los riesgos y la experiencia del clínico.
+4. **Pensar en el largo plazo.** Si el efecto se pierde cuando se deja de entrenar, el objetivo es que el ejercicio quepa en la vida de la persona.
+
+Si quieres revisar los mitos sobre el cartílago, en [este artículo](#/articulo/mitos-cartilago-rodilla-neumaticos) explico por qué la rodilla no funciona como un neumático.
+
+### Lo que queda en discusión
+
+- Las guías siguen recomendando el ejercicio como primera línea, y los mismos autores lo reconocen como la recomendación actual.
+- El umbral de 8 puntos se tomó del dolor musculoesquelético en general. Con otro umbral, algunas conclusiones cambian.
+- Hacer un "placebo de ejercicio" creíble es muy difícil, y por eso la comparación con placebo tiene tantas limitaciones.
+- En hombro y tobillo casi no hay evidencia.
+
+### Lo que me llevo
+
+Me quedo con que el ejercicio sigue siendo una buena primera opción en artrosis, pero no porque tenga un efecto grande sobre el dolor. Lo es porque es seguro, barato y sirve para mucho más que la articulación. Conviene prometer menos, medir y conversar más.`,
+    references: [
+      {
+        author: 'Schleimer T, Teichert F, Henriksen M, et al.',
+        year: '2026',
+        journal: 'RMD Open, 12(1)',
+        doi: '10.1136/rmdopen-2025-006275',
+        title: 'Effectiveness of exercise therapy for osteoarthritis: an overview of systematic reviews and randomised controlled trials'
+      }
+    ]
   }
 ];
