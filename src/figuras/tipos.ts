@@ -13,6 +13,8 @@ export type Figura = {
       unidad?: string;
       max?: number;
       series?: string[];
+      /** Línea punteada de referencia (por ejemplo, el cambio mínimo relevante). */
+      umbral?: { valor: number; texto: string };
       items: Barra[];
     }
   | { tipo: "pasos"; items: { titulo: string; texto: string }[] }

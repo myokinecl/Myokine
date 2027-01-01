@@ -237,7 +237,7 @@ function Cuerpo({ f, caja, fmt }: { f: Figura; caja: Caja; fmt: FormatoFigura })
       const series = f.series ?? [];
       const ns = Math.max(1, ...f.items.map((it) => it.valores.length));
       const max = f.max ?? Math.max(...f.items.flatMap((it) => it.valores));
-      const leyenda = series.length > 1 ? 70 : 0;
+      const leyenda = series.length > 1 ? 70 : f.umbral ? 64 : 0;
       const n = f.items.length;
       const fila = (caja.h - leyenda) / n;
       const fsL = Math.min(40, fila * (v ? 0.24 : 0.3));
@@ -257,6 +257,20 @@ function Cuerpo({ f, caja, fmt }: { f: Figura; caja: Caja; fmt: FormatoFigura })
                 </text>
               </g>
             ))}
+          {f.umbral && (() => {
+            const xu = barX + (f.umbral.valor / max) * barW;
+            const fsU = v ? 26 : 28;
+            const anchoTxt = f.umbral.texto.length * fsU * 0.52;
+            const alinear = xu + anchoTxt > caja.x + caja.w ? "end" : "start";
+            return (
+              <g>
+                <line x1={xu} x2={xu} y1={caja.y + 44} y2={caja.y + caja.h} stroke={C.tinta2} strokeWidth={3} strokeDasharray="10 10" />
+                <text x={alinear === "end" ? xu + 6 : xu - 6} y={caja.y + 30} textAnchor={alinear === "end" ? "end" : "start"} fontFamily={FONT} fontSize={fsU} fill={C.tinta2}>
+                  {f.umbral.texto}
+                </text>
+              </g>
+            );
+          })()}
           {f.items.map((it, i) => {
             const y0 = caja.y + leyenda + i * fila;
             const bloque = ns * (grosor + 6);
@@ -265,13 +279,24 @@ function Cuerpo({ f, caja, fmt }: { f: Figura; caja: Caja; fmt: FormatoFigura })
               <g key={i}>
                 <text
                   x={caja.x}
-                  y={v ? yb - altoLabel + fsL * 1.05 : yb + bloque / 2 + fsL * 0.35}
+                  y={v ? yb - altoLabel + fsL * 1.05 : yb + bloque / 2 + fsL * 0.35 - (it.nota ? fsL * 0.55 : 0)}
                   fontFamily={FONT}
                   fontSize={fsL}
                   fontWeight={600}
                   fill={C.tinta}
+                  {...(f.umbral ? { stroke: "#fff", strokeWidth: 10, paintOrder: "stroke", strokeLinejoin: "round" as const } : {})}
                 >
                   {it.label}
+                  {it.nota && (
+                    <tspan
+                      {...(v ? { dx: fsL * 0.5 } : { x: caja.x, dy: fsL * 1.15 })}
+                      fontSize={fsL * 0.75}
+                      fontWeight={400}
+                      fill={C.tinta2}
+                    >
+                      {it.nota}
+                    </tspan>
+                  )}
                 </text>
                 {it.valores.map((val, j) => {
                   const w = Math.max(4, (val / max) * barW);

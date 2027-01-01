@@ -1159,6 +1159,21 @@ const LISTA: Figura[] = [
       },
     ],
   },
+  {
+    id: "artrosis-ejercicio-efecto",
+    tipo: "barras",
+    titulo: "¿Cuánto baja el dolor con ejercicio en artrosis?",
+    bajada: "Diferencia en el dolor, en una escala de 0 a 100. Bajo 8 puntos, el cambio se considera poco relevante para la persona.",
+    fuente: "Schleimer et al. RMD Open 2026 · 5 revisiones y 28 ensayos",
+    max: 20,
+    umbral: { valor: 8, texto: "Mínimo relevante: 8 puntos" },
+    items: [
+      { label: "Rodilla vs. placebo", valores: [10.8], nota: "certeza muy baja" },
+      { label: "Rodilla vs. no tratar", valores: [12.4], nota: "certeza muy baja" },
+      { label: "Mano vs. no tratar", valores: [10], nota: "certeza moderada" },
+      { label: "Cadera vs. no tratar", valores: [6.7], nota: "certeza moderada" },
+    ],
+  },
 ];
 
 export const FIGURAS: Record<string, Figura> = Object.fromEntries(LISTA.map((f) => [f.id, f]));
