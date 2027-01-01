@@ -3945,7 +3945,7 @@ En el mundo, estos tres factores explicaron en conjunto el **18,3 %** del dolor,
       hacer: 'Medir el dolor y la función al inicio y a las 6 a 12 semanas, y conversar las opciones (ejercicio, educación, fármacos, cirugía) según las preferencias de la persona.',
       evitar: 'Presentar el ejercicio como la solución que funciona para todos, o culpar al paciente si no mejora.',
     },
-    content: `Todas las guías recomiendan el ejercicio como primera línea en artrosis. Lo repetimos en cursos, en redes y en la consulta. Pero, ¿cuánto ayuda realmente? Tobias Schleimer y su equipo publicaron en *RMD Open* (2026) una revisión de revisiones que intenta responderlo con números.
+    content: `Todas las guías recomiendan el ejercicio como primera línea en artrosis. Lo repetimos en cursos, en redes y en la consulta. Pero, ¿cuánto ayuda realmente? Tim Schleimer y su equipo publicaron en *RMD Open* (2026) una revisión de revisiones que intenta responderlo con números.
 
 ### Qué hicieron
 
@@ -3962,6 +3962,8 @@ En total: **5 revisiones** (100 ensayos, 8.631 personas) y **28 ensayos adiciona
 **Cadera.** Frente a no tratar, 6,7 puntos: un efecto **casi nulo**, con certeza moderada.
 
 **Mano.** Frente a no tratar, 10,0 puntos: un efecto **pequeño**, con certeza moderada.
+
+[[figura:artrosis-ejercicio-efecto]]
 
 **Frente a otros tratamientos.** En rodilla, el ejercicio tuvo resultados parecidos a la educación, la terapia manual, los analgésicos, las infiltraciones y la artroscopía, con certeza variable.
 
