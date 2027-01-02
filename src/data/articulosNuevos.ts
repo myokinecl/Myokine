@@ -4006,5 +4006,82 @@ Me quedo con que el ejercicio sigue siendo una buena primera opción en artrosis
         title: 'Effectiveness of exercise therapy for osteoarthritis: an overview of systematic reviews and randomised controlled trials'
       }
     ]
+  },
+  {
+    id: '101',
+    slug: 'comparacion-social-cambio-de-conducta-hoppen-2025',
+    title: 'Compararse con otros para cambiar hábitos: ¿funciona?',
+    subtitle: 'Un metaanálisis en Nature Human Behaviour (2025) reunió 79 ensayos sobre la comparación social como técnica para cambiar conductas. El efecto es pequeño, y en salud no se mantuvo en el tiempo. Qué sirve de esto en la consulta.',
+    categoryType: 'tematica',
+    categoryValue: 'rehabilitacion-razonamiento',
+    categoryLabel: 'Razonamiento clínico',
+    audience: 'ambos',
+    date: '2 de Enero, 2027',
+    author: 'Lukas · MyoKine',
+    readingTime: 7,
+    summary: 'Hoppen y colaboradores (Nature Human Behaviour, 2025) analizaron 79 ensayos aleatorizados con más de 1,3 millones de personas. Mostrar cómo nos va frente a otros cambió la conducta con un efecto pequeño. En salud funcionó a corto plazo, pero a los meses el efecto ya no se distinguía.',
+    pullQuote: 'Compararse con otros mueve un poco la aguja. Sirve más cuando la meta está a tu alcance y cuando también puedes verte avanzar a ti mismo.',
+    paraHoy: {
+      decir: 'Lo que más importa es cómo vas tú respecto de ti mismo hace unas semanas. Si te sirve compararte con alguien, que sea con alguien parecido a ti y que esté un paso más adelante, no en la cima.',
+      hacer: 'Registrar la misma medida varias veces (pasos, repeticiones, minutos caminando) y mostrarla en el tiempo. Si usas una referencia externa, que sea alcanzable y enfocada en lo que la persona quiere lograr.',
+      evitar: 'Usar rankings o comparaciones con los mejores como única estrategia, o esperar que un mensaje comparativo sostenga un hábito por meses.',
+    },
+    content: `"Tus vecinos gastan menos luz que tú." "Esta semana caminaste menos que el promedio de tu grupo." Mensajes así se usan para que la gente cambie lo que hace: ahorrar agua, tomar menos alcohol, moverse más, estudiar. Detrás hay una idea simple: nos comparamos todo el tiempo con otros, y eso podría empujarnos a cambiar.
+
+Thole Hoppen y su equipo, de la Universidad de Münster (Alemania), quisieron medir cuánto funciona. Publicaron en *Nature Human Behaviour* (2025) un metaanálisis de ensayos aleatorizados que usaron la comparación social como técnica de cambio de conducta.
+
+### Qué hicieron
+
+Reunieron **79 ensayos** con **1.356.521 personas**. Los estudios buscaban cambiar conductas de cuatro áreas: cuidado del medio ambiente (luz, agua), salud, rendimiento (por ejemplo, notas o trabajo) y participación en servicios. Solo se consideró el cambio en lo que la gente hizo, no en lo que dijo que pensaba hacer.
+
+En casi todos los ensayos la comparación social no iba sola. Lo más común era entregar a la persona, varias veces, su propio resultado junto al de otros. Así podía compararse con los demás y también consigo misma en el tiempo.
+
+### Lo que encontraron
+
+**A corto plazo** (unos 3,7 meses en promedio), compararse con otros cambió la conducta con un **efecto pequeño**: g = 0,17 frente a no recibir nada y g = 0,23 frente a otras intervenciones. La certeza fue baja o muy baja.
+
+**A largo plazo** (unos 6,2 meses), el efecto siguió siendo pequeño (g = 0,10), con certeza moderada.
+
+**En salud** el panorama cambia un poco. A corto plazo hubo un efecto pequeño (g = 0,19 frente a no recibir nada, 13 ensayos). Pero en los 5 ensayos de salud con seguimiento largo, el efecto ya **no se distinguía de cero** (g = 0,02).
+
+[[figura:comparacion-social-efecto]]
+
+### Qué pareció hacerlo funcionar mejor
+
+Son hallazgos preliminares, con pocos ensayos en cada análisis:
+
+- **Más sesiones, más efecto.** Cuantas más veces se entregaba la comparación, mayor fue el cambio (en el análisis frente a otras intervenciones).
+- **Apuntar a lo que se quiere lograr.** Funcionó mejor cuando la meta era aumentar algo deseado (por ejemplo, caminar más) que cuando era disminuir algo no deseado.
+- **Una meta alcanzable.** Compararse con alguien que está mejor, pero no tan lejos, se asoció a un cambio más duradero que compararse con una meta muy lejana (4 ensayos, certeza moderada).
+- **Sumarla a otras técnicas no agregó un efecto claro.** Cuando se añadía la comparación social a un paquete de otras estrategias, la diferencia no fue significativa (8 ensayos, certeza muy baja).
+
+### Por qué me interesa para la consulta
+
+En kinesiología usamos comparaciones todo el tiempo, muchas veces sin darnos cuenta: "a esta altura la mayoría ya está trotando", "las personas de tu edad hacen tantos pasos". Este trabajo sugiere que ese tipo de mensajes puede mover un poco la conducta, pero no sostiene un hábito por sí solo.
+
+Los mismos autores recuerdan que compararse a menudo con quienes están mejor se ha asociado, en otros estudios, a peor salud mental y física. En una persona con dolor persistente, que ya siente que va más lento que los demás, una comparación mal elegida puede pesar. Por eso prefiero usar primero la comparación con uno mismo: cómo estabas hace tres semanas y cómo estás hoy.
+
+Si hablamos de metas y de confianza, en [este artículo sobre autoeficacia](#/articulo/autoeficacia-sentirse-capaz-dolor) profundizo en por qué ver avances propios pesa tanto.
+
+### Límites
+
+- La mayoría de los ensayos se hizo en Estados Unidos y otros países de altos ingresos, y cerca de la mitad en estudiantes.
+- Los estudios eran muy distintos entre sí, y muchos tenían riesgo de sesgo en cómo se asignaron los grupos o porque no registraron su plan de análisis antes.
+- Frente a otras intervenciones hubo señales de sesgo de publicación: al ajustarlo, el efecto bajó de 0,23 a 0,15.
+- Los resultados hablan de promedios de grupo. No dicen quién cambia y quién no, ni por qué.
+- Incluyeron solo estudios que nombraban la comparación social de forma explícita. Pudieron quedar fuera otros que la usaban sin llamarla así.
+
+### Lo que me llevo
+
+Compararse con otros es una herramienta barata, y por eso un efecto pequeño puede tener sentido cuando llega a mucha gente. En la consulta, con una persona, me quedo con tres cosas: que la persona pueda verse avanzar, que la referencia sea alcanzable y que la meta esté puesta en lo que quiere lograr. Y no esperar que un mensaje comparativo haga el trabajo de un plan.`,
+    references: [
+      {
+        author: 'Hoppen TH, Cuno RM, Nelson J, Lemmel F, Schlechter P, Morina N.',
+        year: '2025',
+        journal: 'Nature Human Behaviour, 9(8), 1595-1612',
+        doi: '10.1038/s41562-025-02209-2',
+        title: 'Meta-analysis of randomized controlled trials examining social comparison as a behaviour change technique across the behavioural sciences'
+      }
+    ]
   }
 ];
