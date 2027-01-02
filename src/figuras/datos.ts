@@ -1174,6 +1174,21 @@ const LISTA: Figura[] = [
       { label: "Cadera vs. no tratar", valores: [6.7], nota: "certeza moderada" },
     ],
   },
+  {
+    id: "hombro-decision-cirugia",
+    tipo: "pasos",
+    titulo: "Lo que pesó al decidir operarse del hombro",
+    bajada: "Seis temas que aparecieron al entrevistar a 15 personas operadas del manguito rotador.",
+    fuente: "Malliaras et al. Disability and Rehabilitation 2021 · estudio cualitativo, 15 personas",
+    items: [
+      { titulo: "Había que resolverlo", texto: "Síntomas intensos que no cedían." },
+      { titulo: "Ya había hecho todo", texto: "Sentían que lo demás no había funcionado." },
+      { titulo: "Un problema mecánico", texto: "Creer que solo operarse arregla el tendón. Una idea discutible." },
+      { titulo: "Confianza en el cirujano", texto: "Mucha confianza en profesionales muy preparados." },
+      { titulo: "Muchas fuentes", texto: "Internet y conocidos. A veces faltó hablar de riesgos y alternativas." },
+      { titulo: "Trabas del sistema", texto: "El seguro y cómo se organiza la atención." },
+    ],
+  },
 ];
 
 export const FIGURAS: Record<string, Figura> = Object.fromEntries(LISTA.map((f) => [f.id, f]));
