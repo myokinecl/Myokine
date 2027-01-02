@@ -1189,6 +1189,20 @@ const LISTA: Figura[] = [
       { titulo: "Trabas del sistema", texto: "El seguro y cómo se organiza la atención." },
     ],
   },
+  {
+    id: "comparacion-social-efecto",
+    tipo: "barras",
+    titulo: "¿Cuánto cambia la conducta al compararse con otros?",
+    bajada: "Tamaño del efecto (g de Hedges) frente a no recibir nada. Cero es sin efecto.",
+    fuente: "Hoppen et al. Nature Human Behaviour 2025 · 79 ensayos, 1,36 millones de personas",
+    max: 0.25,
+    items: [
+      { label: "Todas, corto plazo", valores: [0.17], nota: "37 ensayos · certeza baja" },
+      { label: "Todas, largo plazo", valores: [0.1], nota: "13 ensayos · certeza moderada" },
+      { label: "Salud, corto plazo", valores: [0.19], nota: "13 ensayos" },
+      { label: "Salud, largo plazo", valores: [0.02], nota: "5 ensayos · no distinto de cero" },
+    ],
+  },
 ];
 
 export const FIGURAS: Record<string, Figura> = Object.fromEntries(LISTA.map((f) => [f.id, f]));
