@@ -4,7 +4,7 @@
 
 export type Respuestas = Record<string, number | string | boolean | undefined>;
 
-type Base = { id: string; texto: string; grupo?: string; si?: (r: Respuestas) => boolean };
+type Base = { id: string; texto: string; grupo?: string; si?: (r: Respuestas) => boolean; sinPeso?: boolean };
 export type Item =
   | (Base & { tipo: "escala"; min: number; max: number; izq: string; der: string; opcional?: boolean })
   | (Base & { tipo: "deslizador"; izq: string; der: string; opcional?: boolean; noAplica?: string })
@@ -25,6 +25,8 @@ export type Cuestionario = {
   resultado: (r: Respuestas) => Resultado;
   fuente: string;
   estado: "listo" | "pendiente";
+  lectura?: string; // cómo leer el puntaje (va en el resultado y en el WhatsApp)
+  altoEsMejor?: boolean; // para ordenar "lo que más pesa": true si un número alto es favorable
 };
 
 export type CategoriaId =
@@ -55,6 +57,7 @@ const ACTIVIDADES = [1, 2, 3, 4, 5];
 export const CUESTIONARIOS: Cuestionario[] = [
   {
     id: "dolor",
+    lectura: "0 = nada de dolor, 10 = el peor dolor imaginable.",
     titulo: "Intensidad del dolor (0 a 10)",
     nombreCorto: "Dolor 0-10",
     categoria: "seguimiento",
@@ -79,6 +82,8 @@ export const CUESTIONARIOS: Cuestionario[] = [
   },
   {
     id: "psfs",
+    lectura: "0 = no puede hacer la actividad, 10 = la hace igual que antes del problema.",
+    altoEsMejor: true,
     titulo: "Escala funcional específica del paciente (PSFS)",
     nombreCorto: "PSFS",
     categoria: "seguimiento",
@@ -102,6 +107,8 @@ export const CUESTIONARIOS: Cuestionario[] = [
   },
   {
     id: "cambio",
+    lectura: "De −7 (muchísimo peor) a +7 (muchísimo mejor); 0 = igual.",
+    altoEsMejor: true,
     titulo: "Escala de cambio global",
     nombreCorto: "Cambio global",
     categoria: "seguimiento",
@@ -172,6 +179,7 @@ export const CUESTIONARIOS: Cuestionario[] = [
   },
   {
     id: "rmdq",
+    lectura: "De 0 a 24; cada frase marcada suma 1 punto. Más alto = más limitación por la espalda.",
     titulo: "Cuestionario de Roland-Morris",
     nombreCorto: "Roland-Morris (RMDQ)",
     categoria: "lumbar",
@@ -217,6 +225,7 @@ export const CUESTIONARIOS: Cuestionario[] = [
   },
   {
     id: "startback",
+    lectura: "Total 0-3 = riesgo bajo; total ≥4 con subescala psicosocial ≤3 = medio; subescala psicosocial ≥4 = alto (Hill 2008).",
     titulo: "STarT Back: cribado en dolor lumbar",
     nombreCorto: "STarT Back",
     categoria: "lumbar",
@@ -261,6 +270,7 @@ export const CUESTIONARIOS: Cuestionario[] = [
   },
   {
     id: "quickdash",
+    lectura: "De 0 a 100; más alto = más discapacidad de brazo, hombro o mano.",
     titulo: "QuickDASH (versión Chile)",
     nombreCorto: "QuickDASH",
     categoria: "superior",
@@ -324,6 +334,7 @@ export const CUESTIONARIOS: Cuestionario[] = [
   },
   {
     id: "spadi",
+    lectura: "De 0 a 100 en dolor, discapacidad y total; más alto = peor.",
     titulo: "Índice de dolor y discapacidad del hombro (SPADI-Sp)",
     nombreCorto: "SPADI",
     categoria: "superior",
@@ -380,6 +391,8 @@ export const CUESTIONARIOS: Cuestionario[] = [
   },
   {
     id: "lefs",
+    lectura: "De 0 a 80; más alto = mejor función. Un cambio de 9 puntos o más supera el error de medición.",
+    altoEsMejor: true,
     titulo: "Escala funcional de las extremidades inferiores (LEFS)",
     nombreCorto: "LEFS",
     categoria: "inferior",
@@ -433,6 +446,8 @@ export const CUESTIONARIOS: Cuestionario[] = [
   },
   {
     id: "ihot12",
+    lectura: "De 0 a 100; 0 = muy afectado, 100 = sin problema de cadera.",
+    altoEsMejor: true,
     titulo: "Herramienta internacional de resultados de cadera (iHOT-12)",
     nombreCorto: "iHOT-12",
     categoria: "cadera",
@@ -441,7 +456,7 @@ export const CUESTIONARIOS: Cuestionario[] = [
     intro:
       "Estas preguntas se refieren a los problemas que pueda estar usted experimentando en su cadera, a la manera que estos problemas afectan a su vida y a las emociones que le desencadenan estos problemas. Marque en la línea: a la izquierda si está muy afectado, a la derecha si no tiene ningún problema. Intente que sus respuestas reflejen su situación habitual durante el último mes. Si usted no realiza una actividad sobre la que se le pregunta, imagine cómo afectaría a su cadera si tuviera que intentarlo.",
     items: [
-      { id: "lado", tipo: "opciones", texto: "¿A qué cadera se refiere esta encuesta? Si no le hemos dicho nada, marque la que más le moleste.", opciones: [{ valor: 1, texto: "Derecha" }, { valor: 2, texto: "Izquierda" }] },
+      { id: "lado", tipo: "opciones", sinPeso: true, texto: "¿A qué cadera se refiere esta encuesta? Si no le hemos dicho nada, marque la que más le moleste.", opciones: [{ valor: 1, texto: "Derecha" }, { valor: 2, texto: "Izquierda" }] },
       ...(
         [
           ["En conjunto ¿Cuánto dolor tiene en su cadera o ingle?", "Dolor intenso", "Ningún dolor"],
@@ -481,6 +496,8 @@ export const CUESTIONARIOS: Cuestionario[] = [
   },
   {
     id: "visaa",
+    lectura: "De 0 a 100; 100 = sin síntomas del tendón de Aquiles.",
+    altoEsMejor: true,
     titulo: "VISA-A: tendón de Aquiles (versión Chile)",
     nombreCorto: "VISA-A",
     categoria: "tendon",
@@ -535,6 +552,7 @@ export const CUESTIONARIOS: Cuestionario[] = [
       {
         id: "q8",
         tipo: "opciones",
+        sinPeso: true,
         texto: "8. ¿Cuál de estas situaciones le corresponde?",
         opciones: [
           { valor: 1, texto: "No tengo dolor al realizar deportes que exigen al tendón de Aquiles (pregunta 8A)" },
@@ -570,6 +588,7 @@ export const CUESTIONARIOS: Cuestionario[] = [
   },
   {
     id: "pcs",
+    lectura: "De 0 a 52; más alto = más pensamientos catastróficos ante el dolor.",
     titulo: "Escala de catastrofismo ante el dolor (versión deportistas)",
     nombreCorto: "PCS (deportistas)",
     categoria: "creencias",
@@ -613,6 +632,7 @@ export const CUESTIONARIOS: Cuestionario[] = [
   },
   {
     id: "tsk11",
+    lectura: "De 11 (totalmente en desacuerdo con todo) a 44 (totalmente de acuerdo con todo); más alto = más miedo al movimiento.",
     titulo: "Escala Tampa de kinesiofobia (TSK-11)",
     nombreCorto: "TSK-11",
     categoria: "creencias",
