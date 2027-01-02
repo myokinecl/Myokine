@@ -249,27 +249,66 @@ export function ResponderCuestionario({ id }: { id: string; key?: string }) {
 
   const res = c.resultado(r);
   const fecha = new Date().toLocaleDateString("es-CL");
-  const detalle = c.items
-    .map((it, i) => {
-      if (!visibles.includes(it)) return "";
-      const v = r[it.id];
-      if (v === undefined || v === "") return "";
-      let txt: string;
-      if (it.tipo === "sino") txt = v === true ? "Sí" : "No";
-      else if (it.tipo === "opciones") txt = it.opciones.find((o) => o.valor === v)?.texto ?? String(v);
-      else if (it.tipo === "deslizador") txt = v === "na" ? "No aplica" : `${v}/100`;
-      else txt = String(v);
-      return `${i + 1}. ${it.texto}: ${txt}`;
-    })
-    .filter(Boolean);
+  // Etiqueta del ítem ("8B.", "P3.", "12.") y texto sin el número repetido
+  const partes = (it: Item, i: number) => {
+    const m = it.texto.match(/^(P?\d+[A-C]?)\.\s*/);
+    return { etiqueta: m ? m[1] : String(i + 1), texto: m ? it.texto.slice(m[0].length) : it.texto };
+  };
+  const respuestaTexto = (it: Item, v: unknown): string => {
+    if (it.tipo === "sino") return v === true ? it.si_texto ?? "Sí" : it.no_texto ?? "No";
+    if (it.tipo === "opciones") return it.opciones.find((o) => o.valor === v)?.texto ?? String(v);
+    if (it.tipo === "deslizador") return v === "na" ? "No aplica" : `${v} de 100 (0 = ${it.izq.toLowerCase()}, 100 = ${it.der.toLowerCase()})`;
+    if (it.tipo === "escala") {
+      const extremo = v === it.min ? ` · ${it.izq}` : v === it.max ? ` · ${it.der}` : "";
+      return `${v} de ${it.max}${extremo}`;
+    }
+    return String(v);
+  };
+  // 0 = respuesta más favorable, 1 = la más desfavorable
+  const peso = (it: Item, v: unknown): number | undefined => {
+    if (it.sinPeso) return undefined;
+    let x: number | undefined;
+    if (it.tipo === "sino") x = v === true ? 1 : 0;
+    else if (it.tipo === "escala" && typeof v === "number") x = (v - it.min) / (it.max - it.min);
+    else if (it.tipo === "deslizador" && typeof v === "number") x = v / 100;
+    else if (it.tipo === "opciones" && typeof v === "number") {
+      const vals = it.opciones.map((o) => o.valor);
+      const lo = Math.min(...vals), hi = Math.max(...vals);
+      x = hi === lo ? undefined : (v - lo) / (hi - lo);
+    }
+    if (x === undefined) return undefined;
+    // sí/no siempre: sí = desfavorable. Escalas: según el cuestionario
+    return it.tipo !== "sino" && c.altoEsMejor ? 1 - x : x;
+  };
+  const respondidos = c.items
+    .map((it, i) => ({ it, i, v: r[it.id] }))
+    .filter(({ it, v }) => visibles.includes(it) && v !== undefined && v !== "");
+  const detalle = respondidos.map(({ it, i, v }) => {
+    const { etiqueta, texto } = partes(it, i);
+    return `${etiqueta}. ${texto}\n   → ${respuestaTexto(it, v)}`;
+  });
+  const pesan = respondidos
+    .map((x) => ({ ...x, p: peso(x.it, x.v) }))
+    .filter((x): x is typeof x & { p: number } => x.p !== undefined && x.p > 0)
+    .sort((a, b) => b.p - a.p || a.i - b.i)
+    .slice(0, 5)
+    .map(({ it, i, v }) => {
+      const { etiqueta, texto } = partes(it, i);
+      return `• (${etiqueta}) ${texto.replace(/[.:]$/, "")} → ${respuestaTexto(it, v)}`;
+    });
+  const hayPeso = respondidos.some(({ it, v }) => peso(it, v) !== undefined);
   const mensaje = [
     `Hola Lukas, ${nombre.trim() ? `soy ${nombre.trim().replace(/\.$/, "")}. ` : ""}Respondí el cuestionario "${c.nombreCorto}" (${fecha}).`,
     "",
     "RESULTADO",
     ...res.lineas,
+    c.lectura ? `Cómo leerlo: ${c.lectura}` : "",
     res.nota ? `Nota: ${res.nota}` : "",
+    ...(hayPeso
+      ? ["", "LO QUE MÁS PESÓ", ...(pesan.length ? pesan : ["Todas las respuestas quedaron en el extremo más favorable."])]
+      : []),
     "",
-    "RESPUESTAS",
+    "TODAS LAS RESPUESTAS",
     ...detalle,
   ]
     .filter((l, i, a) => !(l === "" && a[i - 1] === ""))
@@ -333,6 +372,7 @@ export function ResponderCuestionario({ id }: { id: string; key?: string }) {
                 {l}
               </p>
             ))}
+            {c.lectura && <p className="font-serif text-[15px] text-[#5A6170] leading-relaxed mt-3">{c.lectura}</p>}
           </div>
           <a
             href={waLink}
