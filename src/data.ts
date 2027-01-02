@@ -442,6 +442,8 @@ Si la evidencia no empuja hacia la cirugía, ¿qué es lo que la empuja?
 
 **6. Barreras del sistema.** El costo, el seguro y hasta que el kinesiólogo se cambiara de ciudad influyeron en la decisión.
 
+[[figura:hombro-decision-cirugia]]
+
 ### Lo que más preocupa
 
 Solo **7 de 15** sintieron que les explicaron los riesgos de la cirugía. Otros dijeron que nadie les habló de complicaciones, y una persona supo después de operarse que existían ejercicios como alternativa.
